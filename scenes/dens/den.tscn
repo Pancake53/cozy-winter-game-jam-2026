@@ -4,7 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://d2h7fa3itbfaj" path="res://scenes/decoration_item.tscn" id="2_7ci2t"]
 [ext_resource type="PackedScene" uid="uid://p38iip0dnryb" path="res://scenes/decoration_drop_off_area.tscn" id="3_ygf2p"]
 [ext_resource type="Texture2D" uid="uid://dml8l2xlmsmx3" path="res://assets/images/snowflake.png" id="4_h6rqj"]
-
+[ext_resource type="PackedScene" uid="uid://bm6qr18gycdb6" path="res://scenes/UI/progress_container.tscn" id="3_tajly"]
+[ext_resource type="PackedScene" uid="uid://ca3s1nx46fvfl" path="res://scenes/UI/item_container.tscn" id="2_h6rqj"]
 [node name="den" type="Node2D" unique_id=1721823605]
 script = ExtResource("1_0p1a0")
 

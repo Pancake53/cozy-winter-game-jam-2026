@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ca3s1nx46fvfl"]
 
-[ext_resource type="Script" uid="uid://sdujm1mp4dv0" path="res://scripts/UI/item_container.gd" id="1_5v5mq"]
+[ext_resource type="Script" uid="uid://0ootr6eta3my" path="res://scripts/UI/item_container.gd" id="1_5v5mq"]
 
 [node name="Bottom" type="CenterContainer" unique_id=2011933875]
 anchors_preset = 7
