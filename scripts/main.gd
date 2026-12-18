@@ -7,6 +7,8 @@ var current_state : STATE = STATE.MAIN_MENU
 
 @onready var den_root: Node2D = %Den_Root
 @onready var overview_camera: PhantomCamera2D = %overview_camera
+@onready var cinematic_camera: PhantomCamera2D = %Cinematic_camera
+
 @onready var main_menu: Node2D = %main_menu
 
 var dens_dict : Dictionary = {}
@@ -14,7 +16,7 @@ var dens_dict : Dictionary = {}
 func _ready() -> void:
 	#region Globals
 	CameraManager.overview_camera = overview_camera
-
+	
 	#endregion
 	
 	main_menu.switch_to()

@@ -1,6 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://cqwe3n623vqa"]
 
 [resource]
+Label/constants/outline_size = 4
 MarginContainer/constants/margin_bottom = 16
 MarginContainer/constants/margin_left = 16
 MarginContainer/constants/margin_right = 16
