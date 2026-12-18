@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://idt1evdsuu2e"]
+
+[node name="Introduction" type="Node2D" unique_id=1732208812]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1490185353]

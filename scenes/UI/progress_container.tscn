@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bm6qr18gycdb6"]
+
+[ext_resource type="Script" uid="uid://dpu4kj54bqeub" path="res://scripts/UI/progress_container.gd" id="1_sre38"]
+
+[node name="Progress Container" type="PanelContainer" unique_id=263857206]
+offset_left = 23.0
+offset_top = 22.0
+offset_right = 235.0
+offset_bottom = 87.0
+script = ExtResource("1_sre38")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=985947752]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2002230943]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=105084984]
+layout_mode = 2
+text = "Coziness"
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=842462391]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2

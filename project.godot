@@ -23,7 +23,6 @@ CameraManager="*uid://dwqiu07wf8hiw"
 
 [display]
 
-window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
 [editor]
