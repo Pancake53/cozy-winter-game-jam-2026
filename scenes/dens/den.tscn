@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dls6db28b4vaj"]
 
 [ext_resource type="Script" uid="uid://ppauy6tmhb2n" path="res://scripts/den.gd" id="1_0p1a0"]
+[ext_resource type="PackedScene" uid="uid://ca3s1nx46fvfl" path="res://scenes/UI/item_container.tscn" id="2_h6rqj"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="2_ods3b"]
+[ext_resource type="PackedScene" uid="uid://bm6qr18gycdb6" path="res://scenes/UI/progress_container.tscn" id="3_tajly"]
 [ext_resource type="Resource" uid="uid://d3kk2855iebut" path="res://resources/camera_tween.tres" id="3_ygf2p"]
 [ext_resource type="Texture2D" uid="uid://tol3h3e8s8r4" path="res://assets/images/cute horsey.png" id="4_7ci2t"]
 [ext_resource type="Texture2D" uid="uid://dr4a2cgwyga0n" path="res://assets/images/conseot art.png" id="4_ygf2p"]
@@ -9,11 +11,11 @@
 [node name="den" type="Node2D" unique_id=1721823605]
 script = ExtResource("1_0p1a0")
 
-[node name="Level_UI" type="CanvasLayer" parent="." unique_id=287127369]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=287127369]
 unique_name_in_owner = true
-visible = false
 
-[node name="Control" type="Control" parent="Level_UI" unique_id=112170825]
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=112170825]
+unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,23 +23,20 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CenterContainer" type="CenterContainer" parent="Level_UI/Control" unique_id=187720158]
+[node name="Bottom" parent="CanvasLayer/UI" unique_id=2011933875 instance=ExtResource("2_h6rqj")]
+unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -200.0
-offset_top = -100.0
-offset_right = 200.0
-grow_horizontal = 2
-grow_vertical = 0
-offset_transform_enabled = true
+offset_left = -204.0
+offset_top = -132.0
+offset_right = 196.0
+offset_bottom = -32.0
 
-[node name="PanelContainer" type="PanelContainer" parent="Level_UI/Control/CenterContainer" unique_id=1369123501]
-custom_minimum_size = Vector2(400, 100)
-layout_mode = 2
+[node name="Progress Container" parent="CanvasLayer/UI" unique_id=263857206 instance=ExtResource("3_tajly")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 212.0
+offset_bottom = 65.0
 
 [node name="Decorations_Spots_Root" type="Node2D" parent="." unique_id=886690085]
 
@@ -49,10 +48,10 @@ tween_resource = ExtResource("3_ygf2p")
 metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 
 [node name="ConseotArt" type="Sprite2D" parent="." unique_id=461065993]
-position = Vector2(581, 357)
+position = Vector2(568, 298)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("4_ygf2p")
 
 [node name="CuteHorsey" type="Sprite2D" parent="." unique_id=1421134918]
-position = Vector2(396, 299)
+position = Vector2(383, 240)
 texture = ExtResource("4_7ci2t")
