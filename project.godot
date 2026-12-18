@@ -11,13 +11,22 @@ config_version=5
 [application]
 
 config/name="Cozy Winter Game Jam 2026"
+run/main_scene="uid://4v2anfk4ncbg"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+PhantomCameraManager="*res://addons/phantom_camera/scripts/managers/phantom_camera_manager.gd"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/phantom_camera/plugin.cfg")
 
 [gui]
 

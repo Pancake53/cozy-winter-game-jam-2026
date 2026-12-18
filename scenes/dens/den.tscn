@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dls6db28b4vaj"]
+
+[ext_resource type="Script" uid="uid://ppauy6tmhb2n" path="res://scripts/den.gd" id="1_0p1a0"]
+
+[node name="den" type="Node2D" unique_id=1721823605]
+script = ExtResource("1_0p1a0")
+
+[node name="Level_UI" type="CanvasLayer" parent="." unique_id=287127369]
+
+[node name="Decorations_Spots_Root" type="Node2D" parent="." unique_id=886690085]

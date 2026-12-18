@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cihf56dq2xn1x"]
+
+[ext_resource type="Script" uid="uid://bh7tko53j6f5n" path="res://scripts/UI/main_menu.gd" id="1_qwnig"]
+
+[node name="main_menu" type="Control" unique_id=14382973]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qwnig")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1603659346]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=5901466]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=262077091]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=978774275]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1085740397]
+layout_mode = 2
+text = "Dens Underground"
+
+[node name="HSeparator" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1859069096]
+layout_mode = 2
+
+[node name="Play" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=615980276]
+layout_mode = 2
+text = "Play"
+
+[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]

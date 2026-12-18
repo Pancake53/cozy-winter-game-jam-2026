@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://36uutlpqyp2i"]
+
+[node name="pause_menu" type="Control" unique_id=1191279143]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
