@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://p38iip0dnryb"]
+
+[ext_resource type="Script" uid="uid://t4n75ep54cej" path="res://scripts/decoration_drop_off_area.gd" id="1_g8ely"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_656ug"]
+size = Vector2(72, 68)
+
+[node name="DecorationDropOffArea" type="Area2D" unique_id=2109618703]
+script = ExtResource("1_g8ely")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1600917461]
+shape = SubResource("RectangleShape2D_656ug")

@@ -5,8 +5,8 @@ class_name Den extends Node2D
 ##Can be reused for different levels (inherit or export)
 ##
 
-<<<<<<< Updated upstream
-=======
+#<<<<<<< Updated upstream
+#=======
 @export var id : int = -1
 @export var decoration_items : Array[TextureRect] # DecorationItem
 
@@ -17,16 +17,13 @@ class_name Den extends Node2D
 
 var coziness : int = 0
 
->>>>>>> Stashed changes
+#>>>>>>> Stashed changes
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
 
-<<<<<<< Updated upstream
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-=======
+
 ## Pans camera to level, reveals the levels UI
 func enter_level(character_items : Array[TextureRect] = []) -> void:
 	# if we go about adding items to the character
@@ -74,5 +71,11 @@ func disconnect_signals(decorations) -> void:
 #endregion
 
 func level_complete() -> void:
->>>>>>> Stashed changes
 	pass
+
+#region signals
+## remove decoration from ui
+func _on_decoration_set() -> void:
+	pass
+
+#endregion

@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://dls6db28b4vaj"]
 
 [ext_resource type="Script" uid="uid://ppauy6tmhb2n" path="res://scripts/den.gd" id="1_0p1a0"]
+[ext_resource type="PackedScene" uid="uid://d2h7fa3itbfaj" path="res://scenes/decoration_item.tscn" id="2_7ci2t"]
+[ext_resource type="PackedScene" uid="uid://p38iip0dnryb" path="res://scenes/decoration_drop_off_area.tscn" id="3_ygf2p"]
+[ext_resource type="Texture2D" uid="uid://dml8l2xlmsmx3" path="res://assets/images/snowflake.png" id="4_h6rqj"]
 
 [node name="den" type="Node2D" unique_id=1721823605]
 script = ExtResource("1_0p1a0")
@@ -8,3 +11,21 @@ script = ExtResource("1_0p1a0")
 [node name="Level_UI" type="CanvasLayer" parent="." unique_id=287127369]
 
 [node name="Decorations_Spots_Root" type="Node2D" parent="." unique_id=886690085]
+
+[node name="Decoration Item" parent="." unique_id=901734932 instance=ExtResource("2_7ci2t")]
+offset_left = 173.0
+offset_top = 558.0
+offset_right = 173.0
+offset_bottom = 558.0
+category_id = 1
+
+[node name="DecorationDropOffArea" parent="." unique_id=2109618703 node_paths=PackedStringArray("marker") instance=ExtResource("3_ygf2p")]
+position = Vector2(433, 557)
+category_id = 1
+marker = NodePath("Marker2D2")
+
+[node name="Marker2D2" type="Marker2D" parent="DecorationDropOffArea" unique_id=2087268928]
+
+[node name="Snowflake" type="Sprite2D" parent="." unique_id=697823678]
+position = Vector2(436, 616)
+texture = ExtResource("4_h6rqj")
