@@ -5,11 +5,20 @@ class_name Den extends Node2D
 ##Can be reused for different levels (inherit or export)
 ##
 
+@export var id : int = -1
+@onready var camera: PhantomCamera2D = %PhantomCamera2D
+@onready var level_ui: CanvasLayer = %Level_UI
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	level_ui.visible = false
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func enter_level() -> void:
+	await CameraManager.to_camera(camera)
+	level_ui.visible = true
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed('exit'):
+		CameraManager.to_overview_camera()
