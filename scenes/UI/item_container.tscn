@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://sdujm1mp4dv0" path="res://scripts/UI/item_container.gd" id="1_5v5mq"]
 
-[node name="Bottom" type="CenterContainer" unique_id=2011933875]
+[node name="item_container" type="CenterContainer" unique_id=2011933875]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0

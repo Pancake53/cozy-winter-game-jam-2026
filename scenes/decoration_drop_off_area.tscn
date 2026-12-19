@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://p38iip0dnryb"]
 
 [ext_resource type="Script" uid="uid://t4n75ep54cej" path="res://scripts/decoration_drop_off_area.gd" id="1_g8ely"]
+[ext_resource type="PackedScene" uid="uid://ca3s1nx46fvfl" path="res://scenes/UI/item_container.tscn" id="2_656ug"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_656ug"]
 size = Vector2(72, 72)
@@ -10,3 +11,12 @@ script = ExtResource("1_g8ely")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1600917461]
 shape = SubResource("RectangleShape2D_656ug")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=977072120]
+
+[node name="item_container" parent="." unique_id=2011933875 instance=ExtResource("2_656ug")]
+unique_name_in_owner = true
+offset_top = 200.0
+offset_bottom = 300.0
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

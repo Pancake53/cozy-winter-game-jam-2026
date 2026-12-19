@@ -1,4 +1,4 @@
-extends CenterContainer
+class_name ItemContainer extends CenterContainer
 
 @onready var h_box_container: HBoxContainer = %HBoxContainer
 
@@ -12,10 +12,11 @@ func add_item(decoration: DecorationItem) -> void:
 func remove_item(decoration: DecorationItem) -> void:
 	for panel_container in h_box_container.get_children():
 		if panel_container.get_child(0) == decoration:
-			print("decoration removed")
+			print_debug("decoration removed")
 			panel_container.remove_child(decoration)
 			panel_container.queue_free()
 			break
 		elif len(panel_container.get_children()) == 0:
 			panel_container.queue_free()
 			break
+	

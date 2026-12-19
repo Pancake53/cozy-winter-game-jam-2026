@@ -28,11 +28,10 @@ texture = ExtResource("8_85g3d")
 [node name="Den_Root" type="Node2D" parent="." unique_id=1657376180]
 unique_name_in_owner = true
 
-[node name="den" parent="Den_Root" unique_id=1721823605 node_paths=PackedStringArray("decoration_items") instance=ExtResource("3_tipki")]
+[node name="den" parent="Den_Root" unique_id=1721823605 instance=ExtResource("3_tipki")]
 unique_name_in_owner = true
 position = Vector2(-1087, 358)
 id = 1
-decoration_items = [NodePath("../../items/Decoration Item"), NodePath("../../items/Decoration Item2"), NodePath("../../items/Decoration Item3"), NodePath("../../items/Decoration Item4"), NodePath("../../items/Decoration Item5"), NodePath("../../items/Decoration Item6"), NodePath("../../items/Decoration Item7"), NodePath("../../items/Decoration Item8"), NodePath("../../items/Decoration Item9"), NodePath("../../items/Decoration Item10")]
 
 [node name="den2" parent="Den_Root" unique_id=996741126 instance=ExtResource("3_tipki")]
 unique_name_in_owner = true

@@ -23,6 +23,8 @@ func _ready() -> void:
 	for den in den_root.get_children():
 		if den is Den:
 			dens_dict[den.id] = den
+			den.on_level_complete.connect(_on_level_complete)
+			
 		else:
 			push_error('Tried adding: ', den, ' to den dict. Not of class Den')
 
@@ -30,3 +32,13 @@ func _ready() -> void:
 func _on_main_menu_play_pressed() -> void:
 	current_state = STATE.FIRST_DEN
 	dens_dict[int(STATE.FIRST_DEN)].enter_level()
+
+#region Signals
+
+## moves to overview and after that to the next level
+func _on_level_complete(id : int) -> void:
+	current_state = id + 1 as STATE
+	await CameraManager.to_overview_camera()
+	dens_dict[int(current_state)].enter_level()
+
+#endregion
