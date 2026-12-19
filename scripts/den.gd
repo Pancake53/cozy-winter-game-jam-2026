@@ -6,9 +6,9 @@ class_name Den extends Node2D
 ##
 
 @export var id : int = -1
-@export var decoration_items : Array[TextureRect] # DecorationItem
+@export var decoration_items : Array[DecorationItem] # DecorationItem
 
-@onready var camera: PhantomCamera2D = %overview_camera
+@onready var camera: PhantomCamera2D = $PhantomCamera2D
 @onready var canvas_layer: CanvasLayer = %CanvasLayer
 @onready var ui: Control = %UI
 @onready var bottom_container: CenterContainer = %Bottom
@@ -19,8 +19,7 @@ var coziness : int = 0
 func _ready() -> void:
 	if id == -1:
 		push_error('Set id for ', name)
-		return
-		
+		return	
 	canvas_layer.visible = false
 	ui.modulate.a = 0.0
 
@@ -33,6 +32,7 @@ func _input(event: InputEvent) -> void:
 ## Pans camera to level, reveals the levels UI
 func enter_level(character_items : Array[TextureRect] = []) -> void:
 	# if we go about adding items to the character
+	print("entering level");
 	decoration_items.append_array(character_items)
 	load_decorations(decoration_items)
 	connect_signals(decoration_items)
@@ -45,10 +45,11 @@ func enter_level(character_items : Array[TextureRect] = []) -> void:
 		ui, 'modulate:a',
 		1.0, 1.0
 	).set_trans(Tween.TRANS_SINE)
+	print("finished entering level level");
 
 
 		
-func load_decorations(decorations : Array) -> void:
+func load_decorations(decorations : Array[DecorationItem]) -> void:
 	for decoration in decorations:
 		bottom_container.add_item(decoration)
 		
@@ -56,6 +57,16 @@ func load_decorations(decorations : Array) -> void:
 
 #region Exit Level
 ## Hides level UI, 
+# func exit_level() -> void:
+	
+# 	var tween = create_tween()
+# 	disconnect_signals(decoration_items)
+# 	tween.tween_property(
+# 		ui, 'modulate:a',
+# 		0.0, 1.0
+# 	).set_trans(Tween.TRANS_SINE)
+# 	canvas_layer.visible = true
+
 func exit_level() -> void:
 	
 	var tween = create_tween()
@@ -65,6 +76,8 @@ func exit_level() -> void:
 		0.0, 1.0
 	).set_trans(Tween.TRANS_SINE)
 	canvas_layer.visible = true
+
+	CameraManager.to_overview_camera()
 
 
 # From previous version before pull request #9.
@@ -89,17 +102,7 @@ func exit_level() -> void:
 # From previous version before pull request #9.
 # #region Exit Level
 # ## Hides level UI, 
-# func exit_level() -> void:
-	
-# 	var tween = create_tween()
-# 	disconnect_signals(decoration_items)
-# 	tween.tween_property(
-# 		ui, 'modulate:a',
-# 		0.0, 1.0
-# 	).set_trans(Tween.TRANS_SINE)
-# 	canvas_layer.visible = true
 
-# 	CameraManager.to_overview_camera()
 
 
 
@@ -115,12 +118,16 @@ func disconnect_signals(decorations) -> void:
 	for decoration in decorations:
 		decoration.decoration_set.disconnect(_on_decoration_set)
 
-func connect_signals(decorations) -> void:
+func connect_signals(decorations : Array[DecorationItem]) -> void:
 	for decoration in decorations:
-		decoration.set_in_place.connect(_on_decoration_set)
+		decoration.decoration_set.connect(_on_decoration_set)
 
-func _on_decoration_set(decoration_coziness : int) -> void:
-	coziness += decoration_coziness
+func _on_decoration_set(decoration : DecorationItem) -> void:
+	coziness += decoration.coziness
+	decoration.reparent(bottom_container.get_parent())
+	print(decoration.global_position - camera.global_position)
+	
 	if coziness >= 100:
 		level_complete()
+
 #endregion

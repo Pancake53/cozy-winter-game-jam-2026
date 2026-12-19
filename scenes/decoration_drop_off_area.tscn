@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://t4n75ep54cej" path="res://scripts/decoration_drop_off_area.gd" id="1_g8ely"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_656ug"]
-size = Vector2(72, 68)
+size = Vector2(72, 72)
 
 [node name="DecorationDropOffArea" type="Area2D" unique_id=2109618703]
 script = ExtResource("1_g8ely")

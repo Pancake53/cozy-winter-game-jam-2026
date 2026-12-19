@@ -4,6 +4,9 @@ var current_camera : PhantomCamera2D
 var overview_camera : PhantomCamera2D
 
 func to_camera(camera : PhantomCamera2D) -> void:
+	if current_camera == camera:
+		return
+		
 	if current_camera:
 		current_camera.priority = 0
 	
@@ -16,6 +19,8 @@ func to_camera(camera : PhantomCamera2D) -> void:
 
 
 func to_overview_camera() -> void:
+	if current_camera == overview_camera:
+		return
 	if current_camera:
 		current_camera.priority = 0
 		
