@@ -1,9 +1,10 @@
 class_name DecorationDropOffArea
 extends Area2D
 
-@export var category_id : int 
-@export var textures: Array[Texture2D]
-@export var coziness_values : Array[int]
+
+@export var category_id : DecorationItem.Category 
+@export var coziness_values : Dictionary[DecorationItemData, int]
+@export var items_data : Array[DecorationItemData]
 
 @export var marker : Marker2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
@@ -14,40 +15,41 @@ extends Area2D
 const DECORATION_ITEM = preload("uid://d2h7fa3itbfaj")
 
 var selected : bool = false
-var loaded : bool = true
+var loaded : bool = false
 var occupied : bool = false
 var area_coziness : int = 0
-
+var placed_decoration_item : DecorationItem
+var styleboxes : Dictionary[DecorationItem.Category, StyleBox] = {
+	
+}
 
 signal area_selected(category_id)
 signal update_coziness(category_id, area_coziness)
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	remove_child(item_container)
 	
-	if !category_id:
-		push_error('Not set category for :', name)
+	if category_id == null:
+		push_error('Not set category for: ', name)
 		return
 		
 	if !marker:
-		push_error('Not set export marker for :', name)
+		push_error('Not set export marker for: ', name)
 		return
 	
-	if textures.size() == 0:
-		push_warning('No textures in drop off area')
+	if items_data.size() == 0:
+		push_warning('No items data in drop off area')
 		
 	if coziness_values.size() == 0:
 		push_warning('No values in drop off area')
-		
-	if textures.size() != coziness_values.size():
-		push_error('Different amount of textures and values supplied to drop_off_area, ', name)
-		return
 		
 # Removing Keeps in memory but stops bad touchy touchy (i think)
 #region Show Hide Load
 		
 func show_ui(_inventory : Array[DecorationItem] = []) -> void:
-	
+	print("showing ui")
 	add_child(item_container)
 		
 	item_container.modulate.a = 0.0
@@ -63,26 +65,21 @@ func show_ui(_inventory : Array[DecorationItem] = []) -> void:
 	
 	
 func load_decorations() -> void:
-	var i : int = 0
-	
-	if textures.size() != coziness_values.size():
-		push_error('Different amount of textures and values supplied to drop_off_area, ', name)
-		return
-	
+	print(Inventory.itemsByCategory)
+	items_data.assign(Inventory.itemsByCategory[category_id])
 	var all_decorations : Array[DecorationItem]
-	
-	for texture in textures:
-		
-		var new_decoration = DECORATION_ITEM.instantiate()
-		new_decoration.texture = texture
-		new_decoration.coziness = coziness_values[i]
-		new_decoration.category_id = category_id
-		
+	for item in items_data:
+		print("loading item")
+		item.get_rid()
+		var new_decoration : DecorationItem = DECORATION_ITEM.instantiate()
+		new_decoration.decoration_item_data = item
+		new_decoration.coziness = coziness_values[item]
+		new_decoration.load_data()
 		item_container.add_item(new_decoration)
 		all_decorations.append(new_decoration)
-		i += 1
 		
 	connect_decoration_signals(all_decorations)
+	loaded = true
 
 func hide_ui() -> void:
 	var tween = create_tween()
@@ -148,8 +145,13 @@ func _debug() -> void:
 
 
 func _on_decoration_set(decoration : DecorationItem) -> void:
-	area_coziness += decoration.coziness
+	if occupied:
+		item_container.add_item(placed_decoration_item)
+	area_coziness = decoration.coziness
 	decoration.reparent(item_container.get_parent())
+	update_coziness.emit(category_id, area_coziness)
+	placed_decoration_item = decoration
+	occupied = true
 	#print(decoration.global_position - camera.global_position)
 
 func add_decorations_to_container(decorations : Array[DecorationItem]) -> void:

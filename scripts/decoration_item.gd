@@ -1,5 +1,6 @@
 class_name DecorationItem extends TextureRect
 
+@export var decoration_item_data : DecorationItemData
 @export var new_texture : Texture2D
 @export var category_id : int
 @export var coziness : int
@@ -11,6 +12,16 @@ var selected : bool = false:
 var setted : bool = false
 var current_area : DecorationDropOffArea
 var parent_container : Control
+
+enum Category {LIGHTING, FURNITURE, WALL_HANGABLES, BEDDING, WEARABLES}
+
+func _ready() -> void:
+	pass
+
+func load_data() -> void:
+	if decoration_item_data:
+		category_id = decoration_item_data.category_id
+		texture = decoration_item_data.texture
 
 func _gui_input(event: InputEvent) -> void:
 	if setted:
@@ -30,6 +41,8 @@ func _gui_input(event: InputEvent) -> void:
 			print_debug(global_position)
 
 func _input(event) -> void:
+	if not selected:
+		return
 	if event is InputEventMouseMotion:
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			self.position += event.relative
@@ -99,16 +112,18 @@ func _on_area_2d_area_exited(area: Area2D) -> void:
 #endregion
 
 func handle_drop_off() -> void:
+	top_level = false
 	# Put at the decorations intendet spot
 	global_position = current_area.marker.global_position
 	# Emit self to remove from the UI
 	print_debug("dropped off")
 	setted = true
 	decoration_set.emit(self)
-	top_level = false
+	
 
 func handle_return() -> void:
+	top_level = false
 	position = Vector2.ZERO
 	reparent(parent_container)
 	print_debug("returned")
-	top_level = false
+	

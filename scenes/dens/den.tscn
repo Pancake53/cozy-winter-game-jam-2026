@@ -5,17 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://p38iip0dnryb" path="res://scenes/decoration_drop_off_area.tscn" id="3_ygf2p"]
 [ext_resource type="Texture2D" uid="uid://dml8l2xlmsmx3" path="res://assets/images/snowflake.png" id="4_h6rqj"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="7_5ghhf"]
+[ext_resource type="Script" uid="uid://bvppbkeylxvhw" path="res://scripts/decoration_item_data.gd" id="7_tajly"]
+[ext_resource type="Resource" uid="uid://bjfv8g3d6460w" path="res://resources/decoration_items_data/new_resource.res" id="8_5ghhf"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="8_m5ql1"]
 
 [sub_resource type="Resource" id="Resource_rar8w"]
 script = ExtResource("8_m5ql1")
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_5bt3k"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_x7a1t"]
-width = 52
-height = 52
-noise = SubResource("FastNoiseLite_5bt3k")
 
 [node name="den" type="Node2D" unique_id=1721823605]
 script = ExtResource("1_0p1a0")
@@ -56,8 +51,18 @@ unique_name_in_owner = true
 
 [node name="DecorationDropOffArea" parent="drop_off_area_root" unique_id=2109618703 node_paths=PackedStringArray("marker") instance=ExtResource("3_ygf2p")]
 category_id = 1
-textures = Array[Texture2D]([SubResource("NoiseTexture2D_x7a1t"), SubResource("NoiseTexture2D_x7a1t"), SubResource("NoiseTexture2D_x7a1t")])
-coziness_values = Array[int]([2, 3, 4])
+coziness_values = Dictionary[ExtResource("7_tajly"), int]({
+ExtResource("8_5ghhf"): 100
+})
 marker = NodePath("Marker2D2")
 
 [node name="Marker2D2" type="Marker2D" parent="drop_off_area_root/DecorationDropOffArea" unique_id=2087268928]
+
+[node name="DenSelectingArea" type="Area2D" parent="." unique_id=2038938061]
+monitoring = false
+monitorable = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="DenSelectingArea" unique_id=259655813]
+polygon = PackedVector2Array(-3, -326, 517, -235, 575, -4, 419, 249, -1, 322, -400, 260, -570, -8, -443, -195)
+
+[connection signal="input_event" from="DenSelectingArea" to="." method="_on_den_selecting_area_input_event"]

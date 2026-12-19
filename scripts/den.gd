@@ -5,7 +5,8 @@ class_name Den extends Node2D
 ##Can be reused for different levels (inherit or export)
 ##
 @export var id : int = -1
-
+@export var unlocked : bool = false
+@export var in_level : bool = false
 
 @onready var progress_container: PanelContainer = %"Progress Container"
 @onready var camera: PhantomCamera2D = $PhantomCamera2D
@@ -13,11 +14,12 @@ class_name Den extends Node2D
 @onready var drop_off_area_root: Node2D = %drop_off_area_root
 var areas : Array[Node]
 var animal : DecorationDropOffArea
-var coziness_dict : Dictionary = {}
+var coziness_dict : Dictionary[DecorationItem.Category, int] = {}
+
 
 var coziness : int = 0
 
-signal on_level_complete()
+signal on_level_complete(id: int)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -32,7 +34,10 @@ func _ready() -> void:
 	
 
 func _input(event: InputEvent) -> void:
+	if not in_level:
+		return
 	if event.is_action_pressed('exit'):
+		in_level = false
 		CameraManager.to_overview_camera()
 		
 
@@ -40,6 +45,9 @@ func _input(event: InputEvent) -> void:
 
 ## Pans camera to level, reveals the levels UI
 func enter_level(_character_items : Array[DecorationItem] = []) -> void:
+	if in_level:
+		return
+	in_level = true
 	# if we go about adding items to the character
 	print("entering level");
 	create_coziness_dict()
@@ -54,10 +62,11 @@ func enter_level(_character_items : Array[DecorationItem] = []) -> void:
 		1.0, 1.0
 	).set_trans(Tween.TRANS_SINE)
 	print("finished entering level level");
+	
 
 func create_coziness_dict() -> void:
 	for area in areas:
-		if area.category_id > 0: 
+		if area.category_id >= 0: 
 			if area.category_id not in coziness_dict.keys():
 				coziness_dict[area.category_id] = 0
 			else:
@@ -79,19 +88,9 @@ func disconnect_area_signals() -> void:
 #endregion
 
 #region Exit Level
-## Hides level UI, 
-# func exit_level() -> void:
-	
-# 	var tween = create_tween()
-# 	disconnect_signals(decoration_items)
-# 	tween.tween_property(
-# 		ui, 'modulate:a',
-# 		0.0, 1.0
-# 	).set_trans(Tween.TRANS_SINE)
-# 	
 
 func exit_level() -> void:
-	
+	in_level = false
 	var tween = create_tween()
 	disconnect_area_signals()
 	tween.tween_property(
@@ -100,39 +99,11 @@ func exit_level() -> void:
 	).set_trans(Tween.TRANS_SINE)
 
 	await CameraManager.to_overview_camera()
-	
-
-
-# From previous version before pull request #9.
-# ## Pans camera to level, reveals the levels UI
-# func enter_level(character_items : Array[TextureRect] = []) -> void:
-# 	# if we go about adding items to the character
-# 	decoration_items.append_array(character_items)
-# 	load_decorations(decoration_items)
-# 	connect_signals(decoration_items)
-	
-# 	await CameraManager.to_camera(camera)
-# 	
-# 	var tween = create_tween()
-# 	ui.modulate.a = 0.0
-# 	tween.tween_property(
-# 		ui, 'modulate:a',
-# 		1.0, 1.0
-# 	).set_trans(Tween.TRANS_SINE)
 		
 #endregion
 
-# From previous version before pull request #9.
-# #region Exit Level
-# ## Hides level UI, 
-
-
-
-
-# #endregion
-
 func level_complete() -> void:
-	on_level_complete.emit()
+	on_level_complete.emit(id)
 
 
 #region Signals
@@ -143,6 +114,7 @@ func on_area_selected(area_id : int) -> void:
 			area.unselect()
 
 func on_update_coziness(area_id: int, area_coziness : int) -> void:
+	print("updating coziness")
 	coziness_dict[area_id] = area_coziness
 	var sum : int = 0
 	for value in coziness_dict.values():
@@ -157,3 +129,11 @@ func on_update_coziness(area_id: int, area_coziness : int) -> void:
 	
 
 #endregion
+
+
+func _on_den_selecting_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if in_level:
+		return
+	if event is InputEvent:
+		if event.is_action_pressed("mouse_left"):
+			enter_level()
