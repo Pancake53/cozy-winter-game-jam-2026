@@ -108,7 +108,7 @@ func connect_decoration_signals(decorations : Array[DecorationItem]) -> void:
 
 #region Input
 
-## Am i rardet for using this who knows
+## Am i rardet for using this who knows -> it seems to work tho
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseMotion:
 		if !selected:
