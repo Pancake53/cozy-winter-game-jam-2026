@@ -7,308 +7,8 @@
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_tbgi4"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="5_tefeu"]
 [ext_resource type="PackedScene" uid="uid://bgv0occ3xqqav" path="res://scenes/UI/subtitles.tscn" id="5_trceg"]
-[ext_resource type="Texture2D" uid="uid://c5bgsblro8wq1" path="res://assets/images/start animation.png" id="8_85g3d"]
 [ext_resource type="Resource" uid="uid://d3kk2855iebut" path="res://resources/camera_tween.tres" id="8_tipki"]
-[ext_resource type="PackedScene" uid="uid://d2h7fa3itbfaj" path="res://scenes/decoration_item.tscn" id="9_85g3d"]
-[ext_resource type="Texture2D" uid="uid://18kftsn8vmq8" path="res://assets/images/sky extention.png" id="10_a8y0u"]
-[ext_resource type="Texture2D" uid="uid://dml8l2xlmsmx3" path="res://assets/images/snowflake.png" id="10_choun"]
-[ext_resource type="Texture2D" uid="uid://d12w50ihjk1i6" path="res://assets/images/intro_top_of_tree_bg.png" id="10_eb6dy"]
-[ext_resource type="Script" uid="uid://dyyalguco4bqw" path="res://scripts/opening_animation.gd" id="10_jkv2x"]
-[ext_resource type="Script" uid="uid://dimvdouy8g0sv" path="res://addons/phantom_camera/scripts/resources/phantom_camera_noise_2d.gd" id="11_ya4ey"]
-[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="15_jbj1t"]
-
-[sub_resource type="Resource" id="Resource_jkv2x"]
-script = ExtResource("15_jbj1t")
-duration = 0.0
-metadata/_custom_type_script = "uid://8umksf8e80fw"
-
-[sub_resource type="Resource" id="Resource_choun"]
-script = ExtResource("11_ya4ey")
-amplitude = 2.0
-frequency = 1.2
-metadata/_custom_type_script = "uid://dimvdouy8g0sv"
-
-[sub_resource type="Animation" id="Animation_trceg"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("%Cinematic_camera:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-4730, -5849)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("%Cinematic_camera:zoom")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0.3, 0.3)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("snowflake_big:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-6334.0005, -8311)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("snowflake_big:rotation")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("snowflake_big:scale")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("snowflake_medium:position")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-1811, -7943)]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("snowflake_medium:scale")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0.7, 0.7)]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("snowflake_medium:rotation")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-
-[sub_resource type="Animation" id="Animation_jbj1t"]
-resource_name = "big_snow_flake"
-length = 15.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("snowflake_big:position")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.7333333, 3.3333333, 5.0666666, 9.2),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(-2374, -8030), Vector2(-4094, -7919), Vector2(-4978, -8336), Vector2(-6175, -7873), Vector2(-7603, -8612)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("snowflake_big:rotation")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1.6, 2.9333334, 6.4),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.72649205, -0.24172479, 1.4415954]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("snowflake_big:scale")
-tracks/2/interp = 2
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 3.0666666, 7.0666666),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1.1, 1.1), Vector2(0.5, 0.5)]
-}
-
-[sub_resource type="Animation" id="Animation_ya4ey"]
-resource_name = "opening_animation"
-length = 15.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("snowflake_big:position")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.7333333, 3.3333333, 5.0666666, 9.2),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(-2374, -8030), Vector2(-4094, -7919), Vector2(-4978, -8336), Vector2(-6175, -7873), Vector2(-7603, -8612)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("snowflake_big:rotation")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1.6, 2.9333334, 6.4),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.72649205, -0.24172479, 1.4415954]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("snowflake_medium:position")
-tracks/2/interp = 2
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 1.6, 2.8, 4.5333333, 9.2),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(-1811, -7943), Vector2(-3415, -7943), Vector2(-4173, -8642), Vector2(-5513, -7598), Vector2(-7463, -8307)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("snowflake_medium:scale")
-tracks/3/interp = 2
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 1.7333333, 2.8, 6.266667),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(0.7, 0.7), Vector2(0.7, 0.7), Vector2(0.8, 0.8), Vector2(0.4, 0.4)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("snowflake_medium:rotation")
-tracks/4/interp = 2
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 1.7333333, 2.8, 4.5333333, 7.0666666),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, -0.5274905, -1.6280603, -2.6516414, -3.5426724]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("snowflake_small:position")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
-"update": 0,
-"values": []
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("snowflake_small:scale")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
-"update": 0,
-"values": []
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("snowflake_small:rotation")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
-"update": 0,
-"values": []
-}
-tracks/8/type = "value"
-tracks/8/imported = false
-tracks/8/enabled = true
-tracks/8/path = NodePath("%Cinematic_camera:position")
-tracks/8/interp = 2
-tracks/8/loop_wrap = true
-tracks/8/keys = {
-"times": PackedFloat32Array(0, 3.5666666, 7.2, 9.1, 13.033334, 14.966667),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(-5131, -10229), Vector2(-4910.382, -7819.254), Vector2(-3854, -5744), Vector2(-2657, -5354), Vector2(-22, -3526), Vector2(16, -321)]
-}
-tracks/9/type = "value"
-tracks/9/imported = false
-tracks/9/enabled = true
-tracks/9/path = NodePath("%Cinematic_camera:zoom")
-tracks/9/interp = 2
-tracks/9/loop_wrap = true
-tracks/9/keys = {
-"times": PackedFloat32Array(0, 4.9666677, 9.066667, 13.033334, 14.966667),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(0.25, 0.25), Vector2(0.25, 0.25), Vector2(0.27, 0.27), Vector2(0.2, 0.2), Vector2(0.1, 0.1)]
-}
-tracks/10/type = "value"
-tracks/10/imported = false
-tracks/10/enabled = true
-tracks/10/path = NodePath("snowflake_big:scale")
-tracks/10/interp = 2
-tracks/10/loop_wrap = true
-tracks/10/keys = {
-"times": PackedFloat32Array(0, 3.0666666, 7.0666666),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1.1, 1.1), Vector2(0.5, 0.5)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_eb6dy"]
-_data = {
-&"RESET": SubResource("Animation_trceg"),
-&"big_snow_flake": SubResource("Animation_jbj1t"),
-&"opening_animation": SubResource("Animation_ya4ey")
-}
+[ext_resource type="PackedScene" uid="uid://c23x133vlvrnt" path="res://scenes/opening_animation.tscn" id="9_85g3d"]
 
 [node name="main" type="Node2D" unique_id=1790289]
 script = ExtResource("1_sugp2")
@@ -345,10 +45,18 @@ unique_name_in_owner = true
 position = Vector2(756, 1854)
 id = 4
 
-[node name="UI_Root" type="Node2D" parent="." unique_id=231561756]
+[node name="UI_Root" type="CanvasLayer" parent="." unique_id=428984130]
 
-[node name="main_menu" parent="UI_Root" unique_id=14382973 instance=ExtResource("2_jyhfs")]
+[node name="main_menu" parent="UI_Root" unique_id=13034614 instance=ExtResource("2_jyhfs")]
 unique_name_in_owner = true
+offset_left = -36.0
+offset_top = -12.0
+offset_right = -36.0
+offset_bottom = -12.0
+
+[node name="subtitles" parent="UI_Root" unique_id=1619485495 instance=ExtResource("5_trceg")]
+unique_name_in_owner = true
+focus_mode = 2
 
 [node name="DraggedDecorationItems" type="Node2D" parent="." unique_id=1539578973]
 visible = false
@@ -370,9 +78,9 @@ metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 
 [node name="Camera2D" type="Camera2D" parent="Camera_Root" unique_id=931303835]
 top_level = true
-position = Vector2(16, -321)
-offset = Vector2(-0.27957177, -0.24967486)
-zoom = Vector2(0.099999994, 0.099999994)
+position = Vector2(-4730, -5849)
+offset = Vector2(-0.3958105, 0.27703962)
+zoom = Vector2(0.3, 0.3)
 editor_draw_limits = true
 
 [node name="PhantomCameraHost" type="Node" parent="Camera_Root/Camera2D" unique_id=297664963]
@@ -381,56 +89,5 @@ process_physics_priority = 300
 script = ExtResource("5_tbgi4")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
-[node name="Opening Animation" type="Node2D" parent="." unique_id=1945210773]
+[node name="Opening Animation" parent="." unique_id=972336297 instance=ExtResource("9_85g3d")]
 unique_name_in_owner = true
-script = ExtResource("10_jkv2x")
-
-[node name="SkyExtention" type="Sprite2D" parent="Opening Animation" unique_id=672904491]
-position = Vector2(91, -9430)
-scale = Vector2(7.5227227, 4.4077)
-texture = ExtResource("10_a8y0u")
-metadata/_edit_lock_ = true
-
-[node name="StartAnimation_Consept Photo" type="Sprite2D" parent="Opening Animation" unique_id=1565688369]
-position = Vector2(37, -924.9999)
-scale = Vector2(2.17325, 2.0627024)
-texture = ExtResource("8_85g3d")
-metadata/_edit_lock_ = true
-
-[node name="IntroTopOfTreeBg" type="Sprite2D" parent="Opening Animation" unique_id=815476116]
-modulate = Color(1, 1, 1, 0.45490196)
-position = Vector2(-89, -2310)
-scale = Vector2(14.146807, 14.76087)
-texture = ExtResource("10_eb6dy")
-metadata/_edit_lock_ = true
-
-[node name="snowflake_big" type="Sprite2D" parent="Opening Animation" unique_id=267787610]
-position = Vector2(-6334.0005, -8311)
-texture = ExtResource("10_choun")
-metadata/_edit_lock_ = true
-
-[node name="snowflake_medium" type="Sprite2D" parent="Opening Animation" unique_id=594337322]
-position = Vector2(-1811, -7943)
-scale = Vector2(0.7, 0.7)
-texture = ExtResource("10_choun")
-
-[node name="snowflake_small" type="Sprite2D" parent="Opening Animation" unique_id=646294805]
-texture = ExtResource("10_choun")
-metadata/_edit_lock_ = true
-
-[node name="Cinematic_camera" type="Node2D" parent="Opening Animation" unique_id=1420162057]
-unique_name_in_owner = true
-position = Vector2(-4730, -5849)
-script = ExtResource("5_tefeu")
-zoom = Vector2(0.3, 0.3)
-tween_resource = SubResource("Resource_jkv2x")
-draw_limits = true
-noise = SubResource("Resource_choun")
-metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
-metadata/_edit_lock_ = true
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Opening Animation" unique_id=937064452]
-unique_name_in_owner = true
-libraries/ = SubResource("AnimationLibrary_eb6dy")
-
-[connection signal="play_pressed" from="UI_Root/main_menu" to="." method="_on_main_menu_play_pressed"]

@@ -1,7 +1,6 @@
-extends Node2D
+extends Control
 
 signal play_pressed()
-@onready var camera: PhantomCamera2D = %camera
 @onready var ui: Control = %UI
 
 
@@ -12,9 +11,10 @@ func _ready() -> void:
 	ui.position = Vector2.ZERO
 
 func switch_to() -> void:
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	
 	var tween = create_tween()
 	
-	CameraManager.to_camera(camera)
 	
 	#await get_tree().create_timer(0.5).timeout
 	
@@ -26,6 +26,7 @@ func switch_to() -> void:
 	
 
 func _on_play_pressed() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var tween = create_tween()
 	
 	tween.tween_property(

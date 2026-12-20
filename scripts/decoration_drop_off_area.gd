@@ -16,7 +16,6 @@ extends Area2D
 
 const DECORATION_ITEM = preload("uid://d2h7fa3itbfaj")
 
-
 var occupied : bool = false
 var area_coziness : int = 0
 var placed_decoration_item : DecorationItem

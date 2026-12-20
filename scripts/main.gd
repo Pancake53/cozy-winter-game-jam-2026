@@ -9,8 +9,9 @@ var current_state : STATE = STATE.MAIN_MENU
 @onready var overview_camera: PhantomCamera2D = %overview_camera
 
 
-@onready var main_menu: Node2D = %main_menu
+@onready var main_menu: Control = %main_menu
 @onready var subtitles_ui: Subtitles = %subtitles
+
 
 @onready var opening_animation: Node2D = %"Opening Animation"
 
@@ -22,9 +23,12 @@ func _ready() -> void:
 	SubtitleManager.subtitle = subtitles_ui
 	#endregion
 	
-	await opening_animation.play_opening()
+	#main_menu.switch_to()
 	
-	main_menu.switch_to()
+	play_intro()
+
+func play_intro() -> void:
+	await opening_animation.play_opening()
 	for den in den_root.get_children():
 		if den is Den:
 			dens_dict[den.id] = den
@@ -32,11 +36,12 @@ func _ready() -> void:
 			
 		else:
 			push_error('Tried adding: ', den, ' to den dict. Not of class Den')
-
-
-func _on_main_menu_play_pressed() -> void:
+			
 	current_state = STATE.FIRST_DEN
 	dens_dict[int(STATE.FIRST_DEN)].enter_level()
+
+func _on_main_menu_play_pressed() -> void:
+	play_intro()
 
 #region Signals
 

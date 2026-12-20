@@ -1,15 +1,14 @@
 [gd_scene format=3 uid="uid://cihf56dq2xn1x"]
 
 [ext_resource type="Script" uid="uid://bh7tko53j6f5n" path="res://scripts/UI/main_menu.gd" id="1_qwnig"]
-[ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="2_5jstl"]
-[ext_resource type="Resource" uid="uid://d3kk2855iebut" path="res://resources/camera_tween.tres" id="3_5jstl"]
 
-[node name="main_menu" type="Node2D" unique_id=13034614]
+[node name="main_menu" type="Control" unique_id=99458255]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_qwnig")
 
 [node name="UI" type="Control" parent="." unique_id=961256197]
 unique_name_in_owner = true
-layout_mode = 3
 anchors_preset = 0
 mouse_filter = 1
 
@@ -47,13 +46,5 @@ layout_mode = 2
 [node name="Play" type="Button" parent="UI/title + buttons/PanelContainer/MarginContainer/VBoxContainer" unique_id=615980276]
 layout_mode = 2
 text = "Play"
-
-[node name="camera" type="Node2D" parent="." unique_id=16412398]
-unique_name_in_owner = true
-position = Vector2(575, 322)
-script = ExtResource("2_5jstl")
-tween_resource = ExtResource("3_5jstl")
-draw_limits = true
-metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 
 [connection signal="pressed" from="UI/title + buttons/PanelContainer/MarginContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
