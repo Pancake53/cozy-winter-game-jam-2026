@@ -101,9 +101,8 @@ intro_music = ExtResource("3_jbj1t")
 outro_music = ExtResource("4_muem4")
 
 [node name="Background_Root" type="Node2D" parent="." unique_id=793326805]
-position = Vector2(-910, -5006)
+position = Vector2(-1097, -4992)
 scale = Vector2(6, 6)
-metadata/_edit_lock_ = true
 
 [node name="1Background" type="Sprite2D" parent="Background_Root" unique_id=1952232886]
 unique_name_in_owner = true
@@ -240,8 +239,8 @@ metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 
 [node name="Camera2D" type="Camera2D" parent="Camera_Root" unique_id=931303835]
 top_level = true
-position = Vector2(-566.0601, -2994.146)
-zoom = Vector2(0.13518018, 0.13518018)
+position = Vector2(-1456, 4331)
+zoom = Vector2(0.5, 0.5)
 editor_draw_limits = true
 
 [node name="PhantomCameraHost" type="Node" parent="Camera_Root/Camera2D" unique_id=297664963]
