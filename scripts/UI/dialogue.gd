@@ -29,8 +29,8 @@ func play_subtitles(text: String, duration : float = 5.0) -> void:
 		
 
 func play_queue() -> void:
-	DialogueManager.toggle_skippable(false)
-	DialogueManager.toggle_mouse_input(false)
+	DialogueManager.toggle_skippable(true)
+	DialogueManager.toggle_mouse_input(true)
 	playing = true
 	toggle_mouse_input(!skippable)
 	

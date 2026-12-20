@@ -115,7 +115,7 @@ theme_override_styles/panel = ExtResource("8_bmjsn")
 [node name="PhantomCamera2D" type="Node2D" parent="." unique_id=623826185]
 position = Vector2(16, 68)
 script = ExtResource("9_o2o5m")
-zoom = Vector2(0.6, 0.6)
+zoom = Vector2(0.4, 0.4)
 tween_resource = SubResource("Resource_rar8w")
 draw_limits = true
 metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
@@ -195,7 +195,7 @@ marker = NodePath("Marker2D2")
 position = Vector2(-22.795568, -10.638053)
 
 [node name="InventoryPosition" type="Marker2D" parent="." unique_id=1745850769]
-position = Vector2(-2, 483)
+position = Vector2(-5, 634)
 
 [node name="Animal2" parent="." unique_id=668394056 instance=ExtResource("14_ua2nl")]
 z_index = 200
