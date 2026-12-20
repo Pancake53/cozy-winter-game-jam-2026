@@ -51,6 +51,7 @@ func play_intro() -> void:
 	start_game()
 
 func start_game() -> void:
+
 	music_player.stream = game_loop_music
 	music_player.play(0)
 	for den in den_root.get_children():
@@ -62,7 +63,8 @@ func start_game() -> void:
 			push_error('Tried adding: ', den, ' to den dict. Not of class Den')
 	den_root.visible = true
 	current_state = STATE.FIRST_DEN
-	dens_dict[int(STATE.FIRST_DEN)].enter_level()
+	if int(STATE.FIRST_DEN) in dens_dict.keys():
+		dens_dict[int(STATE.FIRST_DEN)].enter_level()
 
 func _on_main_menu_play_pressed() -> void:
 	play_intro()
