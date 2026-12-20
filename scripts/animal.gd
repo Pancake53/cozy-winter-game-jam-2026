@@ -1,4 +1,4 @@
-extends Node2D
+class_name Animal extends Node2D
 
 @export var sprite : Sprite2D 
 
@@ -7,10 +7,13 @@ extends Node2D
 var is_awake := false
 
 enum Reaction {INTRODUCTION, POSITIVE, NEGATIVE, OUTRO}
+@export var dialogues : Dictionary[Reaction, PackedStringArray] = {}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	awake()
+	DialogueManager.dialogue = $SpeechBubble
+	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -26,4 +29,5 @@ func awake() -> void:
 	sprite.texture = awake_sprite
 
 func react(reaction : Reaction) -> void:
-	pass
+	for dialogue in dialogues[reaction]:
+		await DialogueManager.play_subtitle(dialogue)

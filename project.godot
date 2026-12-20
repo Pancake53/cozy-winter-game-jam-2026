@@ -22,6 +22,7 @@ PhantomCameraManager="*res://addons/phantom_camera/scripts/managers/phantom_came
 CameraManager="*uid://dwqiu07wf8hiw"
 SubtitleManager="*uid://8kvieab75xi5"
 Inventory="*uid://brnxqjc5sqopm"
+DialogueManager="*uid://d3mtv3d8ya5v3"
 
 [display]
 
