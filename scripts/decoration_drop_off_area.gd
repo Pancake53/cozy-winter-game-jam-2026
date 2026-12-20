@@ -135,6 +135,7 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 func handle_selection() -> void:
 	item_container.selected = !item_container.selected
 	if item_container.selected:
+		area_selected.emit(category_id)
 		show_ui()
 	else:
 		unselect()
@@ -143,6 +144,7 @@ func handle_selection() -> void:
 func unselect() -> void:
 	hide_ui()
 	item_container.selected = false
+	
 
 #endregion
 
