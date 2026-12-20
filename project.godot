@@ -41,7 +41,7 @@ enabled=PackedStringArray("res://addons/phantom_camera/plugin.cfg")
 
 common/auto_focus_strategy=1
 theme/custom="uid://cqwe3n623vqa"
-theme/custom_font="uid://cxy2bxe1ml6rq"
+theme/custom_font="uid://bm1ht4xx72x5f"
 
 [input]
 

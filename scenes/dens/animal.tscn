@@ -16,17 +16,18 @@ texture = ExtResource("3_dnt0i")
 
 [node name="SpeechBubble" type="PanelContainer" parent="." unique_id=1217099630]
 z_index = 300
-custom_minimum_size = Vector2(500, 300)
+custom_minimum_size = Vector2(800, 300)
 offset_left = 133.0
 offset_top = -385.0
 offset_right = 633.0
 offset_bottom = -85.0
-scale = Vector2(2.358, 1)
 theme = ExtResource("4_28gc3")
 theme_type_variation = &"AnimalTextBubble"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="SpeechBubble" unique_id=1217380511]
 layout_mode = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
-text = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+text = "This is some dialogue that we can test. I guess. hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello"
 resize_font_to_fit = true
+minimum_font_size = 25
+maximum_font_size = 25

@@ -1,11 +1,18 @@
 [gd_scene format=3 uid="uid://4v2anfk4ncbg"]
 
 [ext_resource type="Script" uid="uid://2iab6mtrnrwt" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="Texture2D" uid="uid://t3sc6y5wvink" path="res://assets/images/Den ground area/den_general_background.png" id="2_choun"]
 [ext_resource type="PackedScene" uid="uid://cihf56dq2xn1x" path="res://scenes/UI/main_menu.tscn" id="2_jyhfs"]
+[ext_resource type="AudioStream" uid="uid://dwmp1ytrh1oyr" path="res://assets/Music/intro/mainthemewintergameham2026(2).mp3" id="3_jbj1t"]
 [ext_resource type="PackedScene" uid="uid://dls6db28b4vaj" path="res://scenes/dens/den.tscn" id="3_tipki"]
+[ext_resource type="PackedScene" uid="uid://dmpbm3kjdm1km" path="res://scenes/dens/second_den.tscn" id="4_a8y0u"]
+[ext_resource type="AudioStream" uid="uid://fbh52x7ig2td" path="res://assets/Music/outro/mainthemewintergameham2026(3).mp3" id="4_muem4"]
+[ext_resource type="PackedScene" uid="uid://chx4qneh8atc1" path="res://scenes/dens/third_den.tscn" id="5_jkv2x"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_tbgi4"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="5_tefeu"]
 [ext_resource type="PackedScene" uid="uid://bgv0occ3xqqav" path="res://scenes/UI/subtitles.tscn" id="5_trceg"]
+[ext_resource type="PackedScene" uid="uid://yao3or7eoily" path="res://scenes/dens/forth_den.tscn" id="6_jbj1t"]
+[ext_resource type="PackedScene" uid="uid://c3spdhyw40jco" path="res://scenes/dens/fifth_den.tscn" id="7_muem4"]
 [ext_resource type="Resource" uid="uid://d3kk2855iebut" path="res://resources/camera_tween.tres" id="8_tipki"]
 [ext_resource type="PackedScene" uid="uid://c23x133vlvrnt" path="res://scenes/opening_animation.tscn" id="9_85g3d"]
 [ext_resource type="AudioStream" uid="uid://fa2dany6wyvm" path="res://assets/Music/Gameplay loop/Frost Bite.wav" id="10_choun"]
@@ -14,31 +21,48 @@
 
 [node name="main" type="Node2D" unique_id=1790289]
 script = ExtResource("1_sugp2")
+game_loop_music = ExtResource("10_choun")
+intro_music = ExtResource("3_jbj1t")
+outro_music = ExtResource("4_muem4")
 
 [node name="Background_Root" type="Node2D" parent="." unique_id=793326805]
+z_index = -1000
+
+[node name="Sprite2D" type="Sprite2D" parent="Background_Root" unique_id=988033902]
+z_index = -100
+scale = Vector2(3.2, 3.2)
+texture = ExtResource("2_choun")
 
 [node name="Den_Root" type="Node2D" parent="." unique_id=1657376180]
 unique_name_in_owner = true
 
 [node name="den" parent="Den_Root" unique_id=1721823605 instance=ExtResource("3_tipki")]
 unique_name_in_owner = true
-position = Vector2(-1087, 358)
+position = Vector2(-1160, -1832)
 id = 1
 
-[node name="den2" parent="Den_Root" unique_id=996741126 instance=ExtResource("3_tipki")]
+[node name="den2" parent="Den_Root" unique_id=2118435198 instance=ExtResource("4_a8y0u")]
 unique_name_in_owner = true
-position = Vector2(612, 469)
+position = Vector2(1617, -1344)
 id = 2
 
-[node name="den3" parent="Den_Root" unique_id=738894373 instance=ExtResource("3_tipki")]
+[node name="den3" parent="Den_Root" unique_id=1250359909 instance=ExtResource("5_jkv2x")]
 unique_name_in_owner = true
-position = Vector2(-956, 1330)
+position = Vector2(2275, 251)
+scale = Vector2(1.2, 1.2)
 id = 3
 
-[node name="den4" parent="Den_Root" unique_id=1465558486 instance=ExtResource("3_tipki")]
+[node name="den4" parent="Den_Root" unique_id=1816490510 instance=ExtResource("6_jbj1t")]
 unique_name_in_owner = true
-position = Vector2(756, 1854)
+position = Vector2(-2146, -73)
+scale = Vector2(1.1, 1.1)
 id = 4
+
+[node name="den5" parent="Den_Root" unique_id=626478233 instance=ExtResource("7_muem4")]
+unique_name_in_owner = true
+position = Vector2(20, 1517)
+scale = Vector2(1.2, 1.2)
+id = 5
 
 [node name="UI_Root" type="CanvasLayer" parent="." unique_id=428984130]
 
@@ -81,10 +105,12 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 unique_name_in_owner = true
 
 [node name="MusicPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1359262623]
+unique_name_in_owner = true
 stream = ExtResource("10_choun")
 autoplay = true
 
-[node name="AudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1223921770]
+[node name="SoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1223921770]
+unique_name_in_owner = true
 stream = SubResource("AudioStream_85g3d")
 
 [connection signal="play_pressed" from="UI_Root/main_menu" to="." method="_on_main_menu_play_pressed"]

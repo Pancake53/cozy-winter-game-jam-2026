@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://cxy2bxe1ml6rq"
-path="res://.godot/imported/MoreSugar-Regular.otf-713378bd49e70f87b276bcfb0ef89bc8.fontdata"
+uid="uid://dyf8oeq3cjva0"
+path="res://.godot/imported/Sniglet-ExtraBold.ttf-9c428787985bab8fef83dad780908fda.fontdata"
 
 [deps]
 
-source_file="res://assets/font/MoreSugar-Regular.otf"
-dest_files=["res://.godot/imported/MoreSugar-Regular.otf-713378bd49e70f87b276bcfb0ef89bc8.fontdata"]
+source_file="res://assets/font/Sniglet-ExtraBold.ttf"
+dest_files=["res://.godot/imported/Sniglet-ExtraBold.ttf-9c428787985bab8fef83dad780908fda.fontdata"]
 
 [params]
 

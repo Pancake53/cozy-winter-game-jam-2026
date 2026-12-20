@@ -1,12 +1,18 @@
 [gd_scene format=3 uid="uid://dmpbm3kjdm1km"]
 
 [ext_resource type="Script" uid="uid://ppauy6tmhb2n" path="res://scripts/den.gd" id="1_lia1a"]
+[ext_resource type="Script" uid="uid://23qvcjexoyip" path="res://scripts/coziness_for_category.gd" id="2_7xuoq"]
 [ext_resource type="Texture2D" uid="uid://bo1a7844hgjgj" path="res://assets/images/Den ground area/IMG_0534.png" id="2_wbw3s"]
 [ext_resource type="PackedScene" uid="uid://bm6qr18gycdb6" path="res://scenes/UI/progress_container.tscn" id="3_xqia3"]
+[ext_resource type="Resource" uid="uid://cew47itqcxmci" path="res://resources/decoration_items_data/lighting/lit_flower_lights.res" id="4_0odca"]
 [ext_resource type="PackedScene" uid="uid://ca3s1nx46fvfl" path="res://scenes/UI/item_container.tscn" id="4_8su4a"]
 [ext_resource type="StyleBox" uid="uid://cp8x0apk1r1lp" path="res://resources/inventory_styleboxes/lighting_inventory_stylebox.tres" id="5_q72nq"]
+[ext_resource type="Resource" uid="uid://ck1cqusav742h" path="res://resources/decoration_items_data/lighting/unlit_flower_lights.res" id="5_w4koj"]
+[ext_resource type="Resource" uid="uid://bagm0ekny86bh" path="res://resources/decoration_items_data/lighting/candles.res" id="6_371el"]
 [ext_resource type="StyleBox" uid="uid://c8wa1n0iullj1" path="res://resources/inventory_styleboxes/furniture_inventory_stylebox.tres" id="6_xnbs6"]
 [ext_resource type="StyleBox" uid="uid://ciyqs47ln00no" path="res://resources/inventory_styleboxes/hangable_inventory_stylebox.tres" id="7_s2u2j"]
+[ext_resource type="Resource" uid="uid://dssklo2nx88b4" path="res://resources/decoration_items_data/wall_hangables/rabbit_frame.res" id="7_y8yei"]
+[ext_resource type="Resource" uid="uid://c7a8226iq0g87" path="res://resources/decoration_items_data/furniture/green_bedside.res" id="8_6mec7"]
 [ext_resource type="StyleBox" uid="uid://cof754tjkk0f5" path="res://resources/inventory_styleboxes/bedding_inventory_stylebox.tres" id="8_jmpoi"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="9_w6gfj"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="10_7xuoq"]
@@ -18,12 +24,40 @@
 [ext_resource type="Texture2D" uid="uid://bothehyugyb6r" path="res://assets/images/Animals/Closed eyes asleep ver/Hedgehog_close.png" id="16_8su4a"]
 [ext_resource type="Texture2D" uid="uid://c6wyycqvlm0bv" path="res://assets/images/Animals/Awake staring at player ver/Beaver_open.png" id="17_q72nq"]
 
+[sub_resource type="Resource" id="Resource_yovhb"]
+script = ExtResource("2_7xuoq")
+coziness_values = Dictionary[ExtResource("12_w4koj"), int]({
+ExtResource("4_0odca"): 60,
+ExtResource("5_w4koj"): 60,
+ExtResource("6_371el"): -60
+})
+metadata/_custom_type_script = "uid://23qvcjexoyip"
+
+[sub_resource type="Resource" id="Resource_cxxe0"]
+script = ExtResource("2_7xuoq")
+coziness_values = Dictionary[ExtResource("12_w4koj"), int]({
+ExtResource("7_y8yei"): -60
+})
+metadata/_custom_type_script = "uid://23qvcjexoyip"
+
+[sub_resource type="Resource" id="Resource_yl7tj"]
+script = ExtResource("2_7xuoq")
+coziness_values = Dictionary[ExtResource("12_w4koj"), int]({
+ExtResource("8_6mec7"): -60
+})
+metadata/_custom_type_script = "uid://23qvcjexoyip"
+
 [sub_resource type="Resource" id="Resource_rar8w"]
 script = ExtResource("10_7xuoq")
 
 [node name="den" type="Node2D" unique_id=1721823605 node_paths=PackedStringArray("inventory_position_marker")]
 script = ExtResource("1_lia1a")
 inventory_position_marker = NodePath("InventoryPosition")
+coziness_values = Dictionary[int, ExtResource("2_7xuoq")]({
+0: SubResource("Resource_yovhb"),
+1: SubResource("Resource_yl7tj"),
+2: SubResource("Resource_cxxe0")
+})
 
 [node name="DenSelectingArea" type="Area2D" parent="." unique_id=2038938061]
 monitoring = false
@@ -33,6 +67,7 @@ monitorable = false
 polygon = PackedVector2Array(-12, -466, 588, -300, 716, 16, 706, 309, 1, 455, -673, 367, -798, 27, -602, -363)
 
 [node name="DenBackground" type="Sprite2D" parent="." unique_id=215178805]
+visible = false
 texture = ExtResource("2_wbw3s")
 region_enabled = true
 region_rect = Rect2(1040.7577, 448.47845, 1416.4674, 816.46246)

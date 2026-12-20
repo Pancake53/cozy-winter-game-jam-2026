@@ -2,18 +2,43 @@
 
 [ext_resource type="Script" uid="uid://ppauy6tmhb2n" path="res://scripts/den.gd" id="1_0p1a0"]
 [ext_resource type="Texture2D" uid="uid://t3sc6y5wvink" path="res://assets/images/Den ground area/den_general_background.png" id="2_b0e0v"]
+[ext_resource type="Script" uid="uid://23qvcjexoyip" path="res://scripts/coziness_for_category.gd" id="2_cxxe0"]
 [ext_resource type="PackedScene" uid="uid://bm6qr18gycdb6" path="res://scenes/UI/progress_container.tscn" id="3_tajly"]
 [ext_resource type="PackedScene" uid="uid://p38iip0dnryb" path="res://scenes/decoration_drop_off_area.tscn" id="3_ygf2p"]
 [ext_resource type="PackedScene" uid="uid://ca3s1nx46fvfl" path="res://scenes/UI/item_container.tscn" id="4_rar8w"]
+[ext_resource type="Resource" uid="uid://bte5r8v417ee6" path="res://resources/decoration_items_data/wearables/red_cover.res" id="4_yl7tj"]
+[ext_resource type="Resource" uid="uid://dhiaqtke14uf4" path="res://resources/decoration_items_data/wearables/blue_cover.res" id="5_7rhv3"]
 [ext_resource type="StyleBox" uid="uid://cp8x0apk1r1lp" path="res://resources/inventory_styleboxes/lighting_inventory_stylebox.tres" id="5_b0e0v"]
+[ext_resource type="Resource" uid="uid://dcytrx42ykvo4" path="res://resources/decoration_items_data/wearables/green_cover.res" id="6_dbcc2"]
 [ext_resource type="StyleBox" uid="uid://c8wa1n0iullj1" path="res://resources/inventory_styleboxes/furniture_inventory_stylebox.tres" id="6_pey47"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="7_5ghhf"]
 [ext_resource type="StyleBox" uid="uid://ciyqs47ln00no" path="res://resources/inventory_styleboxes/hangable_inventory_stylebox.tres" id="7_6a1ws"]
+[ext_resource type="Resource" uid="uid://bagm0ekny86bh" path="res://resources/decoration_items_data/lighting/candles.res" id="7_ouci8"]
 [ext_resource type="Script" uid="uid://bvppbkeylxvhw" path="res://scripts/decoration_item_data.gd" id="7_tajly"]
 [ext_resource type="Resource" uid="uid://bjfv8g3d6460w" path="res://resources/decoration_items_data/new_resource.res" id="8_5ghhf"]
+[ext_resource type="Resource" uid="uid://cjxw7qxtgd06x" path="res://resources/decoration_items_data/lighting/lit_snow_lights.res" id="8_d6b36"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="8_m5ql1"]
 [ext_resource type="StyleBox" uid="uid://cof754tjkk0f5" path="res://resources/inventory_styleboxes/bedding_inventory_stylebox.tres" id="8_yw2pc"]
+[ext_resource type="Resource" uid="uid://hj1u006lp0w0" path="res://resources/decoration_items_data/lighting/unlit_snow_lights.res" id="9_55gkc"]
 [ext_resource type="PackedScene" uid="uid://cr0s447lobhvx" path="res://scenes/dens/animal.tscn" id="15_pey47"]
+
+[sub_resource type="Resource" id="Resource_jbj1t"]
+script = ExtResource("2_cxxe0")
+coziness_values = Dictionary[ExtResource("7_tajly"), int]({
+ExtResource("4_yl7tj"): 60,
+ExtResource("5_7rhv3"): 60,
+ExtResource("6_dbcc2"): 60
+})
+metadata/_custom_type_script = "uid://23qvcjexoyip"
+
+[sub_resource type="Resource" id="Resource_b0e0v"]
+script = ExtResource("2_cxxe0")
+coziness_values = Dictionary[ExtResource("7_tajly"), int]({
+ExtResource("7_ouci8"): 60,
+ExtResource("8_d6b36"): -60,
+ExtResource("9_55gkc"): -60
+})
+metadata/_custom_type_script = "uid://23qvcjexoyip"
 
 [sub_resource type="Resource" id="Resource_rar8w"]
 script = ExtResource("8_m5ql1")
@@ -21,6 +46,10 @@ script = ExtResource("8_m5ql1")
 [node name="den" type="Node2D" unique_id=1721823605 node_paths=PackedStringArray("inventory_position_marker")]
 script = ExtResource("1_0p1a0")
 inventory_position_marker = NodePath("InventoryPosition")
+coziness_values = Dictionary[int, ExtResource("2_cxxe0")]({
+0: SubResource("Resource_b0e0v"),
+4: SubResource("Resource_jbj1t")
+})
 
 [node name="DenSelectingArea" type="Area2D" parent="." unique_id=2038938061]
 monitoring = false
@@ -30,6 +59,7 @@ monitorable = false
 polygon = PackedVector2Array(-12, -466, 588, -300, 716, 16, 706, 309, 1, 455, -673, 367, -798, 27, -602, -363)
 
 [node name="DenBackground" type="Sprite2D" parent="." unique_id=482322719]
+visible = false
 scale = Vector2(4, 4)
 texture = ExtResource("2_b0e0v")
 region_enabled = true
