@@ -1,0 +1,7 @@
+extends Resource
+class_name DecorationItemData
+
+@export var texture : Texture2D
+@export var category_id : DecorationItem.Category
+@export var size_multiplier : Vector2 = 0.1 * Vector2.ONE
+@export var offset : Vector2 = Vector2.ZERO

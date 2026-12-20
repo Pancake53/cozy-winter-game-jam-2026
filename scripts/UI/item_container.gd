@@ -1,5 +1,7 @@
 class_name ItemContainer extends CenterContainer
 
+var selected : bool = false
+var loaded = false
 @onready var h_box_container: HBoxContainer = %HBoxContainer
 
 func add_item(decoration: DecorationItem) -> void:

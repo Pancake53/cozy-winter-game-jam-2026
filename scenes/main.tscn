@@ -350,62 +350,6 @@ id = 4
 [node name="main_menu" parent="UI_Root" unique_id=14382973 instance=ExtResource("2_jyhfs")]
 unique_name_in_owner = true
 
-[node name="subtitles" parent="UI_Root" unique_id=1619485495 instance=ExtResource("5_trceg")]
-unique_name_in_owner = true
-
-[node name="items" type="Node2D" parent="." unique_id=1413302283]
-visible = false
-
-[node name="Decoration Item" parent="items" unique_id=901734932 instance=ExtResource("9_85g3d")]
-z_index = 10
-offset_right = 52.0
-offset_bottom = 52.0
-
-[node name="Decoration Item2" parent="items" unique_id=1658540841 instance=ExtResource("9_85g3d")]
-z_index = 10
-offset_right = 52.0
-offset_bottom = 52.0
-
-[node name="Decoration Item3" parent="items" unique_id=1584654614 instance=ExtResource("9_85g3d")]
-z_index = 10
-offset_right = 52.0
-offset_bottom = 52.0
-
-[node name="Decoration Item4" parent="items" unique_id=1720925549 instance=ExtResource("9_85g3d")]
-z_index = 10
-offset_right = 52.0
-offset_bottom = 52.0
-
-[node name="Decoration Item5" parent="items" unique_id=264112008 instance=ExtResource("9_85g3d")]
-z_index = 10
-offset_right = 52.0
-offset_bottom = 52.0
-
-[node name="Decoration Item6" parent="items" unique_id=216270397 instance=ExtResource("9_85g3d")]
-z_index = 10
-offset_right = 52.0
-offset_bottom = 52.0
-
-[node name="Decoration Item7" parent="items" unique_id=660772943 instance=ExtResource("9_85g3d")]
-z_index = 10
-offset_right = 52.0
-offset_bottom = 52.0
-
-[node name="Decoration Item8" parent="items" unique_id=1715987557 instance=ExtResource("9_85g3d")]
-z_index = 10
-offset_right = 52.0
-offset_bottom = 52.0
-
-[node name="Decoration Item9" parent="items" unique_id=44579857 instance=ExtResource("9_85g3d")]
-z_index = 10
-offset_right = 52.0
-offset_bottom = 52.0
-
-[node name="Decoration Item10" parent="items" unique_id=96062396 instance=ExtResource("9_85g3d")]
-z_index = 10
-offset_right = 52.0
-offset_bottom = 52.0
-
 [node name="DraggedDecorationItems" type="Node2D" parent="." unique_id=1539578973]
 visible = false
 z_index = 20

@@ -1,8 +1,11 @@
-class_name DecorationItem extends TextureRect
+class_name DecorationItem extends Control
 
+@export var texture_rect : TextureRect
+@export var decoration_item_data : DecorationItemData
 @export var new_texture : Texture2D
 @export var category_id : int
 @export var coziness : int
+
 signal decoration_set(decoration : DecorationItem)
 var selected : bool = false:
 	set(value):
@@ -11,7 +14,26 @@ var selected : bool = false:
 var setted : bool = false
 var current_area : DecorationDropOffArea
 var parent_container : Control
+var inventory_size : Vector2
+var inventory_scale : Vector2
 
+enum Category {LIGHTING, FURNITURE, WALL_HANGABLES, BEDDING, WEARABLES}
+
+enum DefaultComfiness {LIKED=60, NEUTRAL=10, DISLIKED=-40}
+
+func _ready() -> void:
+	pass
+
+func load_data() -> void:
+	if decoration_item_data:
+		print("new item")
+		category_id = decoration_item_data.category_id
+		texture_rect.texture = decoration_item_data.texture
+		print(decoration_item_data.size_multiplier)
+		print(scale)
+		
+		print(scale)
+		
 func _gui_input(event: InputEvent) -> void:
 	if setted:
 		return
@@ -21,18 +43,25 @@ func _gui_input(event: InputEvent) -> void:
 	if event is not InputEventMouseMotion:
 		print_debug('area 2d event: ', event)
 		if event.is_action_pressed("mouse_left"):
+			inventory_size = texture_rect.size
+			inventory_scale = texture_rect.scale
 			selected = true
 			print(global_position)
 			parent_container = get_parent()
 			var global_position_temp = global_position
 			top_level = true
+			texture_rect.size = texture_rect.texture.get_size()
+			texture_rect.scale = decoration_item_data.size_multiplier
 			global_position = global_position_temp
+			
 			print_debug(global_position)
 
 func _input(event) -> void:
+	if not selected:
+		return
 	if event is InputEventMouseMotion:
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-			self.position += event.relative
+			self.position += event.relative / get_viewport().get_camera_2d().zoom
 	
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
@@ -82,7 +111,6 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area is not DecorationDropOffArea:
 		return
 		
-	
 	if area.category_id == category_id:
 		print_debug("area entered")
 		area._debug()
@@ -99,16 +127,27 @@ func _on_area_2d_area_exited(area: Area2D) -> void:
 #endregion
 
 func handle_drop_off() -> void:
+	top_level = false
 	# Put at the decorations intendet spot
-	global_position = current_area.marker.global_position
+	var final_position := current_area.marker.global_position + decoration_item_data.offset
 	# Emit self to remove from the UI
 	print_debug("dropped off")
 	setted = true
-	decoration_set.emit(self)
-	top_level = false
+	decoration_set.emit(self, current_area)
+	global_position = final_position
+	
 
 func handle_return() -> void:
+	texture_rect.size = Vector2(64,64)
+	texture_rect.scale = inventory_scale
+	top_level = false
+	texture_rect.size = Vector2(64,64)
 	position = Vector2.ZERO
 	reparent(parent_container)
 	print_debug("returned")
-	top_level = false
+	texture_rect.size = Vector2(64,64)
+	#texture_rect.scale = Vector2.ONE	
+
+
+func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	pass # Replace with function body.

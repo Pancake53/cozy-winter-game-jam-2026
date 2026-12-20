@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://ccsm86hg6n6ei" path="res://scripts/decoration_item.gd" id="1_5bt3k"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5mqdd"]
+size = Vector2(64, 64)
+
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_5bt3k"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_x7a1t"]
@@ -9,25 +12,35 @@ width = 52
 height = 52
 noise = SubResource("FastNoiseLite_5bt3k")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5mqdd"]
-size = Vector2(52, 52)
-
-[node name="Decoration Item" type="TextureRect" unique_id=1658540841]
-z_index = 200
-z_as_relative = false
-mouse_filter = 0
-texture = SubResource("NoiseTexture2D_x7a1t")
-stretch_mode = 2
+[node name="Control" type="Control" unique_id=926140665 node_paths=PackedStringArray("texture_rect")]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 1
 script = ExtResource("1_5bt3k")
-category_id = 1
-coziness = 10
+texture_rect = NodePath("Decoration Item")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1801639872]
 position = Vector2(79, 78)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1482968110]
-position = Vector2(-53, -52)
+position = Vector2(-47, -46)
 shape = SubResource("RectangleShape2D_5mqdd")
+
+[node name="Decoration Item" type="TextureRect" parent="." unique_id=1658540841]
+z_index = 200
+z_as_relative = false
+custom_minimum_size = Vector2(64, 64)
+propagate_maximum_size = true
+layout_mode = 1
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture = SubResource("NoiseTexture2D_x7a1t")
+expand_mode = 1
+stretch_mode = 5
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

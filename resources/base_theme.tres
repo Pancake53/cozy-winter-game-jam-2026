@@ -1,9 +1,25 @@
 [gd_resource type="Theme" format=3 uid="uid://cqwe3n623vqa"]
 
+[ext_resource type="Texture2D" uid="uid://wjb55xrhd7ee" path="res://assets/Ui/Comfort bar/Comfort bar.png" id="1_1ffvk"]
+[ext_resource type="Texture2D" uid="uid://cl7tflev3yg52" path="res://assets/Ui/Comfort bar/Bar filler.png" id="2_f1q2c"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_trhpt"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5bt3k"]
+texture = ExtResource("1_1ffvk")
+region_rect = Rect2(1160.2319, 227.5694, 448.7954, 172.61359)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f8kr5"]
+texture = ExtResource("2_f1q2c")
+region_rect = Rect2(1160.2319, 227.5694, 448.7954, 172.61359)
+
 [resource]
 Label/constants/outline_size = 4
 MarginContainer/constants/margin_bottom = 16
 MarginContainer/constants/margin_left = 16
 MarginContainer/constants/margin_right = 16
 MarginContainer/constants/margin_top = 16
+PanelContainer/styles/panel = SubResource("StyleBoxEmpty_trhpt")
+ProgressBar/styles/background = SubResource("StyleBoxTexture_5bt3k")
+ProgressBar/styles/fill = SubResource("StyleBoxTexture_f8kr5")
 VBoxContainer/constants/separation = 8

@@ -1,7 +1,7 @@
 extends Node2D
 
 
-enum STATE {MAIN_MENU, FIRST_DEN}
+enum STATE {MAIN_MENU, FIRST_DEN, SECOND_DEN, THIRD_DEN, FOURTH_DEN}
 
 var current_state : STATE = STATE.MAIN_MENU
 
