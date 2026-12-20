@@ -50,36 +50,41 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -903.00006
-offset_top = -436.00003
-offset_right = -671.00006
-offset_bottom = -323.00003
+offset_left = -353.00006
+offset_top = -109.0
+offset_right = -121.00006
+offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 
 [node name="item_container_wearables" parent="UI" unique_id=2011933875 instance=ExtResource("4_rar8w")]
+visible = false
 layout_mode = 0
 
 [node name="item_container_lighting" parent="UI" unique_id=2116358700 instance=ExtResource("4_rar8w")]
+visible = false
 layout_mode = 0
 
 [node name="PanelContainer" parent="UI/item_container_lighting" index="0" unique_id=1445394954]
 theme_override_styles/panel = ExtResource("5_b0e0v")
 
 [node name="item_container_furniture" parent="UI" unique_id=1484672296 instance=ExtResource("4_rar8w")]
+visible = false
 layout_mode = 0
 
 [node name="PanelContainer" parent="UI/item_container_furniture" index="0" unique_id=1445394954]
 theme_override_styles/panel = ExtResource("6_pey47")
 
 [node name="item_container_hangable" parent="UI" unique_id=585734895 instance=ExtResource("4_rar8w")]
+visible = false
 layout_mode = 0
 
 [node name="PanelContainer" parent="UI/item_container_hangable" index="0" unique_id=1445394954]
 theme_override_styles/panel = ExtResource("7_6a1ws")
 
 [node name="item_container_bedding" parent="UI" unique_id=1641171661 instance=ExtResource("4_rar8w")]
+visible = false
 layout_mode = 0
 
 [node name="PanelContainer" parent="UI/item_container_bedding" index="0" unique_id=1445394954]
