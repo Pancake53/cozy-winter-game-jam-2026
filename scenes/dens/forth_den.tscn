@@ -2,11 +2,16 @@
 
 [ext_resource type="Script" uid="uid://ppauy6tmhb2n" path="res://scripts/den.gd" id="1_hoch1"]
 [ext_resource type="Texture2D" uid="uid://dotv8wgdqrue1" path="res://assets/images/Den ground area/IMG_0533.png" id="2_3d3p6"]
+[ext_resource type="Script" uid="uid://23qvcjexoyip" path="res://scripts/coziness_for_category.gd" id="2_oe4ad"]
 [ext_resource type="PackedScene" uid="uid://bm6qr18gycdb6" path="res://scenes/UI/progress_container.tscn" id="3_3d3p6"]
 [ext_resource type="PackedScene" uid="uid://ca3s1nx46fvfl" path="res://scenes/UI/item_container.tscn" id="4_kjs2g"]
+[ext_resource type="Resource" uid="uid://c7a8226iq0g87" path="res://resources/decoration_items_data/furniture/green_bedside.res" id="4_ptxnl"]
 [ext_resource type="StyleBox" uid="uid://cp8x0apk1r1lp" path="res://resources/inventory_styleboxes/lighting_inventory_stylebox.tres" id="5_02gvj"]
+[ext_resource type="Resource" uid="uid://t8ja7cewbd2g" path="res://resources/decoration_items_data/furniture/alarm_clock.res" id="5_sy8ni"]
+[ext_resource type="Resource" uid="uid://cpolxoe6dx5ow" path="res://resources/decoration_items_data/furniture/chest_bedside.res" id="6_7nwtr"]
 [ext_resource type="StyleBox" uid="uid://c8wa1n0iullj1" path="res://resources/inventory_styleboxes/furniture_inventory_stylebox.tres" id="6_yt3kn"]
 [ext_resource type="StyleBox" uid="uid://ciyqs47ln00no" path="res://resources/inventory_styleboxes/hangable_inventory_stylebox.tres" id="7_cpibh"]
+[ext_resource type="Resource" uid="uid://bqbayl2dfatgq" path="res://resources/decoration_items_data/bedding/orange_rug.res" id="7_rpwmu"]
 [ext_resource type="StyleBox" uid="uid://cof754tjkk0f5" path="res://resources/inventory_styleboxes/bedding_inventory_stylebox.tres" id="8_oe4ad"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="9_ptxnl"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="10_sy8ni"]
@@ -17,12 +22,32 @@
 [ext_resource type="Texture2D" uid="uid://com5v0e88u1sh" path="res://assets/images/Animals/Awake staring at player ver/Fox_open.png" id="15_3d3p6"]
 [ext_resource type="Texture2D" uid="uid://o4ek4kav4ker" path="res://assets/images/Animals/Closed eyes asleep ver/Fox_close.png" id="16_kjs2g"]
 
+[sub_resource type="Resource" id="Resource_d6b36"]
+script = ExtResource("2_oe4ad")
+coziness_values = Dictionary[ExtResource("12_rpwmu"), int]({
+ExtResource("4_ptxnl"): 60,
+ExtResource("5_sy8ni"): -60,
+ExtResource("6_7nwtr"): -60
+})
+metadata/_custom_type_script = "uid://23qvcjexoyip"
+
+[sub_resource type="Resource" id="Resource_55gkc"]
+script = ExtResource("2_oe4ad")
+coziness_values = Dictionary[ExtResource("12_rpwmu"), int]({
+ExtResource("7_rpwmu"): 60
+})
+metadata/_custom_type_script = "uid://23qvcjexoyip"
+
 [sub_resource type="Resource" id="Resource_rar8w"]
 script = ExtResource("10_sy8ni")
 
 [node name="den" type="Node2D" unique_id=1721823605 node_paths=PackedStringArray("inventory_position_marker")]
 script = ExtResource("1_hoch1")
 inventory_position_marker = NodePath("InventoryPosition")
+coziness_values = Dictionary[int, ExtResource("2_oe4ad")]({
+1: SubResource("Resource_d6b36"),
+3: SubResource("Resource_55gkc")
+})
 
 [node name="DenSelectingArea" type="Area2D" parent="." unique_id=2038938061]
 monitoring = false
@@ -32,6 +57,7 @@ monitorable = false
 polygon = PackedVector2Array(-12, -466, 588, -300, 716, 16, 706, 309, 1, 455, -673, 367, -798, 27, -602, -363)
 
 [node name="DenBackground2" type="Sprite2D" parent="." unique_id=941862589]
+visible = false
 texture = ExtResource("2_3d3p6")
 region_enabled = true
 region_rect = Rect2(945.8202, 262.40094, 1508.4613, 998.99664)

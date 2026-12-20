@@ -5,9 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://cl7tflev3yg52" path="res://assets/Ui/Comfort bar/Bar filler.png" id="2_f1q2c"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dnt0i"]
-content_margin_left = 31.0
-content_margin_top = 72.0
-content_margin_right = 124.0
+content_margin_left = 63.0
+content_margin_top = 96.0
+content_margin_right = 181.0
 content_margin_bottom = 89.0
 texture = ExtResource("1_f1q2c")
 region_rect = Rect2(243.77927, 12.968277, 1535.4958, 656.21704)

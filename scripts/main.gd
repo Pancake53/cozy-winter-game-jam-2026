@@ -1,7 +1,7 @@
 extends Node2D
 
 
-enum STATE {MAIN_MENU, FIRST_DEN, SECOND_DEN, THIRD_DEN, FOURTH_DEN}
+enum STATE {MAIN_MENU, FIRST_DEN, SECOND_DEN, THIRD_DEN, FOURTH_DEN, FIFTH_DEN}
 
 var current_state : STATE = STATE.MAIN_MENU
 
@@ -18,9 +18,9 @@ var current_state : STATE = STATE.MAIN_MENU
 @onready var music_player: AudioStreamPlayer2D = %MusicPlayer
 @onready var sfx_player: AudioStreamPlayer2D = %SoundPlayer
 
-#var game_loop_music : AudioStream = preload()
-#var intro_music : AudioStream = preload()
-#var intro_music : AudioStream = preload()
+@export var game_loop_music : AudioStream
+@export var intro_music : AudioStream
+@export var outro_music : AudioStream
 
 
 var dens_dict : Dictionary = {}
@@ -36,10 +36,15 @@ func _ready() -> void:
 	play_intro()
 
 func play_intro() -> void:
+	music_player.stream = intro_music
+	music_player.play(0)
 	await opening_animation.play_opening()
+	
 	start_game()
 
 func start_game() -> void:
+	music_player.stream = game_loop_music
+	music_player.play(0)
 	for den in den_root.get_children():
 		if den is Den:
 			dens_dict[den.id] = den
@@ -68,3 +73,7 @@ func _input(event: InputEvent) -> void:
 	if !opening_animation.animation_has_finished and event.is_action_pressed("start_game_shortcut"):
 		print("starting game directly")
 		opening_animation.skip_animation()
+	
+func play_outro() -> void:
+	music_player.stream = outro_music
+	music_player.play(0)
