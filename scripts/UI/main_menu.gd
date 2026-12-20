@@ -30,5 +30,7 @@ func _on_play_pressed() -> void:
 	).set_trans(Tween.TRANS_SINE)
 	
 	focus_mode = Control.FOCUS_NONE
+	process_mode = Node.PROCESS_MODE_DISABLED
+	visible = false
 	play_pressed.emit()
 	queue_free()
