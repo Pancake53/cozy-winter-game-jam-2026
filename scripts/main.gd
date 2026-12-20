@@ -7,17 +7,22 @@ var current_state : STATE = STATE.MAIN_MENU
 
 @onready var den_root: Node2D = %Den_Root
 @onready var overview_camera: PhantomCamera2D = %overview_camera
-@onready var cinematic_camera: PhantomCamera2D = %Cinematic_camera
+
 
 @onready var main_menu: Node2D = %main_menu
+@onready var subtitles_ui: Subtitles = %subtitles
+
+@onready var opening_animation: Node2D = %"Opening Animation"
 
 var dens_dict : Dictionary = {}
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#region Globals
 	CameraManager.overview_camera = overview_camera
-	
+	SubtitleManager.subtitle = subtitles_ui
 	#endregion
+	
+	await opening_animation.play_opening()
 	
 	main_menu.switch_to()
 	for den in den_root.get_children():

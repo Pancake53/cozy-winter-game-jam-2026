@@ -1,4 +1,4 @@
-extends Control
+class_name Subtitles extends Control
 
 @onready var label: Label = %Label
 
