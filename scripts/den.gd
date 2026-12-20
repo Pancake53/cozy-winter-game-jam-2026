@@ -24,7 +24,7 @@ class_name Den extends Node2D
 @export var default_coziness : int = 10
 var areas : Array[DecorationDropOffArea]
 
-var animal : DecorationDropOffArea
+@onready var animal : Animal = $Animal2
 var coziness_dict : Dictionary[DecorationItem.Category, Array] = {}
 
 
@@ -67,6 +67,7 @@ func _input(event: InputEvent) -> void:
 
 ## Pans camera to level, reveals the levels UI
 func enter_level(_character_items : Array[DecorationItem] = []) -> void:
+	
 	if in_level:
 		return
 	in_level = true
@@ -77,6 +78,7 @@ func enter_level(_character_items : Array[DecorationItem] = []) -> void:
 	
 	await CameraManager.to_camera(camera)
 	
+	
 	var tween = create_tween()
 	ui.modulate.a = 0.0
 	tween.tween_property(
@@ -84,6 +86,8 @@ func enter_level(_character_items : Array[DecorationItem] = []) -> void:
 		1.0, 1.0
 	).set_trans(Tween.TRANS_SINE)
 	print("finished entering level level");
+	await animal.react(Animal.Reaction.INTRODUCTION)
+	
 	
 
 func create_coziness_dict() -> void:
@@ -136,6 +140,7 @@ func exit_level() -> void:
 #endregion
 
 func level_complete() -> void:
+	await animal.react(Animal.Reaction.OUTRO)
 	on_level_complete.emit(id)
 
 
@@ -154,6 +159,10 @@ func on_update_coziness(area_id: int, area_coziness : int) -> void:
 		sum += area.area_coziness
 	coziness = sum
 	progress_container.update_progress(mini(coziness, 100))
+	if area_coziness == 60:
+		animal.react(Animal.Reaction.POSITIVE)
+	else:
+		animal.react(Animal.Reaction.NEGATIVE)
 	if coziness >= 100:
 		level_complete()
 

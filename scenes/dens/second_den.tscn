@@ -33,17 +33,17 @@ ExtResource("6_371el"): -60
 })
 metadata/_custom_type_script = "uid://23qvcjexoyip"
 
-[sub_resource type="Resource" id="Resource_cxxe0"]
-script = ExtResource("2_7xuoq")
-coziness_values = Dictionary[ExtResource("12_w4koj"), int]({
-ExtResource("7_y8yei"): -60
-})
-metadata/_custom_type_script = "uid://23qvcjexoyip"
-
 [sub_resource type="Resource" id="Resource_yl7tj"]
 script = ExtResource("2_7xuoq")
 coziness_values = Dictionary[ExtResource("12_w4koj"), int]({
 ExtResource("8_6mec7"): -60
+})
+metadata/_custom_type_script = "uid://23qvcjexoyip"
+
+[sub_resource type="Resource" id="Resource_cxxe0"]
+script = ExtResource("2_7xuoq")
+coziness_values = Dictionary[ExtResource("12_w4koj"), int]({
+ExtResource("7_y8yei"): -60
 })
 metadata/_custom_type_script = "uid://23qvcjexoyip"
 
@@ -221,6 +221,12 @@ z_index = 200
 position = Vector2(-415, 209)
 awake_sprite = ExtResource("15_xqia3")
 asleep_sprite = ExtResource("16_8su4a")
+dialogues = Dictionary[int, PackedStringArray]({
+0: PackedStringArray("Who are you? Why are you in my house?", "My walls specifically? Uhhh well…", "I guess you can hang here for a bit.", "Just a bit, though.", "I want to feel safe in here.", "Almost like a part of spring has come already.", "Can you help me?"),
+1: PackedStringArray("Hmm… Not bad.", "I never realized someone who barged into my home could help so much!", "I’m kinda glad you showed up."),
+2: PackedStringArray("I don’t know about this.", "Maybe this wasn’t a good idea.", "Maybe you should go.", "Unless you’d want to try again, of course-", "I wouldn’t mind."),
+3: PackedStringArray("You may have startled me when you showed up, but you helped a lot!", "Thank you.", "I’d like to be alone now.", "Please knock next time, and I’ll gladly invite you in!", "Ah, before you go, have this-", "I found it among my loose quills.")
+})
 
 [node name="Sprite2D" parent="Animal2" index="0" unique_id=1461510544]
 texture = ExtResource("17_q72nq")

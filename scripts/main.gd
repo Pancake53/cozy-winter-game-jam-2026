@@ -58,9 +58,6 @@ func start_game() -> void:
 		if den is Den:
 			dens_dict[den.id] = den
 			den.on_level_complete.connect(_on_level_complete)
-			
-		else:
-			push_error('Tried adding: ', den, ' to den dict. Not of class Den')
 	den_root.visible = true
 	current_state = STATE.FIRST_DEN
 	if int(STATE.FIRST_DEN) in dens_dict.keys():

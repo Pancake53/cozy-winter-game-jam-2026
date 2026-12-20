@@ -22,19 +22,19 @@
 [ext_resource type="Texture2D" uid="uid://biad6ou0xernb" path="res://assets/images/Animals/Awake staring at player ver/Bear_open.png" id="15_u67g3"]
 [ext_resource type="Texture2D" uid="uid://dfvllvk20nue7" path="res://assets/images/Animals/Closed eyes asleep ver/Bear_close.png" id="16_la7bl"]
 
-[sub_resource type="Resource" id="Resource_r2e2u"]
-script = ExtResource("2_30k86")
-coziness_values = Dictionary[ExtResource("12_1aacw"), int]({
-ExtResource("4_2hmcc"): 60,
-ExtResource("5_vl1su"): -60
-})
-metadata/_custom_type_script = "uid://23qvcjexoyip"
-
 [sub_resource type="Resource" id="Resource_fvik7"]
 script = ExtResource("2_30k86")
 coziness_values = Dictionary[ExtResource("12_1aacw"), int]({
 ExtResource("6_qaaug"): 60,
 ExtResource("7_1aacw"): -60
+})
+metadata/_custom_type_script = "uid://23qvcjexoyip"
+
+[sub_resource type="Resource" id="Resource_r2e2u"]
+script = ExtResource("2_30k86")
+coziness_values = Dictionary[ExtResource("12_1aacw"), int]({
+ExtResource("4_2hmcc"): 60,
+ExtResource("5_vl1su"): -60
 })
 metadata/_custom_type_script = "uid://23qvcjexoyip"
 
@@ -211,6 +211,12 @@ z_index = 200
 position = Vector2(-415, 209)
 awake_sprite = ExtResource("15_u67g3")
 asleep_sprite = ExtResource("16_la7bl")
+dialogues = Dictionary[int, PackedStringArray]({
+0: PackedStringArray("Hello!", "I’ve been so excited to meet you!", "Thank you for all you’ve done for my friends.", "It means so much to me that they feel comfortable and safe.", "Now I can relax and go to sleep too.", "Can you help me feel as warm as a blueberry muffin?"),
+1: PackedStringArray("Ooh, I love this! ", "Almost as much as blueberries!", "Well great… now I’m hungry.", "Don’t worry.", "I won’t get any crumbs in my bed!"),
+2: PackedStringArray("I’m sorry.", "I’m not really feeling that.", "You got style!", "I just think you might need to get to know me better.", "Think berries, not broccoli."),
+3: PackedStringArray("You’ve done so much for me!", "I am so grateful for the way you’ve cared about me and all of my friends!", "From the bottom of my heart, thank you!", "It means the world to us.", "Please, have this gift. I insist!", "It’s the least I can do.", "When I wake up, I’m definitely going to bake you something!", "Do you also like blueberries?", "We’ll definitely have to organize a picnic when everyone wakes up!", "I look forward to it.", "Well, see you this spring!")
+})
 
 [connection signal="input_event" from="DenSelectingArea" to="." method="_on_den_selecting_area_input_event"]
 

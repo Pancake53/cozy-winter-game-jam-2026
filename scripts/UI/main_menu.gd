@@ -14,13 +14,10 @@ func switch_to() -> void:
 	ui.modulate.a = 1.0
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	focus_mode = Control.FOCUS_ALL
-	var tween = create_tween()
+	#var tween = create_tween()
 	
 	
 	#await get_tree().create_timer(0.5).timeout
-	
-
-	
 	
 
 func _on_play_pressed() -> void:
@@ -34,3 +31,4 @@ func _on_play_pressed() -> void:
 	
 	focus_mode = Control.FOCUS_NONE
 	play_pressed.emit()
+	queue_free()
