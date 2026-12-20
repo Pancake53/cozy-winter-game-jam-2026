@@ -12,9 +12,18 @@ class_name Den extends Node2D
 @onready var camera: PhantomCamera2D = $PhantomCamera2D
 @onready var ui: Control = %UI
 @onready var drop_off_area_root: Node2D = %drop_off_area_root
-var areas : Array[Node]
+@onready var item_containers : Dictionary[DecorationItem.Category, ItemContainer] = {
+	DecorationItem.Category.LIGHTING: $UI/item_container_lighting,
+	DecorationItem.Category.WEARABLES: $UI/item_container_wearables,
+	DecorationItem.Category.FURNITURE: $UI/item_container_furniture,
+	DecorationItem.Category.WALL_HANGABLES: $UI/item_container_hangable,
+	DecorationItem.Category.BEDDING: $UI/item_container_bedding
+}
+@export var inventory_position_marker : Marker2D
+var areas : Array[DecorationDropOffArea]
+
 var animal : DecorationDropOffArea
-var coziness_dict : Dictionary[DecorationItem.Category, int] = {}
+var coziness_dict : Dictionary[DecorationItem.Category, Array] = {}
 
 
 var coziness : int = 0
@@ -27,9 +36,20 @@ func _ready() -> void:
 		push_error('Set id for ', name)
 		return	
 	
+	for item_container : ItemContainer in item_containers.values():
+		item_container.visible = false
+		item_container.process_mode = Node.PROCESS_MODE_DISABLED
+	
+	
+		
+	
 	ui.modulate.a = 0.0
 	
-	areas = drop_off_area_root.get_children()
+	areas.assign(drop_off_area_root.get_children().filter(func(a): return a is DecorationDropOffArea))
+	
+	for area in areas:
+		if !area.decorations_loaded.is_connected(_on_decorations_loaded):
+			area.decorations_loaded.connect(_on_decorations_loaded)
 	
 	
 
@@ -66,12 +86,15 @@ func enter_level(_character_items : Array[DecorationItem] = []) -> void:
 
 func create_coziness_dict() -> void:
 	for area in areas:
-		if area.category_id >= 0: 
-			if area.category_id not in coziness_dict.keys():
-				coziness_dict[area.category_id] = 0
-			else:
-				push_error('There is two drop off areas with same id in level, ', name)
-				return
+		area.inventory_position_marker = inventory_position_marker
+		if area.category_id >= 0:
+			area.item_container = item_containers[area.category_id]
+			
+			#if area.category_id not in coziness_dict.keys():
+			#	coziness_dict[area.category_id] = 0
+			#else:
+			#	push_error('There is two drop off areas with same id in level, ', name)
+			#	return
 		else:
 			push_error('Invalid id in ', area.name)
 			return
@@ -115,10 +138,10 @@ func on_area_selected(area_id : int) -> void:
 
 func on_update_coziness(area_id: int, area_coziness : int) -> void:
 	print("updating coziness")
-	coziness_dict[area_id] = area_coziness
+	
 	var sum : int = 0
-	for value in coziness_dict.values():
-		sum += value
+	for area : DecorationDropOffArea in areas:
+		sum += area.area_coziness
 	coziness = sum
 	progress_container.update_progress(mini(coziness, 100))
 	if coziness >= 100:
@@ -137,3 +160,8 @@ func _on_den_selecting_area_input_event(viewport: Node, event: InputEvent, shape
 	if event is InputEvent:
 		if event.is_action_pressed("mouse_left"):
 			enter_level()
+
+func _on_decorations_loaded(category: DecorationItem.Category, decorations: Array[DecorationItem]):
+	for area in areas:
+		if area.category_id == category:
+			area.connect_decoration_signals(decorations)

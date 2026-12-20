@@ -7,6 +7,7 @@ offset_left = 23.0
 offset_top = 22.0
 offset_right = 235.0
 offset_bottom = 87.0
+scale = Vector2(1.5, 1.5)
 script = ExtResource("1_sre38")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=985947752]
@@ -22,5 +23,6 @@ horizontal_alignment = 1
 
 [node name="ProgressBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=842462391]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
+show_percentage = false

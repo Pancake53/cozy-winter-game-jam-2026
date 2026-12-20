@@ -1,0 +1,7 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://ciyqs47ln00no"]
+
+[ext_resource type="Texture2D" uid="uid://c1v7lan5ncsfc" path="res://assets/Ui/Inventory/Inventory wall hangables.png" id="1_21lyj"]
+
+[resource]
+texture = ExtResource("1_21lyj")
+region_rect = Rect2(184.02039, 616.0974, 1509.0868, 417.99988)
