@@ -13,6 +13,9 @@ height = 52
 noise = SubResource("FastNoiseLite_5bt3k")
 
 [node name="Control" type="Control" unique_id=926140665 node_paths=PackedStringArray("texture_rect")]
+process_priority = -1
+z_index = 200
+z_as_relative = false
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 3
 anchors_preset = 0
@@ -30,8 +33,6 @@ position = Vector2(-47, -46)
 shape = SubResource("RectangleShape2D_5mqdd")
 
 [node name="Decoration Item" type="TextureRect" parent="." unique_id=1658540841]
-z_index = 200
-z_as_relative = false
 custom_minimum_size = Vector2(64, 64)
 propagate_maximum_size = true
 layout_mode = 1

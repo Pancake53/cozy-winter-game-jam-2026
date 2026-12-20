@@ -13,7 +13,15 @@ var current_state : STATE = STATE.MAIN_MENU
 @onready var subtitles_ui: Subtitles = %subtitles
 
 
-@onready var opening_animation: Node2D = %"Opening Animation"
+@onready var opening_animation: OpeningAnimation = %"Opening Animation"
+
+@onready var music_player: AudioStreamPlayer2D = %MusicPlayer
+@onready var sfx_player: AudioStreamPlayer2D = %SoundPlayer
+
+#var game_loop_music : AudioStream = preload()
+#var intro_music : AudioStream = preload()
+#var intro_music : AudioStream = preload()
+
 
 var dens_dict : Dictionary = {}
 # Called when the node enters the scene tree for the first time.
@@ -29,6 +37,9 @@ func _ready() -> void:
 
 func play_intro() -> void:
 	await opening_animation.play_opening()
+	start_game()
+
+func start_game() -> void:
 	for den in den_root.get_children():
 		if den is Den:
 			dens_dict[den.id] = den
@@ -36,7 +47,7 @@ func play_intro() -> void:
 			
 		else:
 			push_error('Tried adding: ', den, ' to den dict. Not of class Den')
-			
+	den_root.visible = true
 	current_state = STATE.FIRST_DEN
 	dens_dict[int(STATE.FIRST_DEN)].enter_level()
 
@@ -52,3 +63,8 @@ func _on_level_complete(id : int) -> void:
 	dens_dict[int(current_state)].enter_level()
 
 #endregion
+
+func _input(event: InputEvent) -> void:
+	if !opening_animation.animation_has_finished and event.is_action_pressed("start_game_shortcut"):
+		print("starting game directly")
+		opening_animation.skip_animation()

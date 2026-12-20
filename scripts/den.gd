@@ -20,6 +20,8 @@ class_name Den extends Node2D
 	DecorationItem.Category.BEDDING: $UI/item_container_bedding
 }
 @export var inventory_position_marker : Marker2D
+@export var coziness_values : Dictionary[DecorationItem.Category, CozinessForCategory]
+@export var default_coziness : int = 10
 var areas : Array[DecorationDropOffArea]
 
 var animal : DecorationDropOffArea
@@ -89,7 +91,15 @@ func create_coziness_dict() -> void:
 		area.inventory_position_marker = inventory_position_marker
 		if area.category_id >= 0:
 			area.item_container = item_containers[area.category_id]
+			var category_coziness : CozinessForCategory = coziness_values.get(area.category_id)
+			if category_coziness and category_coziness.coziness_values:
+				area.coziness_values = category_coziness.coziness_values
 			
+			if area.default_coziness <= 0:
+				if category_coziness and category_coziness.default_coziness > 0:
+					area.default_coziness = category_coziness.default_coziness
+				elif default_coziness:
+					area.default_coziness = default_coziness
 			#if area.category_id not in coziness_dict.keys():
 			#	coziness_dict[area.category_id] = 0
 			#else:

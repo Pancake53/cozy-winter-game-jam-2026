@@ -4,7 +4,7 @@ extends Area2D
 
 @export var category_id : DecorationItem.Category 
 @export var coziness_values : Dictionary[DecorationItemData, int]
-@export var default_coziness : int = 10
+@export var default_coziness : int = -1
 @export var items_data : Array[DecorationItemData]
 @export var inventory_position_marker : Marker2D
 
@@ -46,6 +46,11 @@ func _ready() -> void:
 		
 	if coziness_values.size() == 0:
 		push_warning('No values in drop off area')
+	var full_opacity := glow_sprite.self_modulate.a
+	var tween = get_tree().create_tween().set_loops()
+	var flashing_duration := 5.0
+	tween.tween_property(glow_sprite, "self_modulate:a", 0.0, flashing_duration/2)
+	tween.tween_property(glow_sprite, "self_modulate:a", full_opacity, flashing_duration/2)
 		
 # Removing Keeps in memory but stops bad touchy touchy (i think)
 #region Show Hide Load
@@ -124,6 +129,7 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 		if item_container and !item_container.selected:
 			hover_animation()
 	if event.is_action_pressed("mouse_left"):
+		get_viewport().set_input_as_handled()
 		handle_selection()
 
 func handle_selection() -> void:

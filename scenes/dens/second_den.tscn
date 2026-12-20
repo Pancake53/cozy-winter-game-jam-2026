@@ -1,0 +1,200 @@
+[gd_scene format=3 uid="uid://dmpbm3kjdm1km"]
+
+[ext_resource type="Script" uid="uid://ppauy6tmhb2n" path="res://scripts/den.gd" id="1_lia1a"]
+[ext_resource type="Texture2D" uid="uid://bo1a7844hgjgj" path="res://assets/images/Den ground area/IMG_0534.png" id="2_wbw3s"]
+[ext_resource type="PackedScene" uid="uid://bm6qr18gycdb6" path="res://scenes/UI/progress_container.tscn" id="3_xqia3"]
+[ext_resource type="PackedScene" uid="uid://ca3s1nx46fvfl" path="res://scenes/UI/item_container.tscn" id="4_8su4a"]
+[ext_resource type="StyleBox" uid="uid://cp8x0apk1r1lp" path="res://resources/inventory_styleboxes/lighting_inventory_stylebox.tres" id="5_q72nq"]
+[ext_resource type="StyleBox" uid="uid://c8wa1n0iullj1" path="res://resources/inventory_styleboxes/furniture_inventory_stylebox.tres" id="6_xnbs6"]
+[ext_resource type="StyleBox" uid="uid://ciyqs47ln00no" path="res://resources/inventory_styleboxes/hangable_inventory_stylebox.tres" id="7_s2u2j"]
+[ext_resource type="StyleBox" uid="uid://cof754tjkk0f5" path="res://resources/inventory_styleboxes/bedding_inventory_stylebox.tres" id="8_jmpoi"]
+[ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="9_w6gfj"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="10_7xuoq"]
+[ext_resource type="PackedScene" uid="uid://p38iip0dnryb" path="res://scenes/decoration_drop_off_area.tscn" id="11_0odca"]
+[ext_resource type="Script" uid="uid://bvppbkeylxvhw" path="res://scripts/decoration_item_data.gd" id="12_w4koj"]
+[ext_resource type="Resource" uid="uid://bjfv8g3d6460w" path="res://resources/decoration_items_data/new_resource.res" id="13_371el"]
+[ext_resource type="PackedScene" uid="uid://cr0s447lobhvx" path="res://scenes/dens/animal.tscn" id="14_y8yei"]
+[ext_resource type="Texture2D" uid="uid://d2fjw30531n5v" path="res://assets/images/Animals/Awake staring at player ver/Hedgehog_open.png" id="15_xqia3"]
+[ext_resource type="Texture2D" uid="uid://bothehyugyb6r" path="res://assets/images/Animals/Closed eyes asleep ver/Hedgehog_close.png" id="16_8su4a"]
+[ext_resource type="Texture2D" uid="uid://c6wyycqvlm0bv" path="res://assets/images/Animals/Awake staring at player ver/Beaver_open.png" id="17_q72nq"]
+
+[sub_resource type="Resource" id="Resource_rar8w"]
+script = ExtResource("10_7xuoq")
+
+[node name="den" type="Node2D" unique_id=1721823605 node_paths=PackedStringArray("inventory_position_marker")]
+script = ExtResource("1_lia1a")
+inventory_position_marker = NodePath("InventoryPosition")
+
+[node name="DenSelectingArea" type="Area2D" parent="." unique_id=2038938061]
+monitoring = false
+monitorable = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="DenSelectingArea" unique_id=259655813]
+polygon = PackedVector2Array(-12, -466, 588, -300, 716, 16, 706, 309, 1, 455, -673, 367, -798, 27, -602, -363)
+
+[node name="DenBackground" type="Sprite2D" parent="." unique_id=215178805]
+texture = ExtResource("2_wbw3s")
+region_enabled = true
+region_rect = Rect2(1040.7577, 448.47845, 1416.4674, 816.46246)
+
+[node name="UI" type="Control" parent="." unique_id=112170825]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Progress Container" parent="UI" unique_id=263857206 instance=ExtResource("3_xqia3")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -580.0
+offset_top = 15.0
+offset_right = -348.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.4880835)
+mouse_filter = 1
+
+[node name="item_container_wearables" parent="UI" unique_id=2011933875 instance=ExtResource("4_8su4a")]
+visible = false
+layout_mode = 0
+
+[node name="item_container_lighting" parent="UI" unique_id=2116358700 instance=ExtResource("4_8su4a")]
+visible = false
+layout_mode = 0
+
+[node name="PanelContainer" parent="UI/item_container_lighting" index="0" unique_id=1445394954]
+theme_override_styles/panel = ExtResource("5_q72nq")
+
+[node name="item_container_furniture" parent="UI" unique_id=1484672296 instance=ExtResource("4_8su4a")]
+visible = false
+layout_mode = 0
+
+[node name="PanelContainer" parent="UI/item_container_furniture" index="0" unique_id=1445394954]
+theme_override_styles/panel = ExtResource("6_xnbs6")
+
+[node name="item_container_hangable" parent="UI" unique_id=585734895 instance=ExtResource("4_8su4a")]
+visible = false
+layout_mode = 0
+
+[node name="PanelContainer" parent="UI/item_container_hangable" index="0" unique_id=1445394954]
+theme_override_styles/panel = ExtResource("7_s2u2j")
+
+[node name="item_container_bedding" parent="UI" unique_id=1641171661 instance=ExtResource("4_8su4a")]
+visible = false
+layout_mode = 0
+
+[node name="PanelContainer" parent="UI/item_container_bedding" index="0" unique_id=1445394954]
+theme_override_styles/panel = ExtResource("8_jmpoi")
+
+[node name="Decorations_Spots_Root" type="Node2D" parent="." unique_id=886690085]
+
+[node name="PhantomCamera2D" type="Node2D" parent="." unique_id=623826185]
+position = Vector2(16, 68)
+script = ExtResource("9_w6gfj")
+zoom = Vector2(0.6, 0.6)
+tween_resource = SubResource("Resource_rar8w")
+draw_limits = true
+metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
+
+[node name="drop_off_area_root" type="Node2D" parent="." unique_id=885989796]
+unique_name_in_owner = true
+
+[node name="Furniture" parent="drop_off_area_root" unique_id=2109618703 node_paths=PackedStringArray("inventory_position_marker", "marker") instance=ExtResource("11_0odca")]
+position = Vector2(388, 159)
+scale = Vector2(2.922828, 2.684767)
+category_id = 1
+coziness_values = Dictionary[ExtResource("12_w4koj"), int]({
+ExtResource("13_371el"): 100
+})
+inventory_position_marker = NodePath("../../InventoryPosition")
+marker = NodePath("Marker2D2")
+
+[node name="Marker2D2" type="Marker2D" parent="drop_off_area_root/Furniture" unique_id=2087268928]
+position = Vector2(-35.92411, -20.85842)
+
+[node name="Furniture2" parent="drop_off_area_root" unique_id=589353880 node_paths=PackedStringArray("inventory_position_marker", "marker") instance=ExtResource("11_0odca")]
+position = Vector2(-76.99997, 145)
+scale = Vector2(2.922828, 2.684767)
+category_id = 1
+coziness_values = Dictionary[ExtResource("12_w4koj"), int]({
+ExtResource("13_371el"): 100
+})
+inventory_position_marker = NodePath("../../InventoryPosition")
+marker = NodePath("Marker2D2")
+
+[node name="Marker2D2" type="Marker2D" parent="drop_off_area_root/Furniture2" unique_id=1886277728]
+position = Vector2(-35.92411, -20.85842)
+
+[node name="Hangable" parent="drop_off_area_root" unique_id=1981957899 node_paths=PackedStringArray("inventory_position_marker", "marker") instance=ExtResource("11_0odca")]
+position = Vector2(4.999999, -100)
+scale = Vector2(2.922828, 2.684767)
+category_id = 2
+coziness_values = Dictionary[ExtResource("12_w4koj"), int]({
+ExtResource("13_371el"): 100
+})
+inventory_position_marker = NodePath("../../InventoryPosition")
+marker = NodePath("Marker2D2")
+
+[node name="Marker2D2" type="Marker2D" parent="drop_off_area_root/Hangable" unique_id=286923613]
+position = Vector2(-35.92411, -20.85842)
+
+[node name="Lighting" parent="drop_off_area_root" unique_id=262672455 node_paths=PackedStringArray("inventory_position_marker", "marker") instance=ExtResource("11_0odca")]
+position = Vector2(257.00003, -136)
+scale = Vector2(2.922828, 2.684767)
+coziness_values = Dictionary[ExtResource("12_w4koj"), int]({
+ExtResource("13_371el"): 100
+})
+inventory_position_marker = NodePath("../../InventoryPosition")
+marker = NodePath("Marker2D2")
+
+[node name="Marker2D2" type="Marker2D" parent="drop_off_area_root/Lighting" unique_id=448930461]
+position = Vector2(-35.92411, -20.85842)
+
+[node name="Wearable" parent="drop_off_area_root" unique_id=299109438 node_paths=PackedStringArray("marker") instance=ExtResource("11_0odca")]
+z_index = 0
+position = Vector2(-412, 215)
+scale = Vector2(3.6695657, 1.6246353)
+category_id = 4
+marker = NodePath("Marker2D2")
+
+[node name="Marker2D2" type="Marker2D" parent="drop_off_area_root/Wearable" unique_id=221507543]
+position = Vector2(21.52843, -35.700317)
+
+[node name="Bedding" parent="drop_off_area_root" unique_id=1241604086 node_paths=PackedStringArray("marker") instance=ExtResource("11_0odca")]
+z_index = 0
+position = Vector2(-413, 216)
+scale = Vector2(6.4047527, 3.854089)
+category_id = 3
+marker = NodePath("Marker2D2")
+
+[node name="Marker2D2" type="Marker2D" parent="drop_off_area_root/Bedding" unique_id=312002270]
+position = Vector2(-22.795568, -10.638053)
+
+[node name="InventoryPosition" type="Marker2D" parent="." unique_id=1745850769]
+position = Vector2(-2, 483)
+
+[node name="Animal2" parent="." unique_id=668394056 instance=ExtResource("14_y8yei")]
+z_index = 200
+position = Vector2(-415, 209)
+awake_sprite = ExtResource("15_xqia3")
+asleep_sprite = ExtResource("16_8su4a")
+
+[node name="Sprite2D" parent="Animal2" index="0" unique_id=1461510544]
+texture = ExtResource("17_q72nq")
+
+[connection signal="input_event" from="DenSelectingArea" to="." method="_on_den_selecting_area_input_event"]
+
+[editable path="UI/item_container_wearables"]
+[editable path="UI/item_container_lighting"]
+[editable path="UI/item_container_furniture"]
+[editable path="UI/item_container_hangable"]
+[editable path="UI/item_container_bedding"]
+[editable path="Animal2"]

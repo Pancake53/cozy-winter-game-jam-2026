@@ -23,11 +23,14 @@ func play_subtitles(text: String, duration : float = 5.0, await_finish : bool = 
 	})
 	
 	if not playing:
-		play_queue()
+		await play_queue()
+	else:
+		await on_subtitle_finished
 		
 
 func play_queue() -> void:
 	playing = true
+	toggle_mouse_input(!skippable)
 	
 	while not subtitle_queue.is_empty():
 		var dict : Dictionary = subtitle_queue.pop_front()
@@ -56,18 +59,35 @@ func play_queue() -> void:
 		
 		if await_finish:
 			on_subtitle_finished.emit(text)
-		
+	
+	toggle_mouse_input(false)
 	playing = false
 
+func _unhandled_input(event: InputEvent) -> void:
+	if !playing or !skippable:
+		return
+	
+	if event.is_action_pressed("skip_dialogue"):
+		accept_event()
+		print_debug('Subtitles handling input: SPACE')
+		handle_skip()
+
+	if event.is_action_pressed('mouse_left'):
+		accept_event()
+		print_debug('Subtitles handling input: MOUSE LEFT')
+		handle_skip()
+		
 func _gui_input(event: InputEvent) -> void:
 	if !playing or !skippable:
 		return
 	
 	if event.is_action_pressed("skip_dialogue"):
+		accept_event()
 		print_debug('Subtitles handling input: SPACE')
 		handle_skip()
 
 	if event.is_action_pressed('mouse_left'):
+		accept_event()
 		print_debug('Subtitles handling input: MOUSE LEFT')
 		handle_skip()
 

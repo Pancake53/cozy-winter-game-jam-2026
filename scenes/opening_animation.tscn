@@ -506,6 +506,7 @@ _data = {
 
 [node name="Opening Animation" type="Node2D" unique_id=972336297]
 script = ExtResource("1_cslms")
+introduction_dialogue = Array[String](["The swirling leaves have abandoned their branches in the wind and settled on the ground.", "In their place, a soft silent blanket of white covered everything all around.", "The ones who are left roaming these lands are just the snowflakes, silently dancing in the wind, and the ever awake ones who wish to find a place to gather together and rest.", "But you, little one, are here for another reason.", "There are animals who preferred to retire themselves for the winter under safe and warm earth to sleep peacefully until springtime.", "Your job is to help them make themselves at home and drift to sleep in a cozy relaxing den.", "Listen to the wishes in their hearts and create the perfect home amidst the snow."])
 
 [node name="SkyExtention" type="Sprite2D" parent="." unique_id=4318220]
 position = Vector2(91, -9430)
@@ -558,3 +559,5 @@ metadata/_edit_lock_ = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1633863275]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_eb6dy")
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]

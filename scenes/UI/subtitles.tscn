@@ -21,12 +21,15 @@ offset_top = -60.0
 offset_bottom = -60.0
 grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=376301249]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=1212352083]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=140126384]
 unique_name_in_owner = true

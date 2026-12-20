@@ -1,7 +1,16 @@
 [gd_resource type="Theme" format=3 uid="uid://cqwe3n623vqa"]
 
 [ext_resource type="Texture2D" uid="uid://wjb55xrhd7ee" path="res://assets/Ui/Comfort bar/Comfort bar.png" id="1_1ffvk"]
+[ext_resource type="Texture2D" uid="uid://habhxhis81xh" path="res://assets/Ui/Dialogue Box/Dialogue Box.png" id="1_f1q2c"]
 [ext_resource type="Texture2D" uid="uid://cl7tflev3yg52" path="res://assets/Ui/Comfort bar/Bar filler.png" id="2_f1q2c"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dnt0i"]
+content_margin_left = 31.0
+content_margin_top = 72.0
+content_margin_right = 124.0
+content_margin_bottom = 89.0
+texture = ExtResource("1_f1q2c")
+region_rect = Rect2(243.77927, 12.968277, 1535.4958, 656.21704)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_trhpt"]
 
@@ -14,6 +23,8 @@ texture = ExtResource("2_f1q2c")
 region_rect = Rect2(1160.2319, 227.5694, 448.7954, 172.61359)
 
 [resource]
+AnimalTextBubble/base_type = &"PanelContainer"
+AnimalTextBubble/styles/panel = SubResource("StyleBoxTexture_dnt0i")
 Label/constants/outline_size = 4
 MarginContainer/constants/margin_bottom = 16
 MarginContainer/constants/margin_left = 16

@@ -29,6 +29,9 @@ func load_data() -> void:
 		print("new item")
 		category_id = decoration_item_data.category_id
 		texture_rect.texture = decoration_item_data.texture
+		match category_id:
+			DecorationItem.Category.WEARABLES:
+				z_index = 300
 		print(decoration_item_data.size_multiplier)
 		print(scale)
 		

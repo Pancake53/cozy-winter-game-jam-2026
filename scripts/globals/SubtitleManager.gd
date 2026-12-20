@@ -25,3 +25,4 @@ func toggle_mouse_input(toggle : bool) -> void:
 
 
 func _on_subtitle_finished(text : String) -> void:
+	pass

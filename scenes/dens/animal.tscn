@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cr0s447lobhvx"]
+
+[ext_resource type="Script" uid="uid://ch35kflqv6q8l" path="res://scripts/animal.gd" id="1_c1nqt"]
+[ext_resource type="Texture2D" uid="uid://bvb2y63yq4luf" path="res://assets/images/Animals/Awake staring at player ver/Mouse_open.png" id="2_dnt0i"]
+[ext_resource type="Texture2D" uid="uid://ciwq0dgq8pqij" path="res://assets/images/Animals/Closed eyes asleep ver/Mouse_close.png" id="3_dnt0i"]
+[ext_resource type="Theme" uid="uid://cqwe3n623vqa" path="res://resources/base_theme.tres" id="4_28gc3"]
+
+[node name="Animal" type="Node2D" unique_id=668394056 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_c1nqt")
+sprite = NodePath("Sprite2D")
+awake_sprite = ExtResource("2_dnt0i")
+asleep_sprite = ExtResource("3_dnt0i")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1461510544]
+texture = ExtResource("3_dnt0i")
+
+[node name="SpeechBubble" type="PanelContainer" parent="." unique_id=1217099630]
+z_index = 300
+custom_minimum_size = Vector2(500, 300)
+offset_left = 133.0
+offset_top = -385.0
+offset_right = 633.0
+offset_bottom = -85.0
+scale = Vector2(2.358, 1)
+theme = ExtResource("4_28gc3")
+theme_type_variation = &"AnimalTextBubble"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="SpeechBubble" unique_id=1217380511]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+resize_font_to_fit = true
