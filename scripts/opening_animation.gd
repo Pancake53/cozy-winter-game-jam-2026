@@ -19,8 +19,13 @@ func play_opening() -> void:
 	
 	# dont play dialogue right away
 	await get_tree().create_timer(2.0).timeout
+	var i : int = 0
 	for dialogue in introduction_dialogue:
-		await SubtitleManager.play_subtitle(dialogue, 3.0)
+		i += 0
+		if i < 3:
+			await SubtitleManager.play_subtitle(dialogue, 3.0)
+		else:
+			SubtitleManager.play_subtitle(dialogue, 3.0)
 	idle = false
 	snowflake_holder.global_position = Vector2.ZERO
 	await camera_down()

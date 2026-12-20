@@ -1,7 +1,7 @@
 extends Node2D
 
 
-enum STATE {MAIN_MENU, FIRST_DEN, SECOND_DEN, THIRD_DEN, FOURTH_DEN, FIFTH_DEN}
+enum STATE {MAIN_MENU, FIRST_DEN, SECOND_DEN, THIRD_DEN, FOURTH_DEN, FIFTH_DEN, COMPLETE}
 
 var current_state : STATE = STATE.MAIN_MENU
 
@@ -21,6 +21,13 @@ var current_state : STATE = STATE.MAIN_MENU
 @export var game_loop_music : AudioStream
 @export var intro_music : AudioStream
 @export var outro_music : AudioStream
+
+@onready var _4_cushions: Sprite2D = %"4Cushions"
+@onready var _6_tree_lights: Sprite2D = %"6TreeLights"
+@onready var _7_food: Sprite2D = %"7Food"
+@onready var _9_lights: Sprite2D = %"9Lights"
+@onready var _10_foreground_lights: Sprite2D = %"10ForegroundLights"
+@onready var _11_animals: Sprite2D = %"11Animals"
 
 
 var dens_dict : Dictionary = {}
@@ -67,6 +74,8 @@ func _on_level_complete(id : int) -> void:
 	current_state = id + 1 as STATE
 	await CameraManager.to_overview_camera()
 	dens_dict[int(current_state)].enter_level()
+	
+	handle_state_change()
 
 #endregion
 
@@ -78,3 +87,19 @@ func _input(event: InputEvent) -> void:
 func play_outro() -> void:
 	music_player.stream = outro_music
 	music_player.play(0)
+
+func handle_state_change() -> void:
+	match current_state:
+		STATE.SECOND_DEN:
+			_4_cushions.visible = true
+			_6_tree_lights.visible = true
+		STATE.THIRD_DEN:
+			_7_food.visible = true
+
+		STATE.FOURTH_DEN:
+			_9_lights.visible = true
+		STATE.FIFTH_DEN:
+			_10_foreground_lights.visible = true
+		STATE.COMPLETE:
+			_11_animals.visible = true
+			play_outro()

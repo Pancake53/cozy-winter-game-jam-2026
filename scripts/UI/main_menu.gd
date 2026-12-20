@@ -6,11 +6,12 @@ signal play_pressed()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	ui.modulate.a = 0.0
+	#ui.modulate.a = 0.0
 	ui.size = get_viewport_rect().size
 	ui.position = Vector2.ZERO
 
 func switch_to() -> void:
+	ui.modulate.a = 1.0
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	focus_mode = Control.FOCUS_ALL
 	var tween = create_tween()
@@ -18,10 +19,7 @@ func switch_to() -> void:
 	
 	#await get_tree().create_timer(0.5).timeout
 	
-	tween.tween_property(
-		ui, 'modulate:a',
-		1.0, .5
-	).set_trans(Tween.TRANS_SINE)
+
 	
 	
 

@@ -1,9 +1,6 @@
 [gd_scene format=3 uid="uid://c23x133vlvrnt"]
 
 [ext_resource type="Script" uid="uid://dyyalguco4bqw" path="res://scripts/opening_animation.gd" id="1_cslms"]
-[ext_resource type="Texture2D" uid="uid://18kftsn8vmq8" path="res://assets/images/sky extention.png" id="2_a5k3k"]
-[ext_resource type="Texture2D" uid="uid://c5bgsblro8wq1" path="res://assets/images/start animation.png" id="3_4j48l"]
-[ext_resource type="Texture2D" uid="uid://d12w50ihjk1i6" path="res://assets/images/intro_top_of_tree_bg.png" id="4_vx5v5"]
 [ext_resource type="Texture2D" uid="uid://dml8l2xlmsmx3" path="res://assets/images/snowflake.png" id="5_dmfc4"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="6_qgll3"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="7_3asyw"]
@@ -659,25 +656,6 @@ _data = {
 [node name="Opening Animation" type="Node2D" unique_id=972336297]
 script = ExtResource("1_cslms")
 introduction_dialogue = Array[String](["The swirling leaves have abandoned their branches in the wind and settled on the ground.", "In their place, a soft silent blanket of white covered everything all around.", "The ones who are left roaming these lands are just the snowflakes, silently dancing in the wind..", "And the ever awake ones who wish to find a place to gather together and rest.", "But you, little one, are here for another reason.", "There are animals who preferred to retire themselves for the winter.", "Under safe and warm earth to sleep peacefully until springtime.", "Your job is to help them make themselves at home and drift to sleep in a cozy relaxing den.", "Listen to the wishes in their hearts and create the perfect home amidst the snow."])
-
-[node name="SkyExtention" type="Sprite2D" parent="." unique_id=4318220]
-position = Vector2(91, -9430)
-scale = Vector2(7.5227227, 4.4077)
-texture = ExtResource("2_a5k3k")
-metadata/_edit_lock_ = true
-
-[node name="StartAnimation_Consept Photo" type="Sprite2D" parent="." unique_id=1224708629]
-position = Vector2(37, -924.9999)
-scale = Vector2(2.17325, 2.0627024)
-texture = ExtResource("3_4j48l")
-metadata/_edit_lock_ = true
-
-[node name="IntroTopOfTreeBg" type="Sprite2D" parent="." unique_id=103223449]
-modulate = Color(1, 1, 1, 0.45490196)
-position = Vector2(-89, -2310)
-scale = Vector2(14.146807, 14.76087)
-texture = ExtResource("4_vx5v5")
-metadata/_edit_lock_ = true
 
 [node name="Snowflake holder" type="Node2D" parent="." unique_id=8817673]
 unique_name_in_owner = true

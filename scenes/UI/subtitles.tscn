@@ -17,8 +17,8 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -60.0
-offset_bottom = -60.0
+offset_top = -98.0
+offset_bottom = -27.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
@@ -33,12 +33,11 @@ mouse_filter = 2
 
 [node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=140126384]
 unique_name_in_owner = true
-custom_maximum_size = Vector2(500, -1)
+custom_maximum_size = Vector2(600, -1)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
+autowrap_mode = 3
 
 [node name="Timer" type="Timer" parent="." unique_id=968372982]
 unique_name_in_owner = true
