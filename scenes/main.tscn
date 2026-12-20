@@ -16,8 +16,7 @@
 [ext_resource type="Resource" uid="uid://d3kk2855iebut" path="res://resources/camera_tween.tres" id="8_tipki"]
 [ext_resource type="PackedScene" uid="uid://c23x133vlvrnt" path="res://scenes/opening_animation.tscn" id="9_85g3d"]
 [ext_resource type="AudioStream" uid="uid://fa2dany6wyvm" path="res://assets/Music/Gameplay loop/Frost Bite.wav" id="10_choun"]
-
-[sub_resource type="AudioStream" id="AudioStream_85g3d"]
+[ext_resource type="AudioStream" uid="uid://cu4rfmbfxk3cm" path="res://assets/Music/sfx/clothSFX.mp3" id="17_muem4"]
 
 [node name="main" type="Node2D" unique_id=1790289]
 script = ExtResource("1_sugp2")
@@ -111,6 +110,7 @@ autoplay = true
 
 [node name="SoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1223921770]
 unique_name_in_owner = true
-stream = SubResource("AudioStream_85g3d")
+sstream = ExtResource("17_muem4")
 
 [connection signal="play_pressed" from="UI_Root/main_menu" to="." method="_on_main_menu_play_pressed"]
+

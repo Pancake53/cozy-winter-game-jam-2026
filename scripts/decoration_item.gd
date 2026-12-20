@@ -138,6 +138,7 @@ func handle_drop_off() -> void:
 	setted = true
 	decoration_set.emit(self, current_area)
 	global_position = final_position
+	get_tree().current_scene.get_node("/root/main/SoundPlayer").play(0)
 	
 
 func handle_return() -> void:
