@@ -9,6 +9,8 @@ class_name OpeningAnimation
 signal opening_animation_finished()
 var animation_has_finished : bool = false
 
+const INTRO = preload("uid://fa2dany6wyvm")
+
 var idle : bool
 
 func play_opening() -> void:
@@ -49,7 +51,9 @@ func camera_down() -> void:
 
 
 func skip_animation() -> void:
-	AP.advance(AP.current_animation_length)
+	idle = false
+	while AP.is_playing():
+		AP.advance(AP.current_animation_length)
 
 
 func _on_visibility_changed() -> void:

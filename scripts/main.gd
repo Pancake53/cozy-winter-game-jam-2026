@@ -12,10 +12,13 @@ var current_state : STATE = STATE.MAIN_MENU
 @onready var main_menu: Control = %main_menu
 @onready var subtitles_ui: Subtitles = %subtitles
 
+const INTRO = preload("uid://fa2dany6wyvm")
+const MAINTHEME = preload("uid://dwmp1ytrh1oyr")
+const OUTRO = preload("uid://fbh52x7ig2td")
 
 @onready var opening_animation: OpeningAnimation = %"Opening Animation"
 
-@onready var music_player: AudioStreamPlayer2D = %MusicPlayer
+@onready var music_player: AudioStreamPlayer = %MusicPlayer
 @onready var sfx_player: AudioStreamPlayer2D = %SoundPlayer
 
 @export var game_loop_music : AudioStream
@@ -39,21 +42,22 @@ func _ready() -> void:
 	#endregion
 	
 	main_menu.switch_to()
-	
+	music_player.stream = MAINTHEME
+
+	music_player.play()
+
 	#play_intro()
 
 func play_intro() -> void:
 	SubtitleManager.toggle_mouse_input(true)
-	music_player.stream = intro_music
-	music_player.play(0)
+	
 	await opening_animation.play_opening()
 	
 	start_game()
 
 func start_game() -> void:
+	
 
-	music_player.stream = game_loop_music
-	music_player.play(0)
 	for den in den_root.get_children():
 		if den is Den:
 			dens_dict[den.id] = den
@@ -62,6 +66,15 @@ func start_game() -> void:
 	current_state = STATE.FIRST_DEN
 	if int(STATE.FIRST_DEN) in dens_dict.keys():
 		dens_dict[int(STATE.FIRST_DEN)].enter_level()
+	
+	var tween = create_tween()
+	tween.tween_property(music_player, "volume_db", -80.0, 2.0)
+	await tween.finished
+	music_player.stop()
+	music_player.volume_db = 0.0
+	music_player.stream = game_loop_music
+	
+	music_player.play()
 
 func _on_main_menu_play_pressed() -> void:
 	play_intro()
@@ -85,7 +98,7 @@ func _input(event: InputEvent) -> void:
 	
 func play_outro() -> void:
 	music_player.stream = outro_music
-	music_player.play(0)
+	music_player.play()
 
 func handle_state_change() -> void:
 	match current_state:
