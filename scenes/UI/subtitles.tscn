@@ -33,9 +33,12 @@ mouse_filter = 2
 
 [node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=140126384]
 unique_name_in_owner = true
+custom_maximum_size = Vector2(500, -1)
 layout_mode = 2
-text = "This is some subtitles"
+theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Timer" type="Timer" parent="." unique_id=968372982]
 unique_name_in_owner = true

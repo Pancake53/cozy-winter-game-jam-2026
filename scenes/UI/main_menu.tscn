@@ -1,51 +1,45 @@
 [gd_scene format=3 uid="uid://cihf56dq2xn1x"]
 
 [ext_resource type="Script" uid="uid://bh7tko53j6f5n" path="res://scripts/UI/main_menu.gd" id="1_qwnig"]
+[ext_resource type="Texture2D" uid="uid://cgdmosohp1xnl" path="res://assets/images/menus/main menu.png" id="2_5jstl"]
+[ext_resource type="Texture2D" uid="uid://2gb574auu4tn" path="res://assets/images/menus/play.png" id="3_tfcbk"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_85g3d"]
+texture = ExtResource("2_5jstl")
 
 [node name="main_menu" type="Control" unique_id=99458255]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_qwnig")
 
-[node name="UI" type="Control" parent="." unique_id=961256197]
+[node name="UI" type="PanelContainer" parent="." unique_id=187127156]
 unique_name_in_owner = true
-anchors_preset = 0
-mouse_filter = 2
-
-[node name="title + buttons" type="CenterContainer" parent="UI" unique_id=1603659346]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -101.0
-offset_top = -283.0
-offset_right = 47.0
-offset_bottom = -217.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_85g3d")
 
-[node name="PanelContainer" type="PanelContainer" parent="UI/title + buttons" unique_id=5901466]
+[node name="buttons" type="CenterContainer" parent="UI" unique_id=1603659346]
 layout_mode = 2
-mouse_filter = 1
+size_flags_vertical = 8
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/title + buttons/PanelContainer" unique_id=262077091]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/title + buttons/PanelContainer/MarginContainer" unique_id=978774275]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="UI/title + buttons/PanelContainer/MarginContainer/VBoxContainer" unique_id=1085740397]
-layout_mode = 2
-text = "Dens Underground"
-
-[node name="HSeparator" type="HSeparator" parent="UI/title + buttons/PanelContainer/MarginContainer/VBoxContainer" unique_id=1859069096]
+[node name="MarginContainer" type="MarginContainer" parent="UI/buttons" unique_id=262077091]
 layout_mode = 2
 
-[node name="Play" type="Button" parent="UI/title + buttons/PanelContainer/MarginContainer/VBoxContainer" unique_id=615980276]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/buttons/MarginContainer" unique_id=978774275]
 layout_mode = 2
-text = "Play"
 
-[connection signal="pressed" from="UI/title + buttons/PanelContainer/MarginContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[node name="Play" type="Button" parent="UI/buttons/MarginContainer/VBoxContainer" unique_id=615980276]
+layout_mode = 2
+icon = ExtResource("3_tfcbk")
+
+[connection signal="pressed" from="UI/buttons/MarginContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]

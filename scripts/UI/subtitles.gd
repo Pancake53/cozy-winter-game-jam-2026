@@ -11,15 +11,15 @@ var subtitle_queue : Array[Dictionary] = []
 signal on_subtitle_finished(text)
 
 func _ready() -> void:
-	mouse_filter = Control.MOUSE_FILTER_STOP
+	modulate.a = 0.0
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	focus_mode = Control.FOCUS_ALL # -> focused so it gets space input at all times
 
 
-func play_subtitles(text: String, duration : float = 5.0, await_finish : bool = false) -> void:
+func play_subtitles(text: String, duration : float = 5.0) -> void:
 	subtitle_queue.append({
 		'text' : text,
 		'duration' : duration,
-		'await_finish' : await_finish,
 	})
 	
 	if not playing:
@@ -36,7 +36,6 @@ func play_queue() -> void:
 		var dict : Dictionary = subtitle_queue.pop_front()
 		var text : String = dict['text']
 		var duration : float = dict['duration']
-		var await_finish : bool = dict['await_finish']
 		
 		var tween_fade_in = create_tween()
 		tween_fade_in.tween_property(
@@ -57,8 +56,7 @@ func play_queue() -> void:
 		
 		await tween_fade_out.finished
 		
-		if await_finish:
-			on_subtitle_finished.emit(text)
+		on_subtitle_finished.emit(text)
 	
 	toggle_mouse_input(false)
 	playing = false

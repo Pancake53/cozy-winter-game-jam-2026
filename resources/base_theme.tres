@@ -26,6 +26,7 @@ region_rect = Rect2(1160.2319, 227.5694, 448.7954, 172.61359)
 AnimalTextBubble/base_type = &"PanelContainer"
 AnimalTextBubble/styles/panel = SubResource("StyleBoxTexture_dnt0i")
 Label/constants/outline_size = 4
+Label/font_sizes/font_size = 24
 MarginContainer/constants/margin_bottom = 16
 MarginContainer/constants/margin_left = 16
 MarginContainer/constants/margin_right = 16

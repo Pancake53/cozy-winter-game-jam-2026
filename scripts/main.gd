@@ -31,11 +31,12 @@ func _ready() -> void:
 	SubtitleManager.subtitle = subtitles_ui
 	#endregion
 	
-	#main_menu.switch_to()
+	main_menu.switch_to()
 	
-	play_intro()
+	#play_intro()
 
 func play_intro() -> void:
+	SubtitleManager.toggle_mouse_input(true)
 	await opening_animation.play_opening()
 	start_game()
 

@@ -32,7 +32,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-4730, -5849)]
+"values": [Vector2(-4481, -9420)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -49,7 +49,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("snowflake_big:position")
+tracks/2/path = NodePath("Snowflake holder/snowflake_big:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -61,7 +61,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("snowflake_big:rotation")
+tracks/3/path = NodePath("Snowflake holder/snowflake_big:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -73,7 +73,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("snowflake_big:scale")
+tracks/4/path = NodePath("Snowflake holder/snowflake_big:scale")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -85,7 +85,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("snowflake_medium:position")
+tracks/5/path = NodePath("Snowflake holder/snowflake_medium:position")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -97,7 +97,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("snowflake_medium:scale")
+tracks/6/path = NodePath("Snowflake holder/snowflake_medium:scale")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -109,7 +109,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("snowflake_medium:rotation")
+tracks/7/path = NodePath("Snowflake holder/snowflake_medium:rotation")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -121,7 +121,7 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("snowflake_small:scale")
+tracks/8/path = NodePath("Snowflake holder/snowflake_small:scale")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
@@ -133,7 +133,7 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("snowflake_small:position")
+tracks/9/path = NodePath("Snowflake holder/snowflake_small:position")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
@@ -145,7 +145,7 @@ tracks/9/keys = {
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("snowflake_small:rotation")
+tracks/10/path = NodePath("Snowflake holder/snowflake_small:rotation")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
@@ -157,7 +157,7 @@ tracks/10/keys = {
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("snowflake_big:modulate")
+tracks/11/path = NodePath("Snowflake holder/snowflake_big:modulate")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
@@ -169,7 +169,7 @@ tracks/11/keys = {
 tracks/12/type = "value"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("snowflake_medium:modulate")
+tracks/12/path = NodePath("Snowflake holder/snowflake_medium:modulate")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
@@ -181,7 +181,7 @@ tracks/12/keys = {
 tracks/13/type = "value"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("snowflake_small:modulate")
+tracks/13/path = NodePath("Snowflake holder/snowflake_small:modulate")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
@@ -194,10 +194,11 @@ tracks/13/keys = {
 [sub_resource type="Animation" id="Animation_jbj1t"]
 resource_name = "big_snow_flake"
 length = 15.0
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("snowflake_big:position")
+tracks/0/path = NodePath("Snowflake holder/snowflake_big:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -209,7 +210,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("snowflake_big:rotation")
+tracks/1/path = NodePath("Snowflake holder/snowflake_big:rotation")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -221,7 +222,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("snowflake_big:scale")
+tracks/2/path = NodePath("Snowflake holder/snowflake_big:scale")
 tracks/2/interp = 2
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -234,10 +235,11 @@ tracks/2/keys = {
 [sub_resource type="Animation" id="Animation_a8y0u"]
 resource_name = "medium_snowflake"
 length = 15.0
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("snowflake_medium:position")
+tracks/0/path = NodePath("Snowflake holder/snowflake_medium:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -249,7 +251,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("snowflake_medium:scale")
+tracks/1/path = NodePath("Snowflake holder/snowflake_medium:scale")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -261,7 +263,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("snowflake_medium:rotation")
+tracks/2/path = NodePath("Snowflake holder/snowflake_medium:rotation")
 tracks/2/interp = 2
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -277,7 +279,7 @@ length = 15.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("snowflake_big:position")
+tracks/0/path = NodePath("Snowflake holder/snowflake_big:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -289,7 +291,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("snowflake_big:rotation")
+tracks/1/path = NodePath("Snowflake holder/snowflake_big:rotation")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -301,7 +303,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("snowflake_medium:position")
+tracks/2/path = NodePath("Snowflake holder/snowflake_medium:position")
 tracks/2/interp = 2
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -313,7 +315,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("snowflake_medium:scale")
+tracks/3/path = NodePath("Snowflake holder/snowflake_medium:scale")
 tracks/3/interp = 2
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -325,7 +327,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("snowflake_medium:rotation")
+tracks/4/path = NodePath("Snowflake holder/snowflake_medium:rotation")
 tracks/4/interp = 2
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -337,7 +339,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("snowflake_small:position")
+tracks/5/path = NodePath("Snowflake holder/snowflake_small:position")
 tracks/5/interp = 2
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -349,7 +351,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("snowflake_small:scale")
+tracks/6/path = NodePath("Snowflake holder/snowflake_small:scale")
 tracks/6/interp = 2
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -361,7 +363,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("snowflake_small:rotation")
+tracks/7/path = NodePath("Snowflake holder/snowflake_small:rotation")
 tracks/7/interp = 2
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -397,7 +399,7 @@ tracks/9/keys = {
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("snowflake_big:scale")
+tracks/10/path = NodePath("Snowflake holder/snowflake_big:scale")
 tracks/10/interp = 2
 tracks/10/loop_wrap = true
 tracks/10/keys = {
@@ -409,7 +411,7 @@ tracks/10/keys = {
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("snowflake_big:modulate")
+tracks/11/path = NodePath("Snowflake holder/snowflake_big:modulate")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
@@ -421,7 +423,7 @@ tracks/11/keys = {
 tracks/12/type = "value"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("snowflake_medium:modulate")
+tracks/12/path = NodePath("Snowflake holder/snowflake_medium:modulate")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
@@ -433,7 +435,7 @@ tracks/12/keys = {
 tracks/13/type = "value"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("snowflake_small:modulate")
+tracks/13/path = NodePath("Snowflake holder/snowflake_small:modulate")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
@@ -446,10 +448,11 @@ tracks/13/keys = {
 [sub_resource type="Animation" id="Animation_jkv2x"]
 resource_name = "small_snowflake"
 length = 15.0
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("snowflake_small:position")
+tracks/0/path = NodePath("Snowflake holder/snowflake_small:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -461,7 +464,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("snowflake_small:scale")
+tracks/1/path = NodePath("Snowflake holder/snowflake_small:scale")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -473,7 +476,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("snowflake_small:rotation")
+tracks/2/path = NodePath("Snowflake holder/snowflake_small:rotation")
 tracks/2/interp = 2
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -485,10 +488,158 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("snowflake_small:modulate")
+tracks/3/path = NodePath("Snowflake holder/snowflake_small:modulate")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
+"times": PackedFloat32Array(0, 9.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.5176471), Color(1, 1, 1, 0.5176471)]
+}
+
+[sub_resource type="Animation" id="Animation_cslms"]
+resource_name = "snowflakes"
+length = 15.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Snowflake holder/snowflake_big:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.7333333, 3.3333333, 4.8333335, 9.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-2374, -8030), Vector2(-4094, -7919), Vector2(-4978, -8336), Vector2(-6175, -7873), Vector2(-7603, -8612)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Snowflake holder/snowflake_big:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.6, 2.9333334, 4.766667, 6.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.6981317007977318, -0.24172479, 0.82337135, -0.6981317007977318]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Snowflake holder/snowflake_medium:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.6, 2.8, 4.5333333, 9.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-1811, -7943), Vector2(-3415, -7943), Vector2(-4173, -8642), Vector2(-5513, -7598), Vector2(-7463, -8307)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Snowflake holder/snowflake_medium:scale")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.7333333, 2.8, 6.266667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.7, 0.7), Vector2(0.7, 0.7), Vector2(0.8, 0.8), Vector2(0.4, 0.4)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Snowflake holder/snowflake_medium:rotation")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.7333333, 2.8, 4.4666667, 7.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.5274905, -2.462659574563999, 0.21642082724729647, -1.7453292519943295]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Snowflake holder/snowflake_small:position")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.6, 2.6666667, 4.4333334, 8.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-2037, -7541), Vector2(-3623, -7580.0005), Vector2(-4480.0005, -8595), Vector2(-5888.9995, -7630), Vector2(-7219.0005, -8044.001)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Snowflake holder/snowflake_small:scale")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.6333333, 2.6666667, 6.266667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.4, 0.4), Vector2(0.39999998, 0.39999998), Vector2(0.5, 0.5), Vector2(0.3, 0.3)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Snowflake holder/snowflake_small:rotation")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.6, 2.6666667, 4.366667, 6.9333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.6981317007977318, -3.490658503988659, 0.5235987755982988, -1.3962634015954636]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Snowflake holder/snowflake_big:scale")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 3.0666666, 7.0666666),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.1, 1.1), Vector2(0.5, 0.5)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Snowflake holder/snowflake_big:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 9.633333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.70980394), Color(1, 1, 1, 0.70980394)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Snowflake holder/snowflake_medium:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 9.633333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.6666667), Color(1, 1, 1, 0.6666667)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Snowflake holder/snowflake_small:modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
 "times": PackedFloat32Array(0, 9.6),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
@@ -501,12 +652,13 @@ _data = {
 &"big_snow_flake": SubResource("Animation_jbj1t"),
 &"medium_snowflake": SubResource("Animation_a8y0u"),
 &"opening_animation": SubResource("Animation_ya4ey"),
-&"small_snowflake": SubResource("Animation_jkv2x")
+&"small_snowflake": SubResource("Animation_jkv2x"),
+&"snowflakes": SubResource("Animation_cslms")
 }
 
 [node name="Opening Animation" type="Node2D" unique_id=972336297]
 script = ExtResource("1_cslms")
-introduction_dialogue = Array[String](["The swirling leaves have abandoned their branches in the wind and settled on the ground.", "In their place, a soft silent blanket of white covered everything all around.", "The ones who are left roaming these lands are just the snowflakes, silently dancing in the wind, and the ever awake ones who wish to find a place to gather together and rest.", "But you, little one, are here for another reason.", "There are animals who preferred to retire themselves for the winter under safe and warm earth to sleep peacefully until springtime.", "Your job is to help them make themselves at home and drift to sleep in a cozy relaxing den.", "Listen to the wishes in their hearts and create the perfect home amidst the snow."])
+introduction_dialogue = Array[String](["The swirling leaves have abandoned their branches in the wind and settled on the ground.", "In their place, a soft silent blanket of white covered everything all around.", "The ones who are left roaming these lands are just the snowflakes, silently dancing in the wind..", "And the ever awake ones who wish to find a place to gather together and rest.", "But you, little one, are here for another reason.", "There are animals who preferred to retire themselves for the winter.", "Under safe and warm earth to sleep peacefully until springtime.", "Your job is to help them make themselves at home and drift to sleep in a cozy relaxing den.", "Listen to the wishes in their hearts and create the perfect home amidst the snow."])
 
 [node name="SkyExtention" type="Sprite2D" parent="." unique_id=4318220]
 position = Vector2(91, -9430)
@@ -527,19 +679,25 @@ scale = Vector2(14.146807, 14.76087)
 texture = ExtResource("4_vx5v5")
 metadata/_edit_lock_ = true
 
-[node name="snowflake_small" type="Sprite2D" parent="." unique_id=1594339342]
+[node name="Snowflake holder" type="Node2D" parent="." unique_id=8817673]
+unique_name_in_owner = true
+position = Vector2(0, -1700)
+metadata/_edit_lock_ = true
+
+[node name="snowflake_small" type="Sprite2D" parent="Snowflake holder" unique_id=1594339342]
 modulate = Color(1, 1, 1, 0.5176471)
 position = Vector2(-2037, -7541)
 texture = ExtResource("5_dmfc4")
+metadata/_edit_lock_ = true
 
-[node name="snowflake_medium" type="Sprite2D" parent="." unique_id=949436319]
+[node name="snowflake_medium" type="Sprite2D" parent="Snowflake holder" unique_id=949436319]
 modulate = Color(1, 1, 1, 0.6666667)
 position = Vector2(-1811, -7943)
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("5_dmfc4")
 metadata/_edit_lock_ = true
 
-[node name="snowflake_big" type="Sprite2D" parent="." unique_id=1100922145]
+[node name="snowflake_big" type="Sprite2D" parent="Snowflake holder" unique_id=1100922145]
 modulate = Color(1, 1, 1, 0.70980394)
 position = Vector2(-6334.0005, -8311)
 texture = ExtResource("5_dmfc4")
@@ -547,14 +705,13 @@ metadata/_edit_lock_ = true
 
 [node name="Cinematic_camera" type="Node2D" parent="." unique_id=793175215]
 unique_name_in_owner = true
-position = Vector2(-4730, -5849)
+position = Vector2(-4481, -9420)
 script = ExtResource("6_qgll3")
 zoom = Vector2(0.3, 0.3)
 tween_resource = SubResource("Resource_jkv2x")
 draw_limits = true
 noise = SubResource("Resource_choun")
 metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
-metadata/_edit_lock_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1633863275]
 unique_name_in_owner = true

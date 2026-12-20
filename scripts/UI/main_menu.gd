@@ -12,7 +12,7 @@ func _ready() -> void:
 
 func switch_to() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	
+	focus_mode = Control.FOCUS_ALL
 	var tween = create_tween()
 	
 	
@@ -20,7 +20,7 @@ func switch_to() -> void:
 	
 	tween.tween_property(
 		ui, 'modulate:a',
-		1.0, 3.0
+		1.0, .5
 	).set_trans(Tween.TRANS_SINE)
 	
 	
@@ -34,5 +34,5 @@ func _on_play_pressed() -> void:
 		0, 1.0
 	).set_trans(Tween.TRANS_SINE)
 	
-	
+	focus_mode = Control.FOCUS_NONE
 	play_pressed.emit()

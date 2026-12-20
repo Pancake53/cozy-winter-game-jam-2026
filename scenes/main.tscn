@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://2iab6mtrnrwt" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://cihf56dq2xn1x" path="res://scenes/UI/main_menu.tscn" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://dls6db28b4vaj" path="res://scenes/dens/den.tscn" id="3_tipki"]
-[ext_resource type="Texture2D" uid="uid://dyvrsjgfn3ucn" path="res://assets/images/tree_dens.png" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_tbgi4"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="5_tefeu"]
 [ext_resource type="PackedScene" uid="uid://bgv0occ3xqqav" path="res://scenes/UI/subtitles.tscn" id="5_trceg"]
@@ -17,16 +16,9 @@
 script = ExtResource("1_sugp2")
 
 [node name="Background_Root" type="Node2D" parent="." unique_id=793326805]
-visible = false
-
-[node name="Tree_and_Dens" type="Sprite2D" parent="Background_Root" unique_id=822614385]
-position = Vector2(548, 527)
-scale = Vector2(2.5, 2.5)
-texture = ExtResource("4_jyhfs")
 
 [node name="Den_Root" type="Node2D" parent="." unique_id=1657376180]
 unique_name_in_owner = true
-visible = false
 
 [node name="den" parent="Den_Root" unique_id=1721823605 instance=ExtResource("3_tipki")]
 unique_name_in_owner = true
@@ -58,7 +50,6 @@ unique_name_in_owner = true
 focus_mode = 2
 
 [node name="DraggedDecorationItems" type="Node2D" parent="." unique_id=1539578973]
-visible = false
 z_index = 20
 
 [node name="Camera_Root" type="Node2D" parent="." unique_id=2111528668]
@@ -66,10 +57,8 @@ position = Vector2(-2772, -2753)
 
 [node name="overview_camera" type="Node2D" parent="Camera_Root" unique_id=1196527101]
 unique_name_in_owner = true
-visible = false
 position = Vector2(3394, 3707)
 script = ExtResource("5_tefeu")
-priority = 10
 zoom = Vector2(0.3, 0.3)
 tween_resource = ExtResource("8_tipki")
 draw_limits = true
@@ -77,8 +66,8 @@ metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 
 [node name="Camera2D" type="Camera2D" parent="Camera_Root" unique_id=931303835]
 top_level = true
-position = Vector2(-4730, -5849)
-offset = Vector2(-0.49262613, -0.22262867)
+position = Vector2(-4481, -9420)
+offset = Vector2(0.04493917, 0.061066486)
 zoom = Vector2(0.3, 0.3)
 editor_draw_limits = true
 
@@ -97,3 +86,5 @@ autoplay = true
 
 [node name="AudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1223921770]
 stream = SubResource("AudioStream_85g3d")
+
+[connection signal="play_pressed" from="UI_Root/main_menu" to="." method="_on_main_menu_play_pressed"]
