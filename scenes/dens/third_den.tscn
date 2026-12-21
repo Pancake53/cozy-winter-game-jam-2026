@@ -11,7 +11,9 @@
 [ext_resource type="Resource" uid="uid://bagm0ekny86bh" path="res://resources/decoration_items_data/lighting/candles.res" id="6_md6f1"]
 [ext_resource type="StyleBox" uid="uid://c8wa1n0iullj1" path="res://resources/inventory_styleboxes/furniture_inventory_stylebox.tres" id="6_r7ddc"]
 [ext_resource type="StyleBox" uid="uid://ciyqs47ln00no" path="res://resources/inventory_styleboxes/hangable_inventory_stylebox.tres" id="7_3iksd"]
+[ext_resource type="Resource" uid="uid://cstho2kg2atuv" path="res://resources/decoration_items_data/wall_hangables/butterfly_frame.res" id="7_o2o5m"]
 [ext_resource type="StyleBox" uid="uid://cof754tjkk0f5" path="res://resources/inventory_styleboxes/bedding_inventory_stylebox.tres" id="8_bmjsn"]
+[ext_resource type="Resource" uid="uid://bcc16evqpy0xy" path="res://resources/decoration_items_data/furniture/pink_open_bedside.res" id="8_md6f1"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="9_o2o5m"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="10_md6f1"]
 [ext_resource type="PackedScene" uid="uid://p38iip0dnryb" path="res://scenes/decoration_drop_off_area.tscn" id="11_l4adg"]
@@ -30,6 +32,20 @@ ExtResource("6_md6f1"): -60
 })
 metadata/_custom_type_script = "uid://23qvcjexoyip"
 
+[sub_resource type="Resource" id="Resource_w4koj"]
+script = ExtResource("2_3iksd")
+coziness_values = Dictionary[ExtResource("12_hvh12"), int]({
+ExtResource("7_o2o5m"): -60
+})
+metadata/_custom_type_script = "uid://23qvcjexoyip"
+
+[sub_resource type="Resource" id="Resource_371el"]
+script = ExtResource("2_3iksd")
+coziness_values = Dictionary[ExtResource("12_hvh12"), int]({
+ExtResource("8_md6f1"): 60
+})
+metadata/_custom_type_script = "uid://23qvcjexoyip"
+
 [sub_resource type="Resource" id="Resource_rar8w"]
 script = ExtResource("10_md6f1")
 
@@ -37,7 +53,9 @@ script = ExtResource("10_md6f1")
 script = ExtResource("1_xidxs")
 inventory_position_marker = NodePath("InventoryPosition")
 coziness_values = Dictionary[int, ExtResource("2_3iksd")]({
-0: SubResource("Resource_7rhv3")
+0: SubResource("Resource_7rhv3"),
+1: SubResource("Resource_371el"),
+2: SubResource("Resource_w4koj")
 })
 
 [node name="DenSelectingArea" type="Area2D" parent="." unique_id=2038938061]
@@ -209,6 +227,9 @@ dialogues = Dictionary[int, PackedStringArray]({
 3: PackedStringArray("Dam!", "You really did it.", "You got some sick moves!", "Like me, but in a calm way.", "This is exactly what I need when I get home from an adventure like today.", "I can chill out now thanks to you.", "I have something for you.", "Take it. It’s not doing any good in my closet.", "See ya later.")
 })
 
+[node name="Sprite2D" parent="Animal2" index="0" unique_id=1461510544]
+texture = ExtResource("15_dvsa0")
+
 [connection signal="input_event" from="DenSelectingArea" to="." method="_on_den_selecting_area_input_event"]
 
 [editable path="UI/item_container_wearables"]
@@ -216,3 +237,4 @@ dialogues = Dictionary[int, PackedStringArray]({
 [editable path="UI/item_container_furniture"]
 [editable path="UI/item_container_hangable"]
 [editable path="UI/item_container_bedding"]
+[editable path="Animal2"]

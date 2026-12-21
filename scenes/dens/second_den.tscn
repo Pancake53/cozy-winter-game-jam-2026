@@ -14,6 +14,7 @@
 [ext_resource type="Resource" uid="uid://dssklo2nx88b4" path="res://resources/decoration_items_data/wall_hangables/rabbit_frame.res" id="7_y8yei"]
 [ext_resource type="Resource" uid="uid://c7a8226iq0g87" path="res://resources/decoration_items_data/furniture/green_bedside.res" id="8_6mec7"]
 [ext_resource type="StyleBox" uid="uid://cof754tjkk0f5" path="res://resources/inventory_styleboxes/bedding_inventory_stylebox.tres" id="8_jmpoi"]
+[ext_resource type="Resource" uid="uid://b4lpy737vdyia" path="res://resources/decoration_items_data/wall_hangables/flowers_frame.res" id="9_0odca"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="9_w6gfj"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="10_7xuoq"]
 [ext_resource type="PackedScene" uid="uid://p38iip0dnryb" path="res://scenes/decoration_drop_off_area.tscn" id="11_0odca"]
@@ -43,7 +44,8 @@ metadata/_custom_type_script = "uid://23qvcjexoyip"
 [sub_resource type="Resource" id="Resource_cxxe0"]
 script = ExtResource("2_7xuoq")
 coziness_values = Dictionary[ExtResource("12_w4koj"), int]({
-ExtResource("7_y8yei"): -60
+ExtResource("7_y8yei"): -60,
+ExtResource("9_0odca"): 60
 })
 metadata/_custom_type_script = "uid://23qvcjexoyip"
 

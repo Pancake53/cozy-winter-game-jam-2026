@@ -78,10 +78,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -580.0
-offset_top = 15.0
-offset_right = -348.0
-offset_bottom = 128.0
+offset_left = -584.00006
+offset_top = -56.0
+offset_right = -352.00006
+offset_bottom = 57.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.5, 1.4880835)
@@ -218,6 +218,9 @@ dialogues = Dictionary[int, PackedStringArray]({
 3: PackedStringArray("I cannot believe my eyes!", "All of this beauty and coziness in one place?", "You’re gonna have to drag me outta here when spring comes-", "Have this as a little token of my gratitude.", "YAAAAWNNN, time for my well…deserved…beauty…sleeep…", "As if I need it-", "Zzzzzz….")
 })
 
+[node name="Sprite2D" parent="Animal2" index="0" unique_id=1461510544]
+texture = ExtResource("15_3d3p6")
+
 [connection signal="input_event" from="DenSelectingArea" to="." method="_on_den_selecting_area_input_event"]
 
 [editable path="UI/item_container_wearables"]
@@ -225,3 +228,4 @@ dialogues = Dictionary[int, PackedStringArray]({
 [editable path="UI/item_container_furniture"]
 [editable path="UI/item_container_hangable"]
 [editable path="UI/item_container_bedding"]
+[editable path="Animal2"]

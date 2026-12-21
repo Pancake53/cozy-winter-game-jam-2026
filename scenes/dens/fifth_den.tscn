@@ -78,10 +78,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -580.0
-offset_top = 15.0
-offset_right = -348.0
-offset_bottom = 128.0
+offset_left = -590.00006
+offset_top = -88.0
+offset_right = -358.00006
+offset_bottom = 25.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.5, 1.4880835)
@@ -218,6 +218,9 @@ dialogues = Dictionary[int, PackedStringArray]({
 3: PackedStringArray("You’ve done so much for me!", "I am so grateful for the way you’ve cared about me and all of my friends!", "From the bottom of my heart, thank you!", "It means the world to us.", "Please, have this gift. I insist!", "It’s the least I can do.", "When I wake up, I’m definitely going to bake you something!", "Do you also like blueberries?", "We’ll definitely have to organize a picnic when everyone wakes up!", "I look forward to it.", "Well, see you this spring!")
 })
 
+[node name="Sprite2D" parent="Animal2" index="0" unique_id=1461510544]
+texture = ExtResource("15_u67g3")
+
 [connection signal="input_event" from="DenSelectingArea" to="." method="_on_den_selecting_area_input_event"]
 
 [editable path="UI/item_container_wearables"]
@@ -225,3 +228,4 @@ dialogues = Dictionary[int, PackedStringArray]({
 [editable path="UI/item_container_furniture"]
 [editable path="UI/item_container_hangable"]
 [editable path="UI/item_container_bedding"]
+[editable path="Animal2"]
