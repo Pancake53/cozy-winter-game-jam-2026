@@ -22,6 +22,17 @@ class_name Den extends Node2D
 @export var inventory_position_marker : Marker2D
 @export var coziness_values : Dictionary[DecorationItem.Category, CozinessForCategory]
 @export var default_coziness : int = 10
+var tutorial_text : Array[String] = [
+	"Here is how you can help them settle in and decorate their temporary home for the coldest months",
+	"Based on the spot you click on, you will be able to select a vast array of items specific to that area and try them on for good measure.",
+	"Drag them to the spot (or another spot of the same type) to place it",
+	"They will show a preference for certain items to be by their side as they drift into dreamland.",
+	"If any item combination of your choosing contains them, you will make them very happy!",
+	"Decorate to your heart’s content while keeping an eye on the comfort bar",
+	"Help them keep warm by giving them something nice to wear.",
+	"Once it reaches a certain threshold, they’ll be ready to peacefully get to sleep!",
+	"Feel free to experiment with everything that’s available to you.",
+]
 var areas : Array[DecorationDropOffArea]
 
 @onready var animal : Animal = $Animal2
@@ -87,8 +98,9 @@ func enter_level(_character_items : Array[DecorationItem] = []) -> void:
 	).set_trans(Tween.TRANS_SINE)
 	print("finished entering level level");
 	await animal.react(Animal.Reaction.INTRODUCTION)
-	
-	
+	if id == 1:
+		for dialogue in tutorial_text:
+			SubtitleManager.play_subtitle(dialogue)
 
 func create_coziness_dict() -> void:
 	for area in areas:
@@ -161,7 +173,7 @@ func on_update_coziness(area_id: int, area_coziness : int) -> void:
 	progress_container.update_progress(mini(coziness, 100))
 	if area_coziness == 60:
 		animal.react(Animal.Reaction.POSITIVE)
-	else:
+	elif area_coziness == -60:
 		animal.react(Animal.Reaction.NEGATIVE)
 	if coziness >= 100:
 		level_complete()
