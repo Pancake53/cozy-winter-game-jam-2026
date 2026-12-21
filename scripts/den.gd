@@ -152,6 +152,8 @@ func exit_level() -> void:
 #endregion
 
 func level_complete() -> void:
+	for area in areas:
+		area.hide_ui()
 	await animal.react(Animal.Reaction.OUTRO)
 	on_level_complete.emit(id)
 
