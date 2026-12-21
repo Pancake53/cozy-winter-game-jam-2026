@@ -12,10 +12,11 @@ var animation_has_finished : bool = false
 const INTRO = preload("uid://fa2dany6wyvm")
 
 var idle : bool
+var snowflake_top_pos : Vector2
 
 func play_opening() -> void:
 	CameraManager.to_camera(cinematic_camera)
-	
+	snowflake_top_pos = snowflake_holder.position
 	idle = true
 	idle_animation()
 	
@@ -23,16 +24,18 @@ func play_opening() -> void:
 	await get_tree().create_timer(2.0).timeout
 	var i : int = 0
 	for dialogue in introduction_dialogue:
-		i += 0
-		if i < 3:
-			await SubtitleManager.play_subtitle(dialogue, 3.0)
+		i += 1
+		if i < 5:
+			await SubtitleManager.play_subtitle(dialogue, 5.0, true)
 		else:
-			SubtitleManager.play_subtitle(dialogue, 3.0)
+			SubtitleManager.play_subtitle(dialogue, 5.0)
 	idle = false
 	snowflake_holder.global_position = Vector2.ZERO
 	await camera_down()
 	
 func idle_animation() -> void:
+	snowflake_holder.position = snowflake_top_pos
+	
 	while idle:
 		AP.play("snowflakes")
 		await AP.animation_finished

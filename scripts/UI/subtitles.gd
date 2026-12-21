@@ -16,17 +16,21 @@ func _ready() -> void:
 	focus_mode = Control.FOCUS_ALL # -> focused so it gets space input at all times
 
 
-func play_subtitles(text: String, duration : float = 5.0) -> void:
+func play_subtitles(text: String, duration : float = 5.0, await_finish : bool = false) -> void:
 	subtitle_queue.append({
 		'text' : text,
 		'duration' : duration,
 	})
 	
 	if not playing:
-		await play_queue()
-	else:
-		await on_subtitle_finished
-		
+		play_queue()
+	
+	if await_finish:
+		while true:
+			var finished_text = await on_subtitle_finished
+			if finished_text == text:
+				break
+	
 
 func play_queue() -> void:
 	playing = true

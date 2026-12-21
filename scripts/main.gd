@@ -31,6 +31,7 @@ const OUTRO = preload("uid://fbh52x7ig2td")
 @onready var _9_lights: Sprite2D = %"9Lights"
 @onready var _10_foreground_lights: Sprite2D = %"10ForegroundLights"
 @onready var _11_animals: Sprite2D = %"11Animals"
+@onready var outro: Node2D = $Outro
 
 
 var dens_dict : Dictionary = {}
@@ -95,10 +96,17 @@ func _input(event: InputEvent) -> void:
 	if !opening_animation.animation_has_finished and event.is_action_pressed("start_game_shortcut"):
 		print("starting game directly")
 		opening_animation.skip_animation()
+		
+	if event.is_action_pressed("outro_shortcut"):
+		play_outro()
 	
 func play_outro() -> void:
 	music_player.stream = outro_music
 	music_player.play()
+	
+	outro.play_outro()
+
+	opening_animation.idle_animation()
 
 func handle_state_change() -> void:
 	match current_state:
