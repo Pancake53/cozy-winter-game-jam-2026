@@ -172,7 +172,7 @@ func on_update_coziness(area_id: int, area_coziness : int) -> void:
 	for area : DecorationDropOffArea in areas:
 		sum += area.area_coziness
 	coziness = sum
-	progress_container.update_progress(mini(coziness, 100))
+	progress_container.update_progress(maxi(0, mini(coziness, 100)))
 	if area_coziness == 60:
 		animal.react(Animal.Reaction.POSITIVE)
 	elif area_coziness == -60:

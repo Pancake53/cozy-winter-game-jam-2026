@@ -23,7 +23,6 @@
 [ext_resource type="PackedScene" uid="uid://cr0s447lobhvx" path="res://scenes/dens/animal.tscn" id="14_y8yei"]
 [ext_resource type="Texture2D" uid="uid://d2fjw30531n5v" path="res://assets/images/Animals/Awake staring at player ver/Hedgehog_open.png" id="15_xqia3"]
 [ext_resource type="Texture2D" uid="uid://bothehyugyb6r" path="res://assets/images/Animals/Closed eyes asleep ver/Hedgehog_close.png" id="16_8su4a"]
-[ext_resource type="Texture2D" uid="uid://c6wyycqvlm0bv" path="res://assets/images/Animals/Awake staring at player ver/Beaver_open.png" id="17_q72nq"]
 
 [sub_resource type="Resource" id="Resource_yovhb"]
 script = ExtResource("2_7xuoq")
@@ -231,7 +230,7 @@ dialogues = Dictionary[int, PackedStringArray]({
 })
 
 [node name="Sprite2D" parent="Animal2" index="0" unique_id=1461510544]
-texture = ExtResource("17_q72nq")
+texture = ExtResource("15_xqia3")
 
 [connection signal="input_event" from="DenSelectingArea" to="." method="_on_den_selecting_area_input_event"]
 

@@ -23,10 +23,14 @@ func play_subtitles(text: String, duration : float = 5.0) -> void:
 	})
 	
 	if not playing:
-		await play_queue()
-	else:
-		await on_subtitle_finished
+		play_queue()
+		toggle_mouse_input(true)
+	
+	while true:
 		
+		var finished_subtitle : String = await on_subtitle_finished
+		if finished_subtitle == text:
+			break
 
 func play_queue() -> void:
 	DialogueManager.toggle_skippable(true)
