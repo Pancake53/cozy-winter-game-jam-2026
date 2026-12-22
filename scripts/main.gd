@@ -17,14 +17,13 @@ const INTRO = preload("uid://fa2dany6wyvm")
 const MAINTHEME = preload("uid://dwmp1ytrh1oyr")
 const OUTRO = preload("uid://fbh52x7ig2td")
 
+
+
 @onready var opening_animation: OpeningAnimation = %"Opening Animation"
 
 @onready var music_player: AudioStreamPlayer = %MusicPlayer
 @onready var sfx_player: AudioStreamPlayer = %SoundPlayer
 
-@export var game_loop_music : AudioStream
-@export var intro_music : AudioStream
-@export var outro_music : AudioStream
 
 @onready var _4_cushions: Sprite2D = %"4Cushions"
 @onready var _6_tree_lights: Sprite2D = %"6TreeLights"
@@ -41,13 +40,15 @@ func _ready() -> void:
 	#region Globals
 	CameraManager.overview_camera = overview_camera
 	CameraManager.AP = ap
+	
 	SubtitleManager.subtitle = subtitles_ui
+	
+	AudioManager.music_player = music_player
+	AudioManager.sfx_player = sfx_player
 	#endregion
 	
 	main_menu.switch_to()
-	music_player.stream = MAINTHEME
-
-	music_player.play()
+	AudioManager.play_music(INTRO, 8.5)
 
 	#play_intro()
 
@@ -71,18 +72,8 @@ func start_game() -> void:
 	if int(STATE.FIRST_DEN) in dens_dict.keys():
 		dens_dict[int(STATE.FIRST_DEN)].enter_level()
 	
-	var tween = create_tween()
-	tween.tween_property(
-		music_player, "volume_db", 
-		-80.0, 2.0
-	)
-	await tween.finished
+	AudioManager.play_music(MAINTHEME)
 	
-	music_player.stop()
-	music_player.volume_db = 0.0
-	music_player.stream = game_loop_music
-	
-	music_player.play()
 
 func _on_main_menu_play_pressed() -> void:
 	play_intro()
@@ -105,10 +96,13 @@ func _input(event: InputEvent) -> void:
 		play_outro()
 	if event.is_action_pressed("skip_level"):
 		_on_level_complete(current_state as int)
+	if event.is_action_pressed("mouse_left"):
+		AudioManager.play_sfx(AudioManager.SFX.CLICK, .1)
+		
+	
 	
 func play_outro() -> void:
-	music_player.stream = outro_music
-	music_player.play()
+	AudioManager.play_music(OUTRO)
 	
 	outro.play_outro()
 

@@ -3,10 +3,8 @@
 [ext_resource type="Script" uid="uid://2iab6mtrnrwt" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="Texture2D" uid="uid://t3sc6y5wvink" path="res://assets/images/Den ground area/den_general_background.png" id="2_choun"]
 [ext_resource type="PackedScene" uid="uid://cihf56dq2xn1x" path="res://scenes/UI/main_menu.tscn" id="2_jyhfs"]
-[ext_resource type="AudioStream" uid="uid://dwmp1ytrh1oyr" path="res://assets/Music/intro/mainthemewintergameham2026(2).mp3" id="3_jbj1t"]
 [ext_resource type="PackedScene" uid="uid://dls6db28b4vaj" path="res://scenes/dens/den.tscn" id="3_tipki"]
 [ext_resource type="PackedScene" uid="uid://dmpbm3kjdm1km" path="res://scenes/dens/hedgehog_den.tscn" id="4_a8y0u"]
-[ext_resource type="AudioStream" uid="uid://fbh52x7ig2td" path="res://assets/Music/outro/mainthemewintergameham2026(3).mp3" id="4_muem4"]
 [ext_resource type="PackedScene" uid="uid://chx4qneh8atc1" path="res://scenes/dens/beaver_den.tscn" id="5_jkv2x"]
 [ext_resource type="Texture2D" uid="uid://chwxoeg36t73h" path="res://assets/images/Background/CozyWinterBG/1_Background.png" id="5_muem4"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_tbgi4"]
@@ -20,7 +18,6 @@
 [ext_resource type="Texture2D" uid="uid://b64qk0mmrnf05" path="res://assets/images/Background/CozyWinterBG/4_Cushions.png" id="8_yq6so"]
 [ext_resource type="PackedScene" uid="uid://c23x133vlvrnt" path="res://scenes/opening_animation.tscn" id="9_85g3d"]
 [ext_resource type="Texture2D" uid="uid://driwp4l6c4nud" path="res://assets/images/Background/CozyWinterBG/5_Tree.png" id="9_fv21b"]
-[ext_resource type="AudioStream" uid="uid://fa2dany6wyvm" path="res://assets/Music/Gameplay loop/Frost Bite.wav" id="10_choun"]
 [ext_resource type="Texture2D" uid="uid://yw56ood7farg" path="res://assets/images/Background/CozyWinterBG/6_Tree_Lights.png" id="10_tel4y"]
 [ext_resource type="Texture2D" uid="uid://b2gfunp1junp5" path="res://assets/images/Background/CozyWinterBG/7_Food.png" id="11_qkpxi"]
 [ext_resource type="Texture2D" uid="uid://b6tv5ydu3fk80" path="res://assets/images/Background/CozyWinterBG/8_Foreground.png" id="12_5q0nq"]
@@ -157,26 +154,21 @@ _data = {
 
 [node name="main" type="Node2D" unique_id=1790289]
 script = ExtResource("1_sugp2")
-game_loop_music = ExtResource("10_choun")
-intro_music = ExtResource("3_jbj1t")
-outro_music = ExtResource("4_muem4")
 
 [node name="Background_Root" type="Node2D" parent="." unique_id=793326805]
 position = Vector2(-1097, -4992)
 scale = Vector2(6, 6)
 
 [node name="1Background" type="Sprite2D" parent="Background_Root" unique_id=1952232886]
-unique_name_in_owner = true
 texture = ExtResource("5_muem4")
 metadata/_edit_lock_ = true
 
 [node name="2Bushes" type="Sprite2D" parent="Background_Root" unique_id=2096675482]
-unique_name_in_owner = true
+visible = false
 texture = ExtResource("6_vxglm")
 metadata/_edit_lock_ = true
 
 [node name="3Fireplace" type="Sprite2D" parent="Background_Root" unique_id=43884839]
-unique_name_in_owner = true
 texture = ExtResource("7_2f3dj")
 metadata/_edit_lock_ = true
 
@@ -187,7 +179,6 @@ texture = ExtResource("8_yq6so")
 metadata/_edit_lock_ = true
 
 [node name="5Tree" type="Sprite2D" parent="Background_Root" unique_id=1380912195]
-unique_name_in_owner = true
 texture = ExtResource("9_fv21b")
 metadata/_edit_lock_ = true
 
@@ -204,7 +195,6 @@ texture = ExtResource("11_qkpxi")
 metadata/_edit_lock_ = true
 
 [node name="8Foreground" type="Sprite2D" parent="Background_Root" unique_id=203239535]
-unique_name_in_owner = true
 texture = ExtResource("12_5q0nq")
 metadata/_edit_lock_ = true
 
@@ -223,6 +213,7 @@ metadata/_edit_lock_ = true
 [node name="11Animals" type="Sprite2D" parent="Background_Root" unique_id=96358464]
 unique_name_in_owner = true
 visible = false
+modulate = Color(0.7294118, 0.827451, 1, 1)
 texture = ExtResource("15_kmb1v")
 metadata/_edit_lock_ = true
 

@@ -16,6 +16,7 @@ var current_area : DecorationDropOffArea
 var parent_container : Control
 var inventory_size : Vector2
 var inventory_scale : Vector2
+var sfx : AudioManager.SFX
 
 enum Category {LIGHTING, FURNITURE, WALL_HANGABLES, BEDDING, WEARABLES}
 
@@ -29,13 +30,13 @@ func load_data() -> void:
 		print("new item")
 		category_id = decoration_item_data.category_id
 		texture_rect.texture = decoration_item_data.texture
+		sfx = decoration_item_data.sfx
 		match category_id:
 			DecorationItem.Category.WEARABLES:
 				z_index = 300
 		print(decoration_item_data.size_multiplier)
 		print(scale)
-		
-		print(scale)
+
 		
 func _gui_input(event: InputEvent) -> void:
 	if setted:
@@ -130,6 +131,7 @@ func _on_area_2d_area_exited(area: Area2D) -> void:
 #endregion
 
 func handle_drop_off() -> void:
+	AudioManager.play_sfx(sfx, .2)
 	top_level = false
 	# Put at the decorations intendet spot
 	var final_position := current_area.marker.global_position + decoration_item_data.offset

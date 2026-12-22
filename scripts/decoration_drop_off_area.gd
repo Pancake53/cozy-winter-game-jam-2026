@@ -71,11 +71,11 @@ func show_ui(_inventory : Array[DecorationItem] = []) -> void:
 	if item_container.loaded:
 		return
 
-	load_decorations()
+	load_decorations_data()
 	
 	
 	
-func load_decorations() -> void:
+func load_decorations_data() -> void:
 	print(Inventory.itemsByCategory)
 	items_data.assign(Inventory.itemsByCategory[category_id])
 	var all_decorations : Array[DecorationItem]
