@@ -240,9 +240,9 @@ metadata/_edit_lock_ = true
 
 [node name="overview_camera" type="Node2D" parent="Camera_Root" unique_id=1196527101]
 unique_name_in_owner = true
-position = Vector2(3394, 3707)
+position = Vector2(1494, 2314)
 script = ExtResource("5_tefeu")
-zoom = Vector2(0.3, 0.3)
+zoom = Vector2(0.2, 0.2)
 tween_resource = ExtResource("8_tipki")
 draw_limits = true
 metadata/_custom_type_script = "uid://bhexx6mj1xv3q"

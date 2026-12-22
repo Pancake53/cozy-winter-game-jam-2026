@@ -99,6 +99,8 @@ func _input(event: InputEvent) -> void:
 		
 	if event.is_action_pressed("outro_shortcut"):
 		play_outro()
+	if event.is_action_pressed("skip_level"):
+		_on_level_complete(current_state as int)
 	
 func play_outro() -> void:
 	music_player.stream = outro_music

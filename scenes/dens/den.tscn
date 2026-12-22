@@ -42,8 +42,8 @@ metadata/_custom_type_script = "uid://23qvcjexoyip"
 
 [sub_resource type="Resource" id="Resource_rar8w"]
 script = ExtResource("8_m5ql1")
-duration = 3.0
-transition = 1
+duration = 4.0
+transition = 7
 
 [node name="den2" type="Node2D" unique_id=1721823605 node_paths=PackedStringArray("inventory_position_marker")]
 script = ExtResource("1_0p1a0")

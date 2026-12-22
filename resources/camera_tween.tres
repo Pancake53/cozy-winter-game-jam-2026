@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_1ugub")
-duration = 2.0
-transition = 1
+duration = 4.0
+transition = 7
