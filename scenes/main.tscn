@@ -5,17 +5,17 @@
 [ext_resource type="PackedScene" uid="uid://cihf56dq2xn1x" path="res://scenes/UI/main_menu.tscn" id="2_jyhfs"]
 [ext_resource type="AudioStream" uid="uid://dwmp1ytrh1oyr" path="res://assets/Music/intro/mainthemewintergameham2026(2).mp3" id="3_jbj1t"]
 [ext_resource type="PackedScene" uid="uid://dls6db28b4vaj" path="res://scenes/dens/den.tscn" id="3_tipki"]
-[ext_resource type="PackedScene" uid="uid://dmpbm3kjdm1km" path="res://scenes/dens/second_den.tscn" id="4_a8y0u"]
+[ext_resource type="PackedScene" uid="uid://dmpbm3kjdm1km" path="res://scenes/dens/hedgehog_den.tscn" id="4_a8y0u"]
 [ext_resource type="AudioStream" uid="uid://fbh52x7ig2td" path="res://assets/Music/outro/mainthemewintergameham2026(3).mp3" id="4_muem4"]
-[ext_resource type="PackedScene" uid="uid://chx4qneh8atc1" path="res://scenes/dens/third_den.tscn" id="5_jkv2x"]
+[ext_resource type="PackedScene" uid="uid://chx4qneh8atc1" path="res://scenes/dens/beaver_den.tscn" id="5_jkv2x"]
 [ext_resource type="Texture2D" uid="uid://chwxoeg36t73h" path="res://assets/images/Background/CozyWinterBG/1_Background.png" id="5_muem4"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_tbgi4"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="5_tefeu"]
 [ext_resource type="PackedScene" uid="uid://bgv0occ3xqqav" path="res://scenes/UI/subtitles.tscn" id="5_trceg"]
-[ext_resource type="PackedScene" uid="uid://yao3or7eoily" path="res://scenes/dens/forth_den.tscn" id="6_jbj1t"]
+[ext_resource type="PackedScene" uid="uid://yao3or7eoily" path="res://scenes/dens/fox_den.tscn" id="6_jbj1t"]
 [ext_resource type="Texture2D" uid="uid://bv0pbld7uvyha" path="res://assets/images/Background/CozyWinterBG/2_Bushes.png" id="6_vxglm"]
 [ext_resource type="Texture2D" uid="uid://dyjsomuei5222" path="res://assets/images/Background/CozyWinterBG/3_Fireplace.png" id="7_2f3dj"]
-[ext_resource type="PackedScene" uid="uid://c3spdhyw40jco" path="res://scenes/dens/fifth_den.tscn" id="7_muem4"]
+[ext_resource type="PackedScene" uid="uid://c3spdhyw40jco" path="res://scenes/dens/bear_den.tscn" id="7_muem4"]
 [ext_resource type="Resource" uid="uid://d3kk2855iebut" path="res://resources/camera_tween.tres" id="8_tipki"]
 [ext_resource type="Texture2D" uid="uid://b64qk0mmrnf05" path="res://assets/images/Background/CozyWinterBG/4_Cushions.png" id="8_yq6so"]
 [ext_resource type="PackedScene" uid="uid://c23x133vlvrnt" path="res://scenes/opening_animation.tscn" id="9_85g3d"]
@@ -45,7 +45,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-1456, 4331)]
+"values": [Vector2(-1466, 4240)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -70,10 +70,10 @@ tracks/0/path = NodePath("%outro_cam:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 4.8, 6.9, 13.4, 17.866667, 21.2, 23.6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 5.233333, 6.9, 13.4, 17.866667, 19.566668, 21.033333, 21.7, 23.666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-1456, 4331), Vector2(-1432, 1400), Vector2(-1512, 306), Vector2(-1681, -2860), Vector2(240, -3160), Vector2(-1448, -8101), Vector2(-4860, -9659)]
+"values": [Vector2(-1466, 4240), Vector2(-1432, 1400), Vector2(-1512, 306), Vector2(-1681, -2860), Vector2(240, -3160), Vector2(220, -4828), Vector2(-963, -6179), Vector2(-1250, -5652.674), Vector2(-1005, -2716)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -82,10 +82,10 @@ tracks/1/path = NodePath("%outro_cam:zoom")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 3.3666666, 8.833333, 12.800001, 15.3, 18.033335, 19.766668, 22.1, 23.6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 3.4, 3.8, 3.9666667, 5.0666666, 6.5666666, 7.8333335, 12.800001, 15.3, 18.033335, 18.233334, 19.133333, 21.066668, 21.466667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0.4, 0.4), Vector2(0.18, 0.18), Vector2(0.18, 0.18), Vector2(0.15, 0.15), Vector2(0.13, 0.13), Vector2(0.15, 0.15), Vector2(0.2, 0.2), Vector2(0.3, 0.3), Vector2(0.8, 0.8)]
+"values": [Vector2(0.4, 0.4), Vector2(0.18, 0.18), Vector2(0.15536791, 0.15536791), Vector2(0.15536791, 0.15536791), Vector2(0.15536791, 0.15536791), Vector2(0.15536791, 0.15536791), Vector2(0.15536791, 0.15536791), Vector2(0.15, 0.15), Vector2(0.13, 0.13), Vector2(0.14, 0.14), Vector2(0.14, 0.14), Vector2(0.14, 0.14), Vector2(0.11, 0.11), Vector2(0.11, 0.11)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fv21b"]
@@ -249,8 +249,8 @@ metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 
 [node name="Camera2D" type="Camera2D" parent="Camera_Root" unique_id=931303835]
 top_level = true
-position = Vector2(-1456, 4331)
-zoom = Vector2(0.5, 0.5)
+position = Vector2(-1286.8948, -4831.048)
+zoom = Vector2(0.110000014, 0.110000014)
 editor_draw_limits = true
 
 [node name="PhantomCameraHost" type="Node" parent="Camera_Root/Camera2D" unique_id=297664963]
@@ -279,7 +279,7 @@ subtitles_array = Array[String](["Now everyone is peacefully asleep.", "But look
 
 [node name="outro_cam" type="Node2D" parent="Outro" unique_id=1076723246]
 unique_name_in_owner = true
-position = Vector2(-1456, 4331)
+position = Vector2(-1466, 4240)
 script = ExtResource("5_tefeu")
 zoom = Vector2(0.5, 0.5)
 tween_resource = SubResource("Resource_tel4y")
@@ -292,11 +292,15 @@ libraries/ = SubResource("AnimationLibrary_fv21b")
 
 [node name="Label" type="Label" parent="Outro" unique_id=711691367]
 unique_name_in_owner = true
-offset_left = -5226.0
-offset_top = -9724.0
-offset_right = -4590.0
-offset_bottom = -9694.0
-theme_override_font_sizes/font_size = 72
+offset_left = -3452.0
+offset_top = -4889.0
+offset_right = 1346.0
+offset_bottom = -4266.0
+theme_override_colors/font_color = Color(0.5803922, 0.69411767, 0.9529412, 0.8352941)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 50
+theme_override_font_sizes/font_size = 400
 text = "Thank You For Playing"
+horizontal_alignment = 1
 
 [connection signal="play_pressed" from="UI_Root/main_menu" to="." method="_on_main_menu_play_pressed"]

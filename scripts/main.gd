@@ -85,9 +85,6 @@ func _on_main_menu_play_pressed() -> void:
 ## moves to overview and after that to the next level
 func _on_level_complete(id : int) -> void:
 	current_state = id + 1 as STATE
-	await CameraManager.to_overview_camera()
-	dens_dict[int(current_state)].enter_level()
-	
 	handle_state_change()
 
 #endregion
@@ -115,13 +112,21 @@ func handle_state_change() -> void:
 		STATE.SECOND_DEN:
 			_4_cushions.visible = true
 			_6_tree_lights.visible = true
+			await CameraManager.to_overview_camera()
+			dens_dict[int(current_state)].enter_level()
 		STATE.THIRD_DEN:
 			_7_food.visible = true
+			await CameraManager.to_overview_camera()
+			dens_dict[int(current_state)].enter_level()
 
 		STATE.FOURTH_DEN:
 			_9_lights.visible = true
+			await CameraManager.to_overview_camera()
+			dens_dict[int(current_state)].enter_level()
 		STATE.FIFTH_DEN:
 			_10_foreground_lights.visible = true
+			await CameraManager.to_overview_camera()
+			dens_dict[int(current_state)].enter_level()
 		STATE.COMPLETE:
 			_11_animals.visible = true
 			play_outro()

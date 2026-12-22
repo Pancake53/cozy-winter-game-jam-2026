@@ -58,7 +58,7 @@ monitoring = false
 monitorable = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="DenSelectingArea" unique_id=259655813]
-polygon = PackedVector2Array(-12, -466, 588, -300, 716, 16, 706, 309, 1, 455, -673, 367, -798, 27, -602, -363)
+polygon = PackedVector2Array(4, -403, 588, -300, 716, 16, 609, 274, -1, 371, -631, 293, -742, -30, -510, -336)
 
 [node name="DenBackground" type="Sprite2D" parent="." unique_id=482322719]
 visible = false
@@ -83,10 +83,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -580.0
-offset_top = 15.0
-offset_right = -348.0
-offset_bottom = 128.0
+offset_left = -513.0
+offset_top = -23.0
+offset_right = -281.0
+offset_bottom = 90.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.5, 1.4880835)
@@ -151,7 +151,7 @@ marker = NodePath("Marker2D2")
 position = Vector2(-35.92411, -20.85842)
 
 [node name="Furniture2" parent="drop_off_area_root" unique_id=2099062051 node_paths=PackedStringArray("inventory_position_marker", "marker") instance=ExtResource("3_ygf2p")]
-position = Vector2(-73.99997, 142)
+position = Vector2(39.999992, 172.00002)
 scale = Vector2(2.922828, 2.684767)
 category_id = 1
 coziness_values = Dictionary[ExtResource("7_tajly"), int]({
@@ -164,7 +164,7 @@ marker = NodePath("Marker2D2")
 position = Vector2(-35.92411, -20.85842)
 
 [node name="Hangable" parent="drop_off_area_root" unique_id=1981957899 node_paths=PackedStringArray("inventory_position_marker", "marker") instance=ExtResource("3_ygf2p")]
-position = Vector2(4.999999, -100)
+position = Vector2(-261, -155)
 scale = Vector2(2.922828, 2.684767)
 category_id = 2
 coziness_values = Dictionary[ExtResource("7_tajly"), int]({
@@ -190,7 +190,7 @@ position = Vector2(-35.92411, -20.85842)
 
 [node name="Wearable" parent="drop_off_area_root" unique_id=299109438 node_paths=PackedStringArray("marker") instance=ExtResource("3_ygf2p")]
 z_index = 0
-position = Vector2(-412, 215)
+position = Vector2(-330, 184)
 scale = Vector2(3.6695657, 1.6246353)
 category_id = 4
 marker = NodePath("Marker2D2")
@@ -200,7 +200,7 @@ position = Vector2(21.52843, -35.700317)
 
 [node name="Bedding" parent="drop_off_area_root" unique_id=1241604086 node_paths=PackedStringArray("marker") instance=ExtResource("3_ygf2p")]
 z_index = 0
-position = Vector2(-413, 216)
+position = Vector2(-351, 191)
 scale = Vector2(6.4047527, 3.854089)
 category_id = 3
 marker = NodePath("Marker2D2")
@@ -209,11 +209,11 @@ marker = NodePath("Marker2D2")
 position = Vector2(-22.795568, -10.638053)
 
 [node name="InventoryPosition" type="Marker2D" parent="." unique_id=1745850769]
-position = Vector2(-2, 483)
+position = Vector2(0, 480)
 
 [node name="Animal2" parent="." unique_id=668394056 instance=ExtResource("15_pey47")]
 z_index = 200
-position = Vector2(-415, 209)
+position = Vector2(-348, 171)
 dialogues = Dictionary[int, PackedStringArray]({
 0: PackedStringArray("Uhm…hi! Who are you…?", "Oh-! You\'re here to help me settle down for the winter?", "Really…you do that?", "…You really do that, okay-", "Uhm- well!", "I’d really appreciate if you could make this place as relaxing and comfortable as possible-", "Oh…uh…if it’s not too much to ask, could I have a blanket?", "It would really help, being so close to the surface and all…thanks!"),
 1: PackedStringArray("Oh…that…that’s sweet of you, I love that!", "Thank you!"),
