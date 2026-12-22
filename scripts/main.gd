@@ -7,6 +7,7 @@ var current_state : STATE = STATE.MAIN_MENU
 
 @onready var den_root: Node2D = %Den_Root
 @onready var overview_camera: PhantomCamera2D = %overview_camera
+@onready var ap: AnimationPlayer = %AP
 
 
 @onready var main_menu: Control = %main_menu
@@ -19,7 +20,7 @@ const OUTRO = preload("uid://fbh52x7ig2td")
 @onready var opening_animation: OpeningAnimation = %"Opening Animation"
 
 @onready var music_player: AudioStreamPlayer = %MusicPlayer
-@onready var sfx_player: AudioStreamPlayer2D = %SoundPlayer
+@onready var sfx_player: AudioStreamPlayer = %SoundPlayer
 
 @export var game_loop_music : AudioStream
 @export var intro_music : AudioStream
@@ -39,6 +40,7 @@ var dens_dict : Dictionary = {}
 func _ready() -> void:
 	#region Globals
 	CameraManager.overview_camera = overview_camera
+	CameraManager.AP = ap
 	SubtitleManager.subtitle = subtitles_ui
 	#endregion
 	
@@ -63,14 +65,19 @@ func start_game() -> void:
 		if den is Den:
 			dens_dict[den.id] = den
 			den.on_level_complete.connect(_on_level_complete)
+			
 	den_root.visible = true
 	current_state = STATE.FIRST_DEN
 	if int(STATE.FIRST_DEN) in dens_dict.keys():
 		dens_dict[int(STATE.FIRST_DEN)].enter_level()
 	
 	var tween = create_tween()
-	tween.tween_property(music_player, "volume_db", -80.0, 2.0)
+	tween.tween_property(
+		music_player, "volume_db", 
+		-80.0, 2.0
+	)
 	await tween.finished
+	
 	music_player.stop()
 	music_player.volume_db = 0.0
 	music_player.stream = game_loop_music

@@ -4,6 +4,7 @@ class_name OpeningAnimation
 @onready var AP: AnimationPlayer = %AnimationPlayer
 @onready var cinematic_camera: PhantomCamera2D = %Cinematic_camera
 @export var introduction_dialogue: Array[String] = []
+
 @onready var snowflake_holder: Node2D = %"Snowflake holder"
 
 signal opening_animation_finished()
@@ -29,27 +30,46 @@ func play_opening() -> void:
 			await SubtitleManager.play_subtitle(dialogue, 5.0, true)
 		else:
 			SubtitleManager.play_subtitle(dialogue, 5.0)
-	idle = false
-	snowflake_holder.global_position = Vector2.ZERO
+			
+	await handle_idle_change()
+	snowflake_holder.global_position = Vector2(300, 200)
 	await camera_down()
-	
+
 func idle_animation() -> void:
 	snowflake_holder.position = snowflake_top_pos
 	
 	while idle:
 		AP.play("snowflakes")
 		await AP.animation_finished
-		
+	
+	
+	
+func handle_idle_change() -> void:
+	idle = false
+	var tween = create_tween()
+	tween.tween_property(
+		snowflake_holder, 'modulate:a',
+		0.0, 0.5
+	)
+	
+	await tween.finished
+	
 
 func camera_down() -> void:
+	var tween = create_tween()
+	tween.tween_property(
+		snowflake_holder, 'modulate:a',
+		1.0, 0.3
+	)
+	
 	AP.play("opening_animation")
 	await AP.animation_finished
 	animation_has_finished = true
+	
 	print("finished opening animation")
+	
 	opening_animation_finished.emit()
 	visible = false
-	for child in get_children():
-		visible = false
 
 
 

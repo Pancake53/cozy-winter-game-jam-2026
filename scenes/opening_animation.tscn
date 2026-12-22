@@ -2,20 +2,14 @@
 
 [ext_resource type="Script" uid="uid://dyyalguco4bqw" path="res://scripts/opening_animation.gd" id="1_cslms"]
 [ext_resource type="Texture2D" uid="uid://dml8l2xlmsmx3" path="res://assets/images/snowflake.png" id="5_dmfc4"]
+[ext_resource type="Resource" uid="uid://creuur4plp624" path="res://resources/camera_noise.tres" id="5_spvv6"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="6_qgll3"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="7_3asyw"]
-[ext_resource type="Script" uid="uid://dimvdouy8g0sv" path="res://addons/phantom_camera/scripts/resources/phantom_camera_noise_2d.gd" id="8_csvba"]
 
 [sub_resource type="Resource" id="Resource_jkv2x"]
 script = ExtResource("7_3asyw")
 duration = 0.0
 metadata/_custom_type_script = "uid://8umksf8e80fw"
-
-[sub_resource type="Resource" id="Resource_choun"]
-script = ExtResource("8_csvba")
-amplitude = 2.0
-frequency = 1.2
-metadata/_custom_type_script = "uid://dimvdouy8g0sv"
 
 [sub_resource type="Animation" id="Animation_trceg"]
 length = 0.001
@@ -659,16 +653,18 @@ introduction_dialogue = Array[String](["The swirling leaves have abandoned their
 
 [node name="Snowflake holder" type="Node2D" parent="." unique_id=8817673]
 unique_name_in_owner = true
-position = Vector2(0, -1700)
+position = Vector2(300, -1700)
 metadata/_edit_lock_ = true
 
 [node name="snowflake_small" type="Sprite2D" parent="Snowflake holder" unique_id=1594339342]
+unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.5176471)
 position = Vector2(-2037, -7541)
 texture = ExtResource("5_dmfc4")
 metadata/_edit_lock_ = true
 
 [node name="snowflake_medium" type="Sprite2D" parent="Snowflake holder" unique_id=949436319]
+unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.6666667)
 position = Vector2(-1811, -7943)
 scale = Vector2(0.7, 0.7)
@@ -676,6 +672,7 @@ texture = ExtResource("5_dmfc4")
 metadata/_edit_lock_ = true
 
 [node name="snowflake_big" type="Sprite2D" parent="Snowflake holder" unique_id=1100922145]
+unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.70980394)
 position = Vector2(-6334.0005, -8311)
 texture = ExtResource("5_dmfc4")
@@ -688,7 +685,7 @@ script = ExtResource("6_qgll3")
 zoom = Vector2(0.25, 0.25)
 tween_resource = SubResource("Resource_jkv2x")
 draw_limits = true
-noise = SubResource("Resource_choun")
+noise = ExtResource("5_spvv6")
 metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1633863275]

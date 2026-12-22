@@ -15,11 +15,15 @@ enum Reaction {INTRODUCTION, POSITIVE, NEGATIVE, OUTRO}
 @export var speak_scale_high : Vector2 = Vector2(0.95, 1.1)
 @export var speak_scale_flat : Vector2 = Vector2(1.02, 0.95)
 
+var current_reaction : Reaction
 var current_dialogue : String
 var speak_tween : Tween
 var word_len_for_animation : int = 3
 
 var waiting_for_idle_animation_finished : bool = true
+
+signal finished_animation_cycle()
+var last_reaction : Reaction
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	awake()
@@ -41,15 +45,19 @@ func awake() -> void:
 	sprite.texture = awake_sprite
 
 func react(reaction : Reaction) -> void:
-	
+	current_reaction = reaction
 	if reaction == Reaction.INTRODUCTION:
 		DialogueManager.dialogue = speech_bubble
 		
 	for dialogue in dialogues[reaction]:
-		
+		if current_reaction != reaction:
+			return
 		current_dialogue = dialogue
 		play_speak_animation(dialogue)
 		await DialogueManager.play_subtitle(dialogue)
+		
+	last_reaction = reaction
+	
 
 #region Animation
 
@@ -57,17 +65,19 @@ func play_speak_animation(text_string : String) -> void:
 	
 	if speak_tween:
 		if speak_tween.is_running():
-			speak_tween.finished.emit()
-			speak_tween.kill()
+			await finished_animation_cycle
 	
 	var words_array = text_string.split(' ') # -> seperate by SPACES
 	print_debug('Words Array: ', words_array)
 	
-	await speak_animation_cycle()
-	
 	for word in words_array:
 		if current_dialogue != text_string:
+			print_debug('Breaking, not current dialogue')
 			break
+		#if reaction == last_reaction:
+		#	print('Reaction: ', reaction, '  Last reaction: ', last_reaction)
+		#	print_debug('Breaking, not current reaction')
+		#	break
 		if len(word) >= word_len_for_animation:
 			await speak_animation_cycle()
 	
@@ -97,7 +107,8 @@ func speak_animation_cycle() -> void:
 	).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	
 	await speak_tween.finished
-
+	finished_animation_cycle.emit()
+	
 ## Handels eyes opening and closing
 func idle_animation() -> void:
 	if !is_awake:

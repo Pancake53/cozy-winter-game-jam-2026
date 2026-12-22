@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bh7tko53j6f5n" path="res://scripts/UI/main_menu.gd" id="1_qwnig"]
 [ext_resource type="Texture2D" uid="uid://cgdmosohp1xnl" path="res://assets/images/menus/main menu.png" id="2_5jstl"]
-[ext_resource type="Texture2D" uid="uid://2gb574auu4tn" path="res://assets/images/menus/play.png" id="3_tfcbk"]
+[ext_resource type="Texture2D" uid="uid://84xc7wcyc0cs" path="res://assets/images/menus/play Smaller.png" id="3_5jstl"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_85g3d"]
 texture = ExtResource("2_5jstl")
@@ -31,15 +31,23 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_85g3d")
 [node name="buttons" type="CenterContainer" parent="UI" unique_id=1603659346]
 layout_mode = 2
 size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -20)
 
 [node name="MarginContainer" type="MarginContainer" parent="UI/buttons" unique_id=262077091]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/buttons/MarginContainer" unique_id=978774275]
+[node name="VBoxContainer" type="CenterContainer" parent="UI/buttons/MarginContainer" unique_id=586951852]
 layout_mode = 2
 
 [node name="Play" type="Button" parent="UI/buttons/MarginContainer/VBoxContainer" unique_id=615980276]
+modulate = Color(1, 1, 1, 0.7137255)
+custom_minimum_size = Vector2(300, 75)
 layout_mode = 2
-icon = ExtResource("3_tfcbk")
+
+[node name="TextureRect" type="TextureRect" parent="UI/buttons/MarginContainer/VBoxContainer" unique_id=1605551519]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_5jstl")
 
 [connection signal="pressed" from="UI/buttons/MarginContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]

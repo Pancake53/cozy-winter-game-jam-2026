@@ -2,6 +2,7 @@ extends Node
 
 var current_camera : PhantomCamera2D
 var overview_camera : PhantomCamera2D
+var AP : AnimationPlayer
 
 func to_camera(camera : PhantomCamera2D) -> void:
 	if current_camera == camera:
@@ -28,3 +29,6 @@ func to_overview_camera() -> void:
 	current_camera.priority = 10
 	
 	await current_camera.tween_completed
+	AP.play('overview_camera_movement')
+	await AP.animation_finished
+	
