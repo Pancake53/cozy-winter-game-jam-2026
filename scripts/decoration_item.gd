@@ -6,7 +6,7 @@ class_name DecorationItem extends Control
 @export var category_id : int
 @export var coziness : int
 
-signal decoration_set(decoration : DecorationItem)
+signal decoration_set(decoration : DecorationItem, area : DecorationDropOffArea)
 var selected : bool = false:
 	set(value):
 		selected = value
@@ -74,7 +74,7 @@ func _input(event) -> void:
 			selected = false
 			print_debug(get_parent())
 			if current_area:
-				handle_drop_off()
+				handle_drop_off(current_area)
 			else:
 				handle_return()
 
@@ -130,7 +130,7 @@ func _on_area_2d_area_exited(area: Area2D) -> void:
 
 #endregion
 
-func handle_drop_off() -> void:
+func handle_drop_off(area : DecorationDropOffArea) -> void:
 	AudioManager.play_sfx(sfx, .2)
 	top_level = false
 	# Put at the decorations intendet spot
@@ -138,7 +138,7 @@ func handle_drop_off() -> void:
 	# Emit self to remove from the UI
 	print_debug("dropped off")
 	setted = true
-	decoration_set.emit(self, current_area)
+	decoration_set.emit(self, area)
 	global_position = final_position
 	get_tree().current_scene.get_node("/root/main/SoundPlayer").play(0)
 	

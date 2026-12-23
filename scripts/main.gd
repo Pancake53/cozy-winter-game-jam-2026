@@ -50,6 +50,8 @@ func _ready() -> void:
 	main_menu.switch_to()
 	AudioManager.play_music(INTRO, 8.5)
 
+	get_viewport().physics_object_picking_sort = true
+	get_viewport().physics_object_picking_first_only = true
 	#play_intro()
 
 func play_intro() -> void:

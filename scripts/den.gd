@@ -60,10 +60,12 @@ func _ready() -> void:
 	
 	areas.assign(drop_off_area_root.get_children().filter(func(a): return a is DecorationDropOffArea))
 	
-	for area in areas:
-		if !area.decorations_loaded.is_connected(_on_decorations_loaded):
-			area.decorations_loaded.connect(_on_decorations_loaded)
-	
+	for category_id in item_containers:
+		var item_container = item_containers[category_id]
+		if !item_container.decorations_loaded.is_connected(_on_decorations_loaded):
+			item_container.decorations_loaded.connect(_on_decorations_loaded)
+			item_container.category_id = category_id
+			item_container.inventory_position_marker = inventory_position_marker
 	
 
 func _input(event: InputEvent) -> void:
@@ -103,19 +105,23 @@ func enter_level(_character_items : Array[DecorationItem] = []) -> void:
 			SubtitleManager.play_subtitle(dialogue)
 
 func create_coziness_dict() -> void:
+	for item_container in item_containers.values():
+		item_container.inventory_position_marker = inventory_position_marker
+		if item_container.category_id >= 0:
+			var category_coziness : CozinessForCategory = coziness_values.get(item_container.category_id)
+			if category_coziness and category_coziness.coziness_values:
+				item_container.coziness_values = category_coziness.coziness_values
+			
+			if item_container.default_coziness <= 0:
+				if category_coziness and category_coziness.default_coziness > 0:
+					item_container.default_coziness = category_coziness.default_coziness
+				elif default_coziness:
+					item_container.default_coziness = default_coziness
 	for area in areas:
-		area.inventory_position_marker = inventory_position_marker
 		if area.category_id >= 0:
 			area.item_container = item_containers[area.category_id]
-			var category_coziness : CozinessForCategory = coziness_values.get(area.category_id)
-			if category_coziness and category_coziness.coziness_values:
-				area.coziness_values = category_coziness.coziness_values
 			
-			if area.default_coziness <= 0:
-				if category_coziness and category_coziness.default_coziness > 0:
-					area.default_coziness = category_coziness.default_coziness
-				elif default_coziness:
-					area.default_coziness = default_coziness
+			
 			#if area.category_id not in coziness_dict.keys():
 			#	coziness_dict[area.category_id] = 0
 			#else:
@@ -161,6 +167,7 @@ func level_complete() -> void:
 #region Signals
 
 func on_area_selected(area_id : int) -> void:
+	print("area selected: ", area_id)
 	for area in drop_off_area_root.get_children():
 		if area.category_id != area_id:
 			area.unselect()

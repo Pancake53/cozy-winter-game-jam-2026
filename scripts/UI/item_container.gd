@@ -1,8 +1,19 @@
 class_name ItemContainer extends CenterContainer
 
+@export var category_id : DecorationItem.Category;
+@export var inventory_position_marker : Marker2D;
+
 var selected : bool = false
 var loaded = false
+var items_data : Array[DecorationItemData] = []
+var coziness_values : Dictionary[DecorationItemData, int]
+var default_coziness : int = -1
+
+const DECORATION_ITEM = preload("uid://d2h7fa3itbfaj")
+
 @onready var h_box_container: HBoxContainer = %HBoxContainer
+
+signal decorations_loaded(category_id, decorations: Array[DecorationItem]);
 
 func add_item(decoration: DecorationItem) -> void:
 	var panel_container = PanelContainer.new()
@@ -22,3 +33,61 @@ func remove_item(decoration: DecorationItem) -> void:
 			panel_container.queue_free()
 			break
 	
+func hide_ui() -> void:
+	var tween = get_tree().create_tween()
+	
+	tween.tween_property(
+		self, 'modulate:a',
+		0.0, 0.3
+	).from_current()
+	
+	await tween.finished
+	self.visible = false
+
+func show_ui() -> void:
+	if visible:
+		return
+		
+	if inventory_position_marker:
+		global_position = inventory_position_marker.global_position
+	#add_child(item_container)
+	visible = true
+	
+	modulate.a = 0.0
+	var tween = get_tree().create_tween()
+	tween.tween_property(
+		self, 'modulate:a',
+		1.0, 0.5
+	).from_current()
+	if loaded:
+		return
+
+	load_decorations_data()
+
+func load_decorations_data() -> void:
+	print(Inventory.itemsByCategory)
+	items_data.assign(Inventory.itemsByCategory[category_id])
+	var all_decorations : Array[DecorationItem]
+	for item in items_data:
+		all_decorations.append(load_decoration(item))
+	
+	decorations_loaded.emit(category_id, all_decorations)
+	
+	loaded = true
+	
+func load_decoration(item : DecorationItemData) -> DecorationItem:
+	print("loading item")
+	var new_decoration : DecorationItem = DECORATION_ITEM.instantiate()
+	new_decoration.decoration_item_data = item
+	if coziness_values.has(item):
+		new_decoration.coziness = coziness_values[item]
+	else:
+		new_decoration.coziness = default_coziness
+	new_decoration.load_data()
+	add_item(new_decoration)
+	new_decoration.decoration_set.connect(_on_decoration_set)
+	return new_decoration
+
+func _on_decoration_set(decoration: DecorationItem, _area : DecorationDropOffArea):
+	remove_item(decoration)
+	get_parent().add_child(decoration)

@@ -23,6 +23,7 @@ offset_left = 133.0
 offset_top = -385.0
 offset_right = 633.0
 offset_bottom = -85.0
+mouse_filter = 2
 theme = ExtResource("4_28gc3")
 theme_type_variation = &"AnimalTextBubble"
 script = ExtResource("5_dnt0i")
@@ -30,6 +31,7 @@ script = ExtResource("5_dnt0i")
 [node name="RichTextLabel" type="RichTextLabel" parent="SpeechBubble" unique_id=1217380511]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 text = "This is some dialogue that we can test. I guess. hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello"
 resize_font_to_fit = true
