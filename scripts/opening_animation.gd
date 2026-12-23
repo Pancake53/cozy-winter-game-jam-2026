@@ -12,6 +12,7 @@ var animation_has_finished : bool = false
 
 const INTRO = preload("uid://fa2dany6wyvm")
 
+var skipped : bool = false
 var idle : bool
 var snowflake_top_pos : Vector2
 
@@ -25,6 +26,8 @@ func play_opening() -> void:
 	await get_tree().create_timer(2.0).timeout
 	var i : int = 0
 	for dialogue in introduction_dialogue:
+		if skipped:
+			break
 		i += 1
 		if i < 5:
 			await SubtitleManager.play_subtitle(dialogue, 5.0, true)
@@ -75,6 +78,7 @@ func camera_down() -> void:
 
 func skip_animation() -> void:
 	idle = false
+	skipped = true
 	while AP.is_playing():
 		AP.advance(AP.current_animation_length)
 

@@ -104,3 +104,11 @@ func toggle_mouse_input(toggle : bool) -> void:
 		mouse_filter = Control.MOUSE_FILTER_STOP
 	else:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+func skip_all() -> void:
+	subtitle_queue.clear()
+	handle_skip()
+	
+	
+	
+	

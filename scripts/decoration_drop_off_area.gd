@@ -3,7 +3,7 @@ extends Area2D
 
 
 @export var category_id : DecorationItem.Category 
-
+@export var area_id : int = 0
 @export var items_data : Array[DecorationItemData]
 
 
@@ -13,6 +13,7 @@ extends Area2D
 @export var item_container: ItemContainer 
 @onready var glow_sprite: Sprite2D = $Sprite2D
 
+var selected : bool = false
 var occupied : bool = false
 var area_coziness : int = 0
 var placed_decoration_item : DecorationItem
@@ -52,10 +53,8 @@ func _ready() -> void:
 		
 func show_ui(_inventory : Array[DecorationItem] = []) -> void:
 	item_container.process_mode = Node.PROCESS_MODE_PAUSABLE
+	item_container.show_ui()
 	
-	
-	item_container.show_ui();
-
 func hide_ui() -> void:
 	await item_container.hide_ui()
 	item_container.process_mode = Node.PROCESS_MODE_DISABLED
@@ -78,16 +77,16 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 	if event is not InputEventMouse:
 		return
 	if event is InputEventMouseMotion:
-		if item_container and !item_container.selected:
+		if item_container and !selected:
 			hover_animation()
 	if event.is_action_pressed("mouse_left"):
 		get_viewport().set_input_as_handled()
 		handle_selection()
 
 func handle_selection() -> void:
-	item_container.selected = !item_container.selected
-	if item_container.selected:
-		area_selected.emit(category_id)
+	selected = !selected
+	if selected:
+		area_selected.emit(area_id)
 		show_ui()
 	else:
 		unselect()
@@ -95,7 +94,7 @@ func handle_selection() -> void:
 # Called from den class also
 func unselect() -> void:
 	hide_ui()
-	item_container.selected = false
+	selected = false
 	
 
 #endregion
@@ -106,7 +105,7 @@ func hover_animation() -> void:
 	pass
 
 func select_animation() -> void:
-	print_debug('Hovering over')
+	pass
 
 #endregion
 

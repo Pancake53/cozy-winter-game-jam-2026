@@ -19,3 +19,6 @@ func skip_to_next() -> void:
 
 func toggle_mouse_input(toggle : bool) -> void:
 	subtitle.toggle_mouse_input(toggle)
+
+func skip_all() -> void:
+	subtitle.skip_all()

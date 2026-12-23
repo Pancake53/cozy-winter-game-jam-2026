@@ -86,7 +86,7 @@ func enter_level(_character_items : Array[DecorationItem] = []) -> void:
 	in_level = true
 	# if we go about adding items to the character
 	print("entering level");
-	create_coziness_dict()
+	connect_item_containers()
 	connect_area_signals()
 	
 	await CameraManager.to_camera(camera)
@@ -104,7 +104,7 @@ func enter_level(_character_items : Array[DecorationItem] = []) -> void:
 		for dialogue in tutorial_text:
 			SubtitleManager.play_subtitle(dialogue)
 
-func create_coziness_dict() -> void:
+func connect_item_containers() -> void:
 	for item_container in item_containers.values():
 		item_container.inventory_position_marker = inventory_position_marker
 		if item_container.category_id >= 0:
@@ -132,9 +132,14 @@ func create_coziness_dict() -> void:
 			return
 		
 func connect_area_signals() -> void:
+	var i : int = 0
 	for area in areas:
+		
+		area.area_id = i
 		area.area_selected.connect(on_area_selected)
 		area.update_coziness.connect(on_update_coziness)
+		
+		i += 1
 
 func disconnect_area_signals() -> void:
 	for area in areas:
@@ -168,11 +173,12 @@ func level_complete() -> void:
 
 func on_area_selected(area_id : int) -> void:
 	print("area selected: ", area_id)
-	for area in drop_off_area_root.get_children():
-		if area.category_id != area_id:
-			area.unselect()
+	for area in areas:
+		if area.area_id == area_id:
+			continue
+		area.unselect()
 
-func on_update_coziness(area_id: int, area_coziness : int) -> void:
+func on_update_coziness(area_coziness : int) -> void:
 	print("updating coziness")
 	
 	var sum : int = 0

@@ -3,7 +3,6 @@ class_name ItemContainer extends CenterContainer
 @export var category_id : DecorationItem.Category;
 @export var inventory_position_marker : Marker2D;
 
-var selected : bool = false
 var loaded = false
 var items_data : Array[DecorationItemData] = []
 var coziness_values : Dictionary[DecorationItemData, int]
@@ -45,8 +44,8 @@ func hide_ui() -> void:
 	self.visible = false
 
 func show_ui() -> void:
-	if visible:
-		return
+	#if visible:
+	#	return
 		
 	if inventory_position_marker:
 		global_position = inventory_position_marker.global_position
