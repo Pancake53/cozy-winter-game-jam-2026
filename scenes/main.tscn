@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_tbgi4"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="5_tefeu"]
 [ext_resource type="PackedScene" uid="uid://bgv0occ3xqqav" path="res://scenes/UI/subtitles.tscn" id="5_trceg"]
+[ext_resource type="Script" uid="uid://cqtag4043w7i2" path="res://scripts/ornament.gd" id="6_2f3dj"]
 [ext_resource type="PackedScene" uid="uid://yao3or7eoily" path="res://scenes/dens/fox_den.tscn" id="6_jbj1t"]
 [ext_resource type="Texture2D" uid="uid://bv0pbld7uvyha" path="res://assets/images/Background/CozyWinterBG/2_Bushes.png" id="6_vxglm"]
 [ext_resource type="Texture2D" uid="uid://dyjsomuei5222" path="res://assets/images/Background/CozyWinterBG/3_Fireplace.png" id="7_2f3dj"]
@@ -24,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://b3vs1a63grc0p" path="res://assets/images/Background/CozyWinterBG/9_Lights.png" id="13_dgi5k"]
 [ext_resource type="Texture2D" uid="uid://bm5fofuncctch" path="res://assets/images/Background/CozyWinterBG/10_Foreground_Lights.png" id="14_j8jky"]
 [ext_resource type="Texture2D" uid="uid://23i87fk4g720" path="res://assets/images/Background/CozyWinterBG/11_Animals.png" id="15_kmb1v"]
+[ext_resource type="Texture2D" uid="uid://b3bmuera4pk5i" path="res://assets/images/Den ground area/den_general_background_path.png" id="19_vxglm"]
 [ext_resource type="Script" uid="uid://cu55puqybexco" path="res://scripts/outro.gd" id="28_yq6so"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="29_fv21b"]
 
@@ -164,7 +166,6 @@ texture = ExtResource("5_muem4")
 metadata/_edit_lock_ = true
 
 [node name="2Bushes" type="Sprite2D" parent="Background_Root" unique_id=2096675482]
-visible = false
 texture = ExtResource("6_vxglm")
 metadata/_edit_lock_ = true
 
@@ -175,7 +176,19 @@ metadata/_edit_lock_ = true
 [node name="4Cushions" type="Sprite2D" parent="Background_Root" unique_id=1297479549]
 unique_name_in_owner = true
 visible = false
+self_modulate = Color(1, 1, 1, 0)
 texture = ExtResource("8_yq6so")
+script = ExtResource("6_2f3dj")
+metadata/_edit_lock_ = true
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenNotifier2D" parent="Background_Root/4Cushions" unique_id=1353174575]
+position = Vector2(-579.6667, 655.5)
+rect = Rect2(-10, -10, 170, 150)
+metadata/_edit_lock_ = true
+
+[node name="VisibleOnScreenEnabler2D2" type="VisibleOnScreenNotifier2D" parent="Background_Root/4Cushions" unique_id=1249535735]
+position = Vector2(228.33334, 580.6667)
+rect = Rect2(-10, -10, 400, 150)
 metadata/_edit_lock_ = true
 
 [node name="5Tree" type="Sprite2D" parent="Background_Root" unique_id=1380912195]
@@ -185,30 +198,64 @@ metadata/_edit_lock_ = true
 [node name="6TreeLights" type="Sprite2D" parent="Background_Root" unique_id=2127781374]
 unique_name_in_owner = true
 visible = false
+self_modulate = Color(1, 1, 1, 0)
 texture = ExtResource("10_tel4y")
+script = ExtResource("6_2f3dj")
 metadata/_edit_lock_ = true
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenNotifier2D" parent="Background_Root/6TreeLights" unique_id=1124079299]
+position = Vector2(-245.33334, -47.333374)
+rect = Rect2(-10, -10, 550, 600)
 
 [node name="7Food" type="Sprite2D" parent="Background_Root" unique_id=1538045170]
 unique_name_in_owner = true
+process_mode = 4
 visible = false
+self_modulate = Color(1, 1, 1, 0)
 texture = ExtResource("11_qkpxi")
+script = ExtResource("6_2f3dj")
 metadata/_edit_lock_ = true
 
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenNotifier2D" parent="Background_Root/7Food" unique_id=1061041912]
+position = Vector2(-621.3334, 427.3333)
+rect = Rect2(-10, -10, 1300, 350)
+
 [node name="8Foreground" type="Sprite2D" parent="Background_Root" unique_id=203239535]
+visible = false
 texture = ExtResource("12_5q0nq")
 metadata/_edit_lock_ = true
 
 [node name="9Lights" type="Sprite2D" parent="Background_Root" unique_id=205737335]
 unique_name_in_owner = true
 visible = false
+self_modulate = Color(1, 1, 1, 0)
 texture = ExtResource("13_dgi5k")
+script = ExtResource("6_2f3dj")
 metadata/_edit_lock_ = true
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenNotifier2D" parent="Background_Root/9Lights" unique_id=299859311]
+position = Vector2(-560.1667, 494.5)
+rect = Rect2(-10, -10, 1050, 350)
 
 [node name="10ForegroundLights" type="Sprite2D" parent="Background_Root" unique_id=350144154]
 unique_name_in_owner = true
 visible = false
+self_modulate = Color(1, 1, 1, 0)
 texture = ExtResource("14_j8jky")
+script = ExtResource("6_2f3dj")
 metadata/_edit_lock_ = true
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenNotifier2D" parent="Background_Root/10ForegroundLights" unique_id=211865709]
+position = Vector2(-929.5, -105)
+rect = Rect2(-10, -10, 1900, 200)
+
+[node name="VisibleOnScreenEnabler2D2" type="VisibleOnScreenNotifier2D" parent="Background_Root/10ForegroundLights" unique_id=1936605744]
+position = Vector2(-945.50006, -492.1667)
+rect = Rect2(-10, -10, 200, 1400)
+
+[node name="VisibleOnScreenEnabler2D3" type="VisibleOnScreenNotifier2D" parent="Background_Root/10ForegroundLights" unique_id=696155959]
+position = Vector2(762.8333, -473.00003)
+rect = Rect2(-10, -10, 200, 1400)
 
 [node name="11Animals" type="Sprite2D" parent="Background_Root" unique_id=96358464]
 unique_name_in_owner = true
@@ -231,34 +278,38 @@ metadata/_edit_lock_ = true
 [node name="den" parent="Den_Root" unique_id=1721823605 instance=ExtResource("3_tipki")]
 unique_name_in_owner = true
 position = Vector2(-1160, -1832)
+scale = Vector2(1.1, 1.1)
 id = 1
 metadata/_edit_lock_ = true
 
-[node name="den2" parent="Den_Root" unique_id=2118435198 instance=ExtResource("4_a8y0u")]
+[node name="den2" parent="Den_Root" unique_id=2118435198 node_paths=PackedStringArray("preceding_path_shadow") instance=ExtResource("4_a8y0u")]
 unique_name_in_owner = true
-position = Vector2(1617, -1344)
+position = Vector2(1596, -1332)
 id = 2
+preceding_path_shadow = NodePath("../DensPathShadow")
 metadata/_edit_lock_ = true
 
-[node name="den3" parent="Den_Root" unique_id=1250359909 instance=ExtResource("5_jkv2x")]
+[node name="den3" parent="Den_Root" unique_id=1250359909 node_paths=PackedStringArray("preceding_path_shadow") instance=ExtResource("5_jkv2x")]
 unique_name_in_owner = true
-position = Vector2(2275, 251)
-scale = Vector2(1.2, 1.2)
+position = Vector2(2254, 261)
+scale = Vector2(1.24, 1.24)
 id = 3
-metadata/_edit_lock_ = true
+preceding_path_shadow = NodePath("../DensPathShadow2")
 
-[node name="den4" parent="Den_Root" unique_id=1816490510 instance=ExtResource("6_jbj1t")]
+[node name="den4" parent="Den_Root" unique_id=1816490510 node_paths=PackedStringArray("preceding_path_shadow") instance=ExtResource("6_jbj1t")]
 unique_name_in_owner = true
 position = Vector2(-2146, -73)
 scale = Vector2(1.1, 1.1)
 id = 4
+preceding_path_shadow = NodePath("../DensPathShadow3")
 metadata/_edit_lock_ = true
 
-[node name="den5" parent="Den_Root" unique_id=626478233 instance=ExtResource("7_muem4")]
+[node name="den5" parent="Den_Root" unique_id=626478233 node_paths=PackedStringArray("preceding_path_shadow") instance=ExtResource("7_muem4")]
 unique_name_in_owner = true
 position = Vector2(20, 1517)
 scale = Vector2(1.2, 1.2)
 id = 5
+preceding_path_shadow = NodePath("../DensPathShadow4")
 metadata/_edit_lock_ = true
 
 [node name="dens" type="Sprite2D" parent="Den_Root" unique_id=1523114176]
@@ -266,6 +317,46 @@ z_index = -100
 scale = Vector2(3.2, 3.2)
 texture = ExtResource("2_choun")
 metadata/_edit_lock_ = true
+
+[node name="DensPathShadow" type="Polygon2D" parent="Den_Root" unique_id=1760643550]
+modulate = Color(0, 0, 0, 0.43529412)
+z_index = -100
+position = Vector2(-4095.9204, -2304.4543)
+scale = Vector2(3.2, 3.2)
+color = Color(0, 0, 0, 1)
+texture = ExtResource("19_vxglm")
+polygon = PackedVector2Array(524.0812, 329.79565, 1102.1687, -356.73297, 1857.8125, 442.50003)
+uv = PackedVector2Array(-1535.6497, 817.55896, 1102.1687, -356.73297, 3323.4895, 707.6499, 1564.9441, 1604.2769)
+
+[node name="DensPathShadow2" type="Polygon2D" parent="Den_Root" unique_id=1177915270]
+modulate = Color(0, 0, 0, 0.43529412)
+z_index = -100
+position = Vector2(-4095.9204, -2304.4543)
+scale = Vector2(3.2, 3.2)
+color = Color(0, 0, 0, 1)
+texture = ExtResource("19_vxglm")
+polygon = PackedVector2Array(1885.0928, -63.615417, 1853.54, 1035.4756, 2705.4668, 1035.4756)
+uv = PackedVector2Array(1885.0928, -63.615417, 1853.54, 1035.4756, 2705.4668, 1035.4756)
+
+[node name="DensPathShadow3" type="Polygon2D" parent="Den_Root" unique_id=994028424]
+modulate = Color(0, 0, 0, 0.43529412)
+z_index = -100
+position = Vector2(-4095.9204, -2304.4543)
+scale = Vector2(3.2, 3.2)
+color = Color(0, 0, 0, 1)
+texture = ExtResource("19_vxglm")
+polygon = PackedVector2Array(765.46155, 547.8175, 819.595, 713.9945, 1771.336, 775.6814, 1836.7997, 576.7726, 1128.0295, 482.35385)
+uv = PackedVector2Array(765.46155, 547.8175, 819.595, 713.9945, 1771.336, 775.6814, 1836.7997, 576.7726, 1128.0295, 482.35385)
+
+[node name="DensPathShadow4" type="Polygon2D" parent="Den_Root" unique_id=508262533]
+modulate = Color(0, 0, 0, 0.43529412)
+z_index = -100
+position = Vector2(-4095.9204, -2304.4543)
+scale = Vector2(3.2, 3.2)
+color = Color(0, 0, 0, 1)
+texture = ExtResource("19_vxglm")
+polygon = PackedVector2Array(742.8568, 721.6323, 1066.122, 718.367, 1248.9791, 1048.163, 1000.8158, 1054.6936, 674.2853, 809.7956)
+uv = PackedVector2Array(742.8568, 721.6323, 1066.122, 718.367, 1248.9791, 1048.163, 1000.8158, 1054.6936, 674.2853, 809.7956)
 
 [node name="Den_Root2" type="Node2D" parent="." unique_id=2081776487]
 unique_name_in_owner = true
@@ -359,5 +450,22 @@ theme_override_constants/outline_size = 48
 theme_override_font_sizes/font_size = 400
 text = "Thank You For Playing"
 horizontal_alignment = 1
+
+[node name="Overlays" type="Node2D" parent="." unique_id=1602352174]
+
+[node name="OverlayHedgehog" type="Polygon2D" parent="Overlays" unique_id=1752041499]
+visible = false
+color = Color(0, 0, 0, 0.43529412)
+polygon = PackedVector2Array(-2081, 1051, -1881, 1059, -1684, 1076, -1382, 1136, -1081, 1210, -911, 1257, -799, 1296, -717, 1334, -638, 1383, -611, 1411, -623, 1616, -590, 1719, -498, 1766, -393, 1804, -230, 1839, -92, 1845, 60, 1846, 365, 1837, 475, 1822, 582, 1800, 666, 1776, 745, 1748, 776, 1723, 789, 1703, 805, 1669, 814, 1633, 808, 1591, 796, 1544, 789, 1468, 772, 1402, 737, 1288, 676, 1177, 613, 1140, 559, 1119, 260, 1060, 114, 1037, -228, 1039, -334, 1049, -399, 1065, -449, 1085, -486, 1106, -522, 1132, -716, 1036, -954, 961, -1355, 864, -1472, 837, -1670, 808, -1905, 796, -2097, 798)
+
+[node name="Polygon2D" type="Polygon2D" parent="Overlays" unique_id=488108440]
+visible = false
+color = Color(0, 0, 0, 0.43529412)
+polygon = PackedVector2Array(812, 1645, 939, 1743, 1021, 1816, 1073, 1872, 1166, 1988, 1227, 2105, 1263, 2222, 1282, 2338, 1281, 2436, 1155, 2412, 904, 2404, 645, 2410, 464, 2433, 123, 2495, -12, 2523, -117, 2559, -166, 2622, -224, 2729, -274, 2879, -312, 3033, -312, 3131, -306, 3206, -289, 3307, -263, 3408, -144, 3493, -1, 3558, 297, 3591, 485, 3599, 713, 3602, 1022, 3601, 1251, 3589, 1536, 3528, 1711, 3430, 1766, 3390, 1789, 3356, 1845, 3228, 1843, 3070, 1826, 2945, 1783, 2816, 1715, 2680, 1697, 2661, 1663, 2630, 1625, 2593, 1549, 2543, 1555, 2359, 1529, 2191, 1513, 2094, 1469, 1981, 1428, 1890, 1370, 1806, 1316, 1735, 1232, 1645, 1046, 1486, 945, 1414, 749, 1318, 783, 1447, 798, 1547, 811, 1603)
+
+[node name="Polygon2D2" type="Polygon2D" parent="Overlays" unique_id=1869462569]
+visible = false
+color = Color(0, 0, 0, 0.43529412)
+polygon = PackedVector2Array(-19, 2528, -862, 2297, -1932, 2190, -3011, 2330, -3059, 2270, -3167, 2222, -3486, 2187, -3926, 2231, -4241, 2311, -4404, 2580, -4455, 2902, -4461, 2973, -4445, 3041, -4388, 3110, -4090, 3207, -3738, 3236, -3341, 3228, -3114, 3163, -2948, 3071, -2912, 2956, -2919, 2752, -2928, 2598, -2932, 2582, -2588, 2507, -2186, 2463, -1771, 2449, -1120, 2480, -489, 2596, -206, 2692, -160, 2616, -118, 2558)
 
 [connection signal="play_pressed" from="UI_Root/main_menu" to="." method="_on_main_menu_play_pressed"]

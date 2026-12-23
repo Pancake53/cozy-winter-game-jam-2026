@@ -12,6 +12,16 @@ content_margin_bottom = 89.0
 texture = ExtResource("1_f1q2c")
 region_rect = Rect2(243.77927, 12.968277, 1535.4958, 656.21704)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f1q2c"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f8kr5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5jstl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iou3v"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1j1hj"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_trhpt"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5bt3k"]
@@ -25,6 +35,11 @@ region_rect = Rect2(1160.2319, 227.5694, 448.7954, 172.61359)
 [resource]
 AnimalTextBubble/base_type = &"PanelContainer"
 AnimalTextBubble/styles/panel = SubResource("StyleBoxTexture_dnt0i")
+Button/styles/disabled = SubResource("StyleBoxEmpty_f1q2c")
+Button/styles/focus = SubResource("StyleBoxEmpty_f8kr5")
+Button/styles/hover = SubResource("StyleBoxEmpty_5jstl")
+Button/styles/normal = SubResource("StyleBoxEmpty_iou3v")
+Button/styles/pressed = SubResource("StyleBoxEmpty_1j1hj")
 Label/constants/outline_size = 4
 Label/font_sizes/font_size = 24
 MarginContainer/constants/margin_bottom = 16

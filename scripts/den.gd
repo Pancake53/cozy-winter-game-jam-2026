@@ -7,6 +7,8 @@ class_name Den extends Node2D
 @export var id : int = -1
 @export var unlocked : bool = false
 @export var in_level : bool = false
+@export var preceding_path_shadow : Node2D
+@onready var den_shadow : Node2D = %DenShadow
 
 @onready var progress_container: PanelContainer = %"Progress Container"
 @onready var camera: PhantomCamera2D = $PhantomCamera2D
@@ -19,6 +21,7 @@ class_name Den extends Node2D
 	DecorationItem.Category.WALL_HANGABLES: $UI/item_container_hangable,
 	DecorationItem.Category.BEDDING: $UI/item_container_bedding
 }
+
 @export var inventory_position_marker : Marker2D
 @export var coziness_values : Dictionary[DecorationItem.Category, CozinessForCategory]
 @export var default_coziness : int = 10
@@ -81,8 +84,15 @@ func _input(event: InputEvent) -> void:
 ## Pans camera to level, reveals the levels UI
 func enter_level(_character_items : Array[DecorationItem] = []) -> void:
 	
-	if in_level:
+	if in_level or not unlocked:
 		return
+	if den_shadow.visible:
+		var shadow_tween = get_tree().create_tween()
+		var shadow_disperse_duration = 0.5
+		shadow_tween.tween_property(den_shadow, "modulate:a", 0.0, shadow_disperse_duration)
+		if preceding_path_shadow != null:
+			shadow_tween.parallel().tween_property(preceding_path_shadow, "modulate:a", 0.0, shadow_disperse_duration)
+		shadow_tween.chain().tween_callback(func(): den_shadow.visible = false)
 	in_level = true
 	# if we go about adding items to the character
 	print("entering level");

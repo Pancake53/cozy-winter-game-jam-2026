@@ -72,7 +72,9 @@ func start_game() -> void:
 	den_root.visible = true
 	current_state = STATE.FIRST_DEN
 	if int(STATE.FIRST_DEN) in dens_dict.keys():
-		dens_dict[int(STATE.FIRST_DEN)].enter_level()
+		var first_den : Den = dens_dict[int(STATE.FIRST_DEN)]
+		first_den.unlocked = true
+		first_den.enter_level()
 	
 	AudioManager.play_music(MAINTHEME)
 	
@@ -118,19 +120,23 @@ func handle_state_change() -> void:
 			_4_cushions.visible = true
 			_6_tree_lights.visible = true
 			await CameraManager.to_overview_camera()
+			dens_dict[int(current_state)].unlocked = true
 			dens_dict[int(current_state)].enter_level()
 		STATE.THIRD_DEN:
 			_7_food.visible = true
 			await CameraManager.to_overview_camera()
+			dens_dict[int(current_state)].unlocked = true
 			dens_dict[int(current_state)].enter_level()
 
 		STATE.FOURTH_DEN:
 			_9_lights.visible = true
 			await CameraManager.to_overview_camera()
+			dens_dict[int(current_state)].unlocked = true
 			dens_dict[int(current_state)].enter_level()
 		STATE.FIFTH_DEN:
 			_10_foreground_lights.visible = true
 			await CameraManager.to_overview_camera()
+			dens_dict[int(current_state)].unlocked = true
 			dens_dict[int(current_state)].enter_level()
 		STATE.COMPLETE:
 			_11_animals.visible = true

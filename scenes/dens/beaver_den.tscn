@@ -18,7 +18,6 @@
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="16_n4cbf"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="17_lwolm"]
 [ext_resource type="PackedScene" uid="uid://p38iip0dnryb" path="res://scenes/decoration_drop_off_area.tscn" id="18_i6txh"]
-[ext_resource type="Resource" uid="uid://bjfv8g3d6460w" path="res://resources/decoration_items_data/new_resource.res" id="19_023ob"]
 [ext_resource type="PackedScene" uid="uid://cr0s447lobhvx" path="res://scenes/dens/animal.tscn" id="20_o851k"]
 [ext_resource type="Texture2D" uid="uid://c6wyycqvlm0bv" path="res://assets/images/Animals/Awake staring at player ver/Beaver_open.png" id="21_a6lkh"]
 [ext_resource type="Texture2D" uid="uid://biafc1dd18w0n" path="res://assets/images/Animals/Closed eyes asleep ver/Beaver_close.png" id="22_t4c0y"]
@@ -66,7 +65,14 @@ monitorable = false
 polygon = PackedVector2Array(-12, -466, 588, -300, 716, 16, 706, 309, 1, 455, -673, 367, -798, 27, -602, -363)
 
 [node name="DenBackground2" type="Sprite2D" parent="." unique_id=22404573]
-visible = false
+texture = ExtResource("9_xfh2r")
+region_enabled = true
+region_rect = Rect2(611.64014, 266.19843, 1819.0024, 1013.9327)
+
+[node name="DenShadow" type="Sprite2D" parent="." unique_id=1842998291]
+unique_name_in_owner = true
+modulate = Color(0, 0, 0, 0.43529412)
+z_index = 500
 texture = ExtResource("9_xfh2r")
 region_enabled = true
 region_rect = Rect2(611.64014, 266.19843, 1819.0024, 1013.9327)
@@ -145,52 +151,36 @@ metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 [node name="drop_off_area_root" type="Node2D" parent="." unique_id=885989796]
 unique_name_in_owner = true
 
-[node name="Furniture" parent="drop_off_area_root" unique_id=2109618703 node_paths=PackedStringArray("inventory_position_marker", "marker") instance=ExtResource("18_i6txh")]
+[node name="Furniture" parent="drop_off_area_root" unique_id=2109618703 node_paths=PackedStringArray("marker") instance=ExtResource("18_i6txh")]
 position = Vector2(666, 193)
 scale = Vector2(2.922828, 2.684767)
 category_id = 1
-coziness_values = Dictionary[ExtResource("3_82y1m"), int]({
-ExtResource("19_023ob"): 100
-})
-inventory_position_marker = NodePath("../../InventoryPosition")
 marker = NodePath("Marker2D2")
 
 [node name="Marker2D2" type="Marker2D" parent="drop_off_area_root/Furniture" unique_id=2087268928]
 position = Vector2(-37.29265, -38.364597)
 
-[node name="Furniture2" parent="drop_off_area_root" unique_id=1973352316 node_paths=PackedStringArray("inventory_position_marker", "marker") instance=ExtResource("18_i6txh")]
+[node name="Furniture2" parent="drop_off_area_root" unique_id=1973352316 node_paths=PackedStringArray("marker") instance=ExtResource("18_i6txh")]
 position = Vector2(55.999992, 205)
 scale = Vector2(2.922828, 2.684767)
 category_id = 1
-coziness_values = Dictionary[ExtResource("3_82y1m"), int]({
-ExtResource("19_023ob"): 100
-})
-inventory_position_marker = NodePath("../../InventoryPosition")
 marker = NodePath("Marker2D2")
 
 [node name="Marker2D2" type="Marker2D" parent="drop_off_area_root/Furniture2" unique_id=869656296]
 position = Vector2(-35.23984, -35.38482)
 
-[node name="Hangable" parent="drop_off_area_root" unique_id=1981957899 node_paths=PackedStringArray("inventory_position_marker", "marker") instance=ExtResource("18_i6txh")]
+[node name="Hangable" parent="drop_off_area_root" unique_id=1981957899 node_paths=PackedStringArray("marker") instance=ExtResource("18_i6txh")]
 position = Vector2(-682, -48)
 scale = Vector2(2.922828, 2.684767)
 category_id = 2
-coziness_values = Dictionary[ExtResource("3_82y1m"), int]({
-ExtResource("19_023ob"): 100
-})
-inventory_position_marker = NodePath("../../InventoryPosition")
 marker = NodePath("Marker2D2")
 
 [node name="Marker2D2" type="Marker2D" parent="drop_off_area_root/Hangable" unique_id=286923613]
 position = Vector2(-35.92411, -36.87471)
 
-[node name="Lighting" parent="drop_off_area_root" unique_id=262672455 node_paths=PackedStringArray("inventory_position_marker", "marker") instance=ExtResource("18_i6txh")]
+[node name="Lighting" parent="drop_off_area_root" unique_id=262672455 node_paths=PackedStringArray("marker") instance=ExtResource("18_i6txh")]
 position = Vector2(552.00006, -5)
 scale = Vector2(2.922828, 2.684767)
-coziness_values = Dictionary[ExtResource("3_82y1m"), int]({
-ExtResource("19_023ob"): 100
-})
-inventory_position_marker = NodePath("../../InventoryPosition")
 marker = NodePath("Marker2D2")
 
 [node name="Marker2D2" type="Marker2D" parent="drop_off_area_root/Lighting" unique_id=448930461]
