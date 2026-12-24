@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://p38iip0dnryb" path="res://scenes/decoration_drop_off_area.tscn" id="17_goop2"]
 [ext_resource type="PackedScene" uid="uid://cr0s447lobhvx" path="res://scenes/dens/animal.tscn" id="19_nrps6"]
 [ext_resource type="Texture2D" uid="uid://biad6ou0xernb" path="res://assets/images/Animals/Awake staring at player ver/Bear_open.png" id="20_vsrwf"]
+[ext_resource type="Texture2D" uid="uid://decihqcen2wmc" path="res://assets/images/Topside scene assets/Star.png" id="21_ah8yd"]
 [ext_resource type="Texture2D" uid="uid://dfvllvk20nue7" path="res://assets/images/Animals/Closed eyes asleep ver/Bear_close.png" id="21_f7ip1"]
 
 [sub_resource type="Resource" id="Resource_fvik7"]
@@ -211,7 +212,7 @@ dialogues = Dictionary[int, PackedStringArray]({
 0: PackedStringArray("Hello!", "I’ve been so excited to meet you!", "Thank you for all you’ve done for my friends.", "It means so much to me that they feel comfortable and safe.", "Now I can relax and go to sleep too.", "Can you help me feel as warm as a blueberry muffin?"),
 1: PackedStringArray("Ooh, I love this! ", "Almost as much as blueberries!", "Well great… now I’m hungry.", "Don’t worry.", "I won’t get any crumbs in my bed!"),
 2: PackedStringArray("I’m sorry.", "I’m not really feeling that.", "You got style!", "I just think you might need to get to know me better.", "Think berries, not broccoli."),
-3: PackedStringArray("You’ve done so much for me!", "I am so grateful for the way you’ve cared about me and all of my friends!", "From the bottom of my heart, thank you!", "It means the world to us.", "Please, have this gift. I insist!", "It’s the least I can do.", "When I wake up, I’m definitely going to bake you something!", "Do you also like blueberries?", "We’ll definitely have to organize a picnic when everyone wakes up!", "I look forward to it.", "Well, see you this spring!")
+3: PackedStringArray("You’ve done so much for me!", "I am so grateful for the way you’ve cared about me and all of my friends!", "From the bottom of my heart, thank you!", "It means the world to us.", "Please, have this gift. I insist!", "It’s the least I can do.[ornament]", "When I wake up, I’m definitely going to bake you something!", "Do you also like blueberries?", "We’ll definitely have to organize a picnic when everyone wakes up!", "I look forward to it.", "Well, see you this spring!")
 })
 
 [node name="Sprite2D" parent="Animal2" index="0" unique_id=1461510544]
@@ -223,6 +224,20 @@ offset_top = -394.99997
 offset_right = 1099.0
 offset_bottom = -94.99997
 scale = Vector2(1.4, 1.4)
+
+[node name="Ornament" parent="Animal2" index="2" unique_id=271055599]
+offset_left = 253.99998
+offset_top = -43.0
+offset_right = 2174.0
+offset_bottom = 1037.0
+
+[node name="Sprite2D" parent="Animal2/Ornament" index="0" unique_id=1298721904]
+offset_left = -114.99994
+offset_top = -445.0
+offset_right = 664.0
+offset_bottom = 372.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("21_ah8yd")
 
 [connection signal="input_event" from="DenSelectingArea" to="." method="_on_den_selecting_area_input_event"]
 

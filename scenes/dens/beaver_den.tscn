@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://p38iip0dnryb" path="res://scenes/decoration_drop_off_area.tscn" id="18_i6txh"]
 [ext_resource type="PackedScene" uid="uid://cr0s447lobhvx" path="res://scenes/dens/animal.tscn" id="20_o851k"]
 [ext_resource type="Texture2D" uid="uid://c6wyycqvlm0bv" path="res://assets/images/Animals/Awake staring at player ver/Beaver_open.png" id="21_a6lkh"]
+[ext_resource type="Texture2D" uid="uid://b7hov2lmid2su" path="res://assets/images/Topside scene assets/Ornament_4.png" id="22_4jx1p"]
 [ext_resource type="Texture2D" uid="uid://biafc1dd18w0n" path="res://assets/images/Animals/Closed eyes asleep ver/Beaver_close.png" id="22_t4c0y"]
 
 [sub_resource type="Resource" id="Resource_7rhv3"]
@@ -218,7 +219,7 @@ dialogues = Dictionary[int, PackedStringArray]({
 0: PackedStringArray("Yooooooo! ", "You’re the one that’s been helping people chill out, right?", "I’ve been doing so much all day! ", "You should have been there!", "It was awesome!", "Dude, help me out!", "I can’t relax until this place is perfect.", "The vibe in here is totally off.", "I need to feel COOL.", "I want to flow like a river into some crazy dreams!"),
 1: PackedStringArray("Nice!", "That’s sick!"),
 2: PackedStringArray("Woah.", "Not gonna lie, I’m not really feeling it.", "You could totally do better.", "Don’t hold back!"),
-3: PackedStringArray("Dam!", "You really did it.", "You got some sick moves!", "Like me, but in a calm way.", "This is exactly what I need when I get home from an adventure like today.", "I can chill out now thanks to you.", "I have something for you.", "Take it. It’s not doing any good in my closet.", "See ya later.")
+3: PackedStringArray("Dam!", "You really did it.", "You got some sick moves!", "Like me, but in a calm way.", "This is exactly what I need when I get home from an adventure like today.", "I can chill out now thanks to you.", "I have something for you.", "Take it. It’s not doing any good in my closet.[ornament]", "See ya later.")
 })
 
 [node name="Sprite2D" parent="Animal2" index="0" unique_id=1461510544]
@@ -228,6 +229,19 @@ texture = ExtResource("21_a6lkh")
 offset_left = 226.0
 offset_right = 1026.0
 scale = Vector2(1.2, 1.2)
+
+[node name="Ornament" parent="Animal2" index="2" unique_id=271055599]
+offset_left = 211.99998
+offset_top = -96.00003
+offset_right = 2132.0
+offset_bottom = 984.0
+
+[node name="Sprite2D" parent="Animal2/Ornament" index="0" unique_id=1298721904]
+offset_left = -60.0
+offset_top = -309.99982
+offset_right = 276.0
+offset_bottom = 106.00018
+texture = ExtResource("22_4jx1p")
 
 [connection signal="input_event" from="DenSelectingArea" to="." method="_on_den_selecting_area_input_event"]
 

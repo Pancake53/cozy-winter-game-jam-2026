@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://p38iip0dnryb" path="res://scenes/decoration_drop_off_area.tscn" id="19_khbwo"]
 [ext_resource type="PackedScene" uid="uid://cr0s447lobhvx" path="res://scenes/dens/animal.tscn" id="21_lvp26"]
 [ext_resource type="Texture2D" uid="uid://d2fjw30531n5v" path="res://assets/images/Animals/Awake staring at player ver/Hedgehog_open.png" id="22_r3ln1"]
+[ext_resource type="Texture2D" uid="uid://c6cvl7qv1g7w0" path="res://assets/images/Topside scene assets/Ornament_3.png" id="23_bgfay"]
 [ext_resource type="Texture2D" uid="uid://bothehyugyb6r" path="res://assets/images/Animals/Closed eyes asleep ver/Hedgehog_close.png" id="23_vcpyn"]
 
 [sub_resource type="Resource" id="Resource_yovhb"]
@@ -223,7 +224,7 @@ dialogues = Dictionary[int, PackedStringArray]({
 0: PackedStringArray("Who are you? Why are you in my house?", "My walls specifically? Uhhh well…", "I guess you can hang here for a bit.", "Just a bit, though.", "I want to feel safe in here.", "Almost like a part of spring has come already.", "Can you help me?"),
 1: PackedStringArray("Hmm… Not bad.", "I never realized someone who barged into my home could help so much!", "I’m kinda glad you showed up."),
 2: PackedStringArray("I don’t know about this.", "Maybe this wasn’t a good idea.", "Maybe you should go.", "Unless you’d want to try again, of course-", "I wouldn’t mind."),
-3: PackedStringArray("You may have startled me when you showed up, but you helped a lot!", "Thank you.", "I’d like to be alone now.", "Please knock next time, and I’ll gladly invite you in!", "Ah, before you go, have this-", "I found it among my loose quills.")
+3: PackedStringArray("You may have startled me when you showed up, but you helped a lot!", "Thank you.", "I’d like to be alone now.", "Please knock next time, and I’ll gladly invite you in!", "Ah, before you go, have this-", "I found it among my loose quills. [ornament]")
 })
 
 [node name="Sprite2D" parent="Animal2" index="0" unique_id=1461510544]
@@ -231,6 +232,18 @@ texture = ExtResource("22_r3ln1")
 
 [node name="SpeechBubble" parent="Animal2" index="1" unique_id=1217099630]
 scale = Vector2(1.2, 1.2)
+
+[node name="Sprite2D" parent="Animal2/Ornament" parent_id_path=PackedInt32Array(668394056, 271055599) index="0" unique_id=1298721904]
+anchors_preset = -1
+anchor_left = 0.503
+anchor_top = 0.50200003
+anchor_right = 0.503
+anchor_bottom = 0.50200003
+offset_left = -5.7597656
+offset_top = -435.65997
+offset_right = 373.24023
+offset_bottom = 196.34003
+texture = ExtResource("23_bgfay")
 
 [connection signal="input_event" from="DenSelectingArea" to="." method="_on_den_selecting_area_input_event"]
 

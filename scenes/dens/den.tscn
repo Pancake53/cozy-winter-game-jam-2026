@@ -213,7 +213,7 @@ dialogues = Dictionary[int, PackedStringArray]({
 0: PackedStringArray("Uhm…hi! Who are you…?", "Oh-! You\'re here to help me settle down for the winter?", "Really…you do that?", "…You really do that, okay-", "Uhm- well!", "I’d really appreciate if you could make this place as relaxing and comfortable as possible-", "Oh…uh…if it’s not too much to ask, could I have a blanket?", "It would really help, being so close to the surface and all…thanks!"),
 1: PackedStringArray("Oh…that…that’s sweet of you, I love that!", "Thank you!"),
 2: PackedStringArray("Uhm…I\'m not sure it is the ideal choice for us…can you think of something else? Anything will do!"),
-3: PackedStringArray("Wow, I\'m…- I\'m speechless! ", "Genuinely, I couldn’t thank you enough for all you did for me!", "I will definitely be able to rest easy like this.", "I can’t wait until spring comes, but I’ll be okay!", "Thanks again!", "Please, have this!")
+3: PackedStringArray("Wow, I\'m…- I\'m speechless! ", "Genuinely, I couldn’t thank you enough for all you did for me!", "I will definitely be able to rest easy like this.", "I can’t wait until spring comes, but I’ll be okay!", "Thanks again!", "Please, have this![ornament]")
 })
 
 [connection signal="input_event" from="DenSelectingArea" to="." method="_on_den_selecting_area_input_event"]

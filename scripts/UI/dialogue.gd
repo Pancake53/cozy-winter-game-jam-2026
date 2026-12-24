@@ -7,6 +7,7 @@ var playing : bool = false
 var skippable : bool = true
 var mouse
 var subtitle_queue : Array[Dictionary] = []
+@onready var ornament : TextureRect = $"../Ornament"
 
 signal on_subtitle_finished(text)
 
@@ -43,22 +44,33 @@ func play_queue() -> void:
 		var text : String = dict['text']
 		var duration : float = dict['duration']
 		
+		var fade_duration : float = 0.3
 		var tween_fade_in = create_tween()
 		tween_fade_in.tween_property(
 			self, 'modulate:a',
-			1.0, .3
+			1.0, fade_duration
 		)
-		label.text = text
+		label.text = text.replace("[ornament]", "")
 		
+		if text.rfind("[ornament]") != -1:
+			ornament.visible = true
+			tween_fade_in.parallel().tween_property(ornament, "modulate:a", 1.0, fade_duration)
+			
 		await tween_fade_in.finished
+		
+			
 		timer.start(duration)
 		await timer.timeout
 		
 		var tween_fade_out = create_tween()
 		tween_fade_out.tween_property(
 			self, 'modulate:a',
-			0.0, .3
+			0.0, fade_duration
 		)
+		
+		if text.rfind("[ornament]") != -1:
+			tween_fade_out.parallel().tween_property(ornament, "modulate:a", 0.0, fade_duration)
+			tween_fade_out.tween_callback(func(): ornament.visible = false)
 		
 		await tween_fade_out.finished
 		
@@ -66,6 +78,8 @@ func play_queue() -> void:
 	
 	toggle_mouse_input(false)
 	playing = false
+
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if !playing or !skippable:

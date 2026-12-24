@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bbdkfrnx50m0w"]
+
+[ext_resource type="Texture2D" uid="uid://gy2ecdep6bpd" path="res://assets/images/Topside scene assets/Ornament_1.png" id="1_65my2"]
+[ext_resource type="Script" uid="uid://cqtag4043w7i2" path="res://scripts/ornament.gd" id="2_xk7cg"]
+
+[node name="PlacedOrnament" type="Sprite2D" unique_id=1425127496]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_65my2")
+script = ExtResource("2_xk7cg")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1774930661]
+position = Vector2(-45, -285)
+rect = Rect2(-10, -10, 100, 600)

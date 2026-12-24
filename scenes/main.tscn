@@ -19,10 +19,15 @@
 [ext_resource type="Texture2D" uid="uid://b64qk0mmrnf05" path="res://assets/images/Background/CozyWinterBG/4_Cushions.png" id="8_yq6so"]
 [ext_resource type="PackedScene" uid="uid://c23x133vlvrnt" path="res://scenes/opening_animation.tscn" id="9_85g3d"]
 [ext_resource type="Texture2D" uid="uid://driwp4l6c4nud" path="res://assets/images/Background/CozyWinterBG/5_Tree.png" id="9_fv21b"]
+[ext_resource type="PackedScene" uid="uid://bbdkfrnx50m0w" path="res://scenes/ornament.tscn" id="9_yq6so"]
+[ext_resource type="Texture2D" uid="uid://c6cvl7qv1g7w0" path="res://assets/images/Topside scene assets/Ornament_3.png" id="10_5q0nq"]
 [ext_resource type="Texture2D" uid="uid://yw56ood7farg" path="res://assets/images/Background/CozyWinterBG/6_Tree_Lights.png" id="10_tel4y"]
+[ext_resource type="Texture2D" uid="uid://b7hov2lmid2su" path="res://assets/images/Topside scene assets/Ornament_4.png" id="11_dgi5k"]
 [ext_resource type="Texture2D" uid="uid://b2gfunp1junp5" path="res://assets/images/Background/CozyWinterBG/7_Food.png" id="11_qkpxi"]
 [ext_resource type="Texture2D" uid="uid://b6tv5ydu3fk80" path="res://assets/images/Background/CozyWinterBG/8_Foreground.png" id="12_5q0nq"]
+[ext_resource type="Texture2D" uid="uid://b2a8mxd838qi0" path="res://assets/images/Topside scene assets/Ornament_5.png" id="12_j8jky"]
 [ext_resource type="Texture2D" uid="uid://b3vs1a63grc0p" path="res://assets/images/Background/CozyWinterBG/9_Lights.png" id="13_dgi5k"]
+[ext_resource type="Texture2D" uid="uid://decihqcen2wmc" path="res://assets/images/Topside scene assets/Star.png" id="13_kmb1v"]
 [ext_resource type="Texture2D" uid="uid://bm5fofuncctch" path="res://assets/images/Background/CozyWinterBG/10_Foreground_Lights.png" id="14_j8jky"]
 [ext_resource type="Texture2D" uid="uid://23i87fk4g720" path="res://assets/images/Background/CozyWinterBG/11_Animals.png" id="15_kmb1v"]
 [ext_resource type="Texture2D" uid="uid://b3bmuera4pk5i" path="res://assets/images/Den ground area/den_general_background_path.png" id="19_vxglm"]
@@ -133,7 +138,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 5.233333, 6.9, 13.4, 17.866667, 19.566668, 21.033333, 21.7, 23.666666),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-1466, 4240), Vector2(-1432, 1400), Vector2(-1512, 306), Vector2(-1681, -2860), Vector2(240, -3160), Vector2(220, -4828), Vector2(-963, -6179), Vector2(-1250, -5652.674), Vector2(-1005, -2716)]
+"values": [Vector2(-1466, 4240), Vector2(-1432, 1400), Vector2(-1512, 306), Vector2(-1681, -2860), Vector2(240, -3160), Vector2(220, -4828), Vector2(-963, -6179), Vector2(-1250, -5652.674), Vector2(-1185, -2820)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -142,10 +147,10 @@ tracks/1/path = NodePath("%outro_cam:zoom")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 3.4, 3.8, 3.9666667, 5.0666666, 6.5666666, 7.8333335, 12.800001, 15.3, 18.033335, 18.233334, 19.133333, 21.066668, 21.466667),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 3.4, 3.8, 3.9666667, 5.0666666, 6.5666666, 7.8333335, 12.800001, 15.3, 18.033335, 18.233334, 19.133333, 21.066668, 21.466667, 23.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0.4, 0.4), Vector2(0.18, 0.18), Vector2(0.15536791, 0.15536791), Vector2(0.15536791, 0.15536791), Vector2(0.15536791, 0.15536791), Vector2(0.15536791, 0.15536791), Vector2(0.15536791, 0.15536791), Vector2(0.15, 0.15), Vector2(0.13, 0.13), Vector2(0.14, 0.14), Vector2(0.14, 0.14), Vector2(0.14, 0.14), Vector2(0.11, 0.11), Vector2(0.11, 0.11)]
+"values": [Vector2(0.4, 0.4), Vector2(0.18, 0.18), Vector2(0.15536791, 0.15536791), Vector2(0.15536791, 0.15536791), Vector2(0.15536791, 0.15536791), Vector2(0.15536791, 0.15536791), Vector2(0.15536791, 0.15536791), Vector2(0.15, 0.15), Vector2(0.13, 0.13), Vector2(0.14, 0.14), Vector2(0.14, 0.14), Vector2(0.14, 0.14), Vector2(0.11, 0.11), Vector2(0.11, 0.11), Vector2(0.1, 0.1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fv21b"]
@@ -158,7 +163,7 @@ _data = {
 script = ExtResource("1_sugp2")
 
 [node name="Background_Root" type="Node2D" parent="." unique_id=793326805]
-position = Vector2(-1097, -4992)
+position = Vector2(-1200, -5635)
 scale = Vector2(6, 6)
 
 [node name="1Background" type="Sprite2D" parent="Background_Root" unique_id=1952232886]
@@ -206,6 +211,43 @@ metadata/_edit_lock_ = true
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenNotifier2D" parent="Background_Root/6TreeLights" unique_id=1124079299]
 position = Vector2(-245.33334, -47.333374)
 rect = Rect2(-10, -10, 550, 600)
+
+[node name="OrnamentMice" parent="Background_Root" unique_id=1425127496 instance=ExtResource("9_yq6so")]
+unique_name_in_owner = true
+position = Vector2(-159.33333, 608.66675)
+rotation = 0.10518126
+metadata/_edit_lock_ = true
+
+[node name="OrnamentHedgehog" parent="Background_Root" unique_id=1645022970 instance=ExtResource("9_yq6so")]
+unique_name_in_owner = true
+position = Vector2(103.500015, 471.16672)
+rotation = -0.1445684
+texture = ExtResource("10_5q0nq")
+metadata/_edit_lock_ = true
+
+[node name="OrnamentBeaver" parent="Background_Root" unique_id=1863191873 instance=ExtResource("9_yq6so")]
+unique_name_in_owner = true
+position = Vector2(-103.5, 332)
+rotation = 0.29616788
+texture = ExtResource("11_dgi5k")
+metadata/_edit_lock_ = true
+
+[node name="VisibleOnScreenEnabler2D" parent="Background_Root/OrnamentBeaver" index="0" unique_id=1774930661]
+position = Vector2(-89.66675, -54.833374)
+rect = Rect2(-10, -10, 200, 200)
+
+[node name="OrnamentFox" parent="Background_Root" unique_id=610736166 instance=ExtResource("9_yq6so")]
+unique_name_in_owner = true
+position = Vector2(66.83333, 194.99998)
+rotation = -0.2372557
+texture = ExtResource("12_j8jky")
+metadata/_edit_lock_ = true
+
+[node name="Star" parent="Background_Root" unique_id=19683120 instance=ExtResource("9_yq6so")]
+unique_name_in_owner = true
+position = Vector2(6.666667, -88)
+texture = ExtResource("13_kmb1v")
+metadata/_edit_lock_ = true
 
 [node name="7Food" type="Sprite2D" parent="Background_Root" unique_id=1538045170]
 unique_name_in_owner = true
@@ -272,8 +314,7 @@ texture = ExtResource("2_choun")
 
 [node name="Den_Root" type="Node2D" parent="." unique_id=1657376180]
 unique_name_in_owner = true
-position = Vector2(-1501, 2772)
-metadata/_edit_lock_ = true
+position = Vector2(-1478, 1959)
 
 [node name="den" parent="Den_Root" unique_id=1721823605 instance=ExtResource("3_tipki")]
 unique_name_in_owner = true
@@ -396,8 +437,8 @@ libraries/ = SubResource("AnimationLibrary_5q0nq")
 
 [node name="Camera2D" type="Camera2D" parent="Camera_Root" unique_id=931303835]
 top_level = true
-position = Vector2(-1466, 4240)
-zoom = Vector2(0.5, 0.5)
+position = Vector2(-1185, -3580)
+zoom = Vector2(0.100013465, 0.100013465)
 editor_draw_limits = true
 
 [node name="PhantomCameraHost" type="Node" parent="Camera_Root/Camera2D" unique_id=297664963]
@@ -422,6 +463,7 @@ volume_db = -20.0
 metadata/_edit_lock_ = true
 
 [node name="Outro" type="Node2D" parent="." unique_id=1532663690]
+position = Vector2(0, -760)
 script = ExtResource("28_yq6so")
 subtitles_array = Array[String](["Now everyone is peacefully asleep.", "But look who’s there, above ground.", "They too, will be able to celebrate winter.", "Jolly Holidays to you and farewell!"])
 
@@ -440,10 +482,10 @@ libraries/ = SubResource("AnimationLibrary_fv21b")
 
 [node name="Label" type="Label" parent="Outro" unique_id=711691367]
 unique_name_in_owner = true
-offset_left = -3452.0
-offset_top = -4889.0
-offset_right = 1346.0
-offset_bottom = -4266.0
+offset_left = -3541.0
+offset_top = -5947.0
+offset_right = 1257.0
+offset_bottom = -5324.0
 theme_override_colors/font_color = Color(0.5803922, 0.69411767, 0.9529412, 0.8352941)
 theme_override_colors/font_outline_color = Color(0, 0, 0.27450982, 0.7647059)
 theme_override_constants/outline_size = 48
@@ -469,3 +511,5 @@ color = Color(0, 0, 0, 0.43529412)
 polygon = PackedVector2Array(-19, 2528, -862, 2297, -1932, 2190, -3011, 2330, -3059, 2270, -3167, 2222, -3486, 2187, -3926, 2231, -4241, 2311, -4404, 2580, -4455, 2902, -4461, 2973, -4445, 3041, -4388, 3110, -4090, 3207, -3738, 3236, -3341, 3228, -3114, 3163, -2948, 3071, -2912, 2956, -2919, 2752, -2928, 2598, -2932, 2582, -2588, 2507, -2186, 2463, -1771, 2449, -1120, 2480, -489, 2596, -206, 2692, -160, 2616, -118, 2558)
 
 [connection signal="play_pressed" from="UI_Root/main_menu" to="." method="_on_main_menu_play_pressed"]
+
+[editable path="Background_Root/OrnamentBeaver"]

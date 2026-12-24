@@ -33,7 +33,13 @@ const OUTRO = preload("uid://fbh52x7ig2td")
 @onready var _11_animals: Sprite2D = %"11Animals"
 @onready var outro: Node2D = $Outro
 
-
+@onready var ornaments : Array[Ornament] = [
+	%OrnamentMice,
+	%OrnamentHedgehog,
+	%OrnamentBeaver,
+	%OrnamentFox,
+	%Star
+]
 var dens_dict : Dictionary = {}
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -105,7 +111,9 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("mouse_left"):
 		AudioManager.play_sfx(AudioManager.SFX.CLICK, .1)
 		
-	
+
+func get_current_ornament():
+	return ornaments[int(current_state)-1].texture
 	
 func play_outro() -> void:
 	AudioManager.play_music(OUTRO)
@@ -115,6 +123,7 @@ func play_outro() -> void:
 	opening_animation.idle_animation()
 
 func handle_state_change() -> void:
+	ornaments[int(current_state)-2].visible = true
 	match current_state:
 		STATE.SECOND_DEN:
 			_4_cushions.visible = true
