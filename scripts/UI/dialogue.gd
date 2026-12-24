@@ -86,14 +86,16 @@ func _gui_input(event: InputEvent) -> void:
 		return
 	
 	if event.is_action_pressed("skip_dialogue"):
-		accept_event()
-		print_debug('Subtitles handling input: SPACE')
+		
+		#print_debug('Subtitles handling input: SPACE')
 		handle_skip()
+		accept_event()
 
 	if event.is_action_pressed('mouse_left'):
-		accept_event()
-		print_debug('Subtitles handling input: MOUSE LEFT')
+		
+		#print_debug('Subtitles handling input: MOUSE LEFT')
 		handle_skip()
+		accept_event()
 
 
 func handle_skip() -> void:
@@ -106,3 +108,10 @@ func toggle_mouse_input(toggle : bool) -> void:
 		mouse_filter = Control.MOUSE_FILTER_STOP
 	else:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+func skip_all() -> void:
+	subtitle_queue.clear()
+	handle_skip()
+	playing = false
+	toggle_mouse_input(false)
+	

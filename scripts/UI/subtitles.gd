@@ -108,6 +108,8 @@ func toggle_mouse_input(toggle : bool) -> void:
 func skip_all() -> void:
 	subtitle_queue.clear()
 	handle_skip()
+	playing = false
+	toggle_mouse_input(false)
 	
 	
 	

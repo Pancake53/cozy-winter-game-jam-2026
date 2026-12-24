@@ -21,7 +21,7 @@ var styleboxes : Dictionary[DecorationItem.Category, StyleBox] = {
 	
 }
 
-signal area_selected(category_id)
+signal area_selected(area)
 signal update_coziness(category_id, area_coziness)
 
 # Called when the node enters the scene tree for the first time.
@@ -58,6 +58,8 @@ func show_ui(_inventory : Array[DecorationItem] = []) -> void:
 func hide_ui() -> void:
 	await item_container.hide_ui()
 	item_container.process_mode = Node.PROCESS_MODE_DISABLED
+	
+	
 
 func disconnect_decoration_signals(decorations : Array[DecorationItem]) -> void:
 	for decoration in decorations:
@@ -84,19 +86,30 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 		handle_selection()
 
 func handle_selection() -> void:
-	selected = !selected
-	if selected:
-		area_selected.emit(area_id)
-		show_ui()
+	#print('--- ---- --- ---- --- --- ---')
+	#print_debug('Handling Selection in ', name, ', previous selected: ', selected)
+	if !selected:
+		area_selected.emit(self)
 	else:
 		unselect()
-
-# Called from den class also
+		
+# Called from den class
+func select() -> void:
+	if !selected:
+		#print_debug('Selected: ', name, ' Area')
+		
+		selected = true
+		show_ui()
+		#print_debug('Selected: ', name, ' Area, State Of Selected: ', selected)
+		
 func unselect() -> void:
-	hide_ui()
-	selected = false
+	#print_debug('unselect triggered in area: ', name, ' selection state : ', selected)
+	if selected:
+		#print_debug(item_container.name, ' hiding, according to Area')
+		await hide_ui()
+		selected = false
+		#print_debug(item_container.name, ' is hidden now, according to Area')
 	
-
 #endregion
 
 #region Animation

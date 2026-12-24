@@ -4,16 +4,34 @@ var dialogue : Dialogue:
 	set(value):
 		dialogue = value
 		
+var skip_all_toggle : bool = false
+		
 var subtitle_playing : bool = false
 
 func play_subtitle(text : String, duration : float = 5.0) -> void:
-	await dialogue.play_subtitles(text, duration)
+	if dialogue:
+		if skip_all_toggle:
+			return
+		
+		await dialogue.play_subtitles(text, duration)
 	
 func toggle_skippable(toggle : bool) -> void:
-	dialogue.skippable = toggle
+	if dialogue:
+		
+		dialogue.skippable = toggle
 
 func skip_to_next() -> void:
-	dialogue.handle_skip()
+	if dialogue:
+		
+		dialogue.handle_skip()
 
 func toggle_mouse_input(toggle : bool) -> void:
-	dialogue.toggle_mouse_input(toggle)
+	if dialogue:
+		
+		dialogue.toggle_mouse_input(toggle)
+
+func skip_all() -> void:
+	if dialogue:
+		
+		dialogue.skip_all()
+	skip_all_toggle = true

@@ -56,7 +56,7 @@ func react(reaction : Reaction) -> void:
 		play_speak_animation(dialogue)
 		await DialogueManager.play_subtitle(dialogue)
 		
-	last_reaction = reaction
+	current_dialogue = ''
 	
 
 #region Animation
@@ -68,11 +68,11 @@ func play_speak_animation(text_string : String) -> void:
 			await finished_animation_cycle
 	
 	var words_array = text_string.split(' ') # -> seperate by SPACES
-	print_debug('Words Array: ', words_array)
+	#print_debug('Words Array: ', words_array)
 	
 	for word in words_array:
 		if current_dialogue != text_string:
-			print_debug('Breaking, not current dialogue')
+			#print_debug('Breaking, not current dialogue')
 			break
 		#if reaction == last_reaction:
 		#	print('Reaction: ', reaction, '  Last reaction: ', last_reaction)
@@ -82,7 +82,7 @@ func play_speak_animation(text_string : String) -> void:
 			await speak_animation_cycle()
 	
 func speak_animation_cycle() -> void:
-	print_debug('Speak Animation Cycle Playing')
+	#print_debug('Speak Animation Cycle Playing')
 	
 	if speak_tween == null or !speak_tween.is_running():
 		speak_tween = create_tween()

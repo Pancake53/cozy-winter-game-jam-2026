@@ -27,15 +27,15 @@ func _ready() -> void:
 
 func load_data() -> void:
 	if decoration_item_data:
-		print("new item")
+		#print("new item")
 		category_id = decoration_item_data.category_id
 		texture_rect.texture = decoration_item_data.texture
 		sfx = decoration_item_data.sfx
 		match category_id:
 			DecorationItem.Category.WEARABLES:
 				z_index = 300
-		print(decoration_item_data.size_multiplier)
-		print(scale)
+		#print(decoration_item_data.size_multiplier)
+		#print(scale)
 
 		
 func _gui_input(event: InputEvent) -> void:
@@ -45,12 +45,12 @@ func _gui_input(event: InputEvent) -> void:
 	# 	if selected and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 	# 		self.position += event.relative
 	if event is not InputEventMouseMotion:
-		print_debug('area 2d event: ', event)
+		#print_debug('area 2d event: ', event)
 		if event.is_action_pressed("mouse_left"):
 			inventory_size = texture_rect.size
 			inventory_scale = texture_rect.scale
 			selected = true
-			print(global_position)
+			#print(global_position)
 			parent_container = get_parent()
 			var global_position_temp = global_position
 			top_level = true
@@ -58,7 +58,7 @@ func _gui_input(event: InputEvent) -> void:
 			texture_rect.scale = decoration_item_data.size_multiplier
 			global_position = global_position_temp
 			
-			print_debug(global_position)
+			#print_debug(global_position)
 
 func _input(event) -> void:
 	if not selected:
@@ -69,10 +69,10 @@ func _input(event) -> void:
 	
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
-			print_debug(self)
-			print_debug("mouse released")
+			#print_debug(self)
+			#print_debug("mouse released")
 			selected = false
-			print_debug(get_parent())
+			#print_debug(get_parent())
 			if current_area:
 				handle_drop_off(current_area)
 			else:
@@ -116,7 +116,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		return
 		
 	if area.category_id == category_id:
-		print_debug("area entered")
+		#print_debug("area entered")
 		area._debug()
 		current_area = area
 	
@@ -125,7 +125,7 @@ func _on_area_2d_area_exited(area: Area2D) -> void:
 		return
 		
 	if area.category_id == category_id:
-		print_debug("area exited")
+		#print_debug("area exited")
 		current_area = null
 
 #endregion
@@ -136,11 +136,11 @@ func handle_drop_off(area : DecorationDropOffArea) -> void:
 	# Put at the decorations intendet spot
 	var final_position := current_area.marker.global_position + decoration_item_data.offset
 	# Emit self to remove from the UI
-	print_debug("dropped off")
+	#print_debug("dropped off")
 	setted = true
 	decoration_set.emit(self, area)
 	global_position = final_position
-	get_tree().current_scene.get_node("/root/main/SoundPlayer").play(0)
+	#get_tree().current_scene.get_node("/root/main/SoundPlayer").play(0)
 	
 
 func handle_return() -> void:
@@ -150,10 +150,6 @@ func handle_return() -> void:
 	texture_rect.size = Vector2(64,64)
 	position = Vector2.ZERO
 	reparent(parent_container)
-	print_debug("returned")
+	#print_debug("returned")
 	texture_rect.size = Vector2(64,64)
 	#texture_rect.scale = Vector2.ONE	
-
-
-func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	pass # Replace with function body.

@@ -60,6 +60,10 @@ func _ready() -> void:
 	
 	areas.assign(drop_off_area_root.get_children().filter(func(a): return a is DecorationDropOffArea))
 	
+	if id == 1:
+		for area in areas:
+			print_debug('Area ID: ', area.area_id, ', Area Name: ', area.name)
+	
 	for category_id in item_containers:
 		var item_container = item_containers[category_id]
 		if !item_container.decorations_loaded.is_connected(_on_decorations_loaded):
@@ -85,7 +89,7 @@ func enter_level(_character_items : Array[DecorationItem] = []) -> void:
 		return
 	in_level = true
 	# if we go about adding items to the character
-	print("entering level");
+	print_debug("entering level");
 	connect_item_containers()
 	connect_area_signals()
 	
@@ -98,11 +102,13 @@ func enter_level(_character_items : Array[DecorationItem] = []) -> void:
 		ui, 'modulate:a',
 		1.0, 1.0
 	).set_trans(Tween.TRANS_SINE)
-	print("finished entering level level");
+	print_debug("finished entering level level");
 	await animal.react(Animal.Reaction.INTRODUCTION)
+	print_debug('animal reaction finished')
 	if id == 1:
 		for dialogue in tutorial_text:
 			SubtitleManager.play_subtitle(dialogue)
+	print_debug('tutorial text finished')
 
 func connect_item_containers() -> void:
 	for item_container in item_containers.values():
@@ -171,15 +177,20 @@ func level_complete() -> void:
 
 #region Signals
 
-func on_area_selected(area_id : int) -> void:
-	print("area selected: ", area_id)
+func on_area_selected(selected_area : DecorationDropOffArea) -> void:
+
+	
+	#print_debug("area selected: ", area.name)
 	for area in areas:
-		if area.area_id == area_id:
+		print_debug('Area ID: ', area.area_id, ', Area Name: ', area.name)
+		if area == selected_area:
 			continue
-		area.unselect()
+		await area.unselect()
+		
+	selected_area.select()
 
 func on_update_coziness(area_coziness : int) -> void:
-	print("updating coziness")
+	print_debug("updating coziness")
 	
 	var sum : int = 0
 	for area : DecorationDropOffArea in areas:
