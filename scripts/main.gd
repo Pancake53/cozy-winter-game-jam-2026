@@ -33,7 +33,13 @@ const OUTRO = preload("uid://fbh52x7ig2td")
 @onready var _11_animals: Sprite2D = %"11Animals"
 @onready var outro: Node2D = $Outro
 
-
+@onready var ornaments : Array[Ornament] = [
+	%OrnamentMice,
+	%OrnamentHedgehog,
+	%OrnamentBeaver,
+	%OrnamentFox,
+	%Star
+]
 var dens_dict : Dictionary = {}
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -72,7 +78,9 @@ func start_game() -> void:
 	den_root.visible = true
 	current_state = STATE.FIRST_DEN
 	if int(STATE.FIRST_DEN) in dens_dict.keys():
-		dens_dict[int(STATE.FIRST_DEN)].enter_level()
+		var first_den : Den = dens_dict[int(STATE.FIRST_DEN)]
+		first_den.unlocked = true
+		first_den.enter_level()
 	
 	AudioManager.play_music(MAINTHEME)
 	
@@ -104,7 +112,9 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("mouse_left"):
 		AudioManager.play_sfx(AudioManager.SFX.CLICK, .1)
 		
-	
+
+func get_current_ornament():
+	return ornaments[int(current_state)-1].texture
 	
 func play_outro() -> void:
 	AudioManager.play_music(OUTRO)
@@ -114,24 +124,29 @@ func play_outro() -> void:
 	opening_animation.idle_animation()
 
 func handle_state_change() -> void:
+	ornaments[int(current_state)-2].visible = true
 	match current_state:
 		STATE.SECOND_DEN:
 			_4_cushions.visible = true
 			_6_tree_lights.visible = true
 			await CameraManager.to_overview_camera()
+			dens_dict[int(current_state)].unlocked = true
 			dens_dict[int(current_state)].enter_level()
 		STATE.THIRD_DEN:
 			_7_food.visible = true
 			await CameraManager.to_overview_camera()
+			dens_dict[int(current_state)].unlocked = true
 			dens_dict[int(current_state)].enter_level()
 
 		STATE.FOURTH_DEN:
 			_9_lights.visible = true
 			await CameraManager.to_overview_camera()
+			dens_dict[int(current_state)].unlocked = true
 			dens_dict[int(current_state)].enter_level()
 		STATE.FIFTH_DEN:
 			_10_foreground_lights.visible = true
 			await CameraManager.to_overview_camera()
+			dens_dict[int(current_state)].unlocked = true
 			dens_dict[int(current_state)].enter_level()
 		STATE.COMPLETE:
 			_11_animals.visible = true

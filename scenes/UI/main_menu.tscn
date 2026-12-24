@@ -2,12 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bh7tko53j6f5n" path="res://scripts/UI/main_menu.gd" id="1_qwnig"]
 [ext_resource type="Texture2D" uid="uid://cgdmosohp1xnl" path="res://assets/images/menus/main menu.png" id="2_5jstl"]
-[ext_resource type="Texture2D" uid="uid://84xc7wcyc0cs" path="res://assets/images/menus/play Smaller.png" id="3_5jstl"]
+[ext_resource type="Texture2D" uid="uid://3m40x4pmfatt" path="res://resources/play_button.tres" id="3_5jstl"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_85g3d"]
 texture = ExtResource("2_5jstl")
 
-[node name="main_menu" type="Control" unique_id=99458255]
+[node name="main_menu" type="Control" unique_id=99458255 node_paths=PackedStringArray("play_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,6 +16,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_qwnig")
+play_button = NodePath("UI/buttons/MarginContainer/VBoxContainer/Play")
+play_hover_animation_duration = 0.3
 
 [node name="UI" type="PanelContainer" parent="." unique_id=187127156]
 unique_name_in_owner = true
@@ -36,18 +38,35 @@ offset_transform_position = Vector2(0, -20)
 
 [node name="MarginContainer" type="MarginContainer" parent="UI/buttons" unique_id=262077091]
 layout_mode = 2
+theme_override_constants/margin_bottom = 60
 
 [node name="VBoxContainer" type="CenterContainer" parent="UI/buttons/MarginContainer" unique_id=586951852]
 layout_mode = 2
 
 [node name="Play" type="Button" parent="UI/buttons/MarginContainer/VBoxContainer" unique_id=615980276]
 modulate = Color(1, 1, 1, 0.7137255)
-custom_minimum_size = Vector2(300, 75)
+custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 
-[node name="TextureRect" type="TextureRect" parent="UI/buttons/MarginContainer/VBoxContainer" unique_id=1605551519]
-layout_mode = 2
-mouse_filter = 2
+[node name="TextureRect" type="TextureRect" parent="UI/buttons/MarginContainer/VBoxContainer/Play" unique_id=2059036165]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -76.0
+offset_top = -16.0
+offset_right = 212.0
+offset_bottom = 147.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+offset_transform_enabled = true
 texture = ExtResource("3_5jstl")
+stretch_mode = 2
 
+[connection signal="mouse_entered" from="UI/buttons/MarginContainer/VBoxContainer/Play" to="." method="_on_play_mouse_entered"]
+[connection signal="mouse_exited" from="UI/buttons/MarginContainer/VBoxContainer/Play" to="." method="_on_play_mouse_exited"]
 [connection signal="pressed" from="UI/buttons/MarginContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
