@@ -144,6 +144,9 @@ func handle_drop_off(area : DecorationDropOffArea) -> void:
 	
 
 func handle_return() -> void:
+	print_debug(
+		'handling return'
+	)
 	texture_rect.size = Vector2(64,64)
 	texture_rect.scale = inventory_scale
 	top_level = false

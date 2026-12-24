@@ -437,8 +437,8 @@ libraries/ = SubResource("AnimationLibrary_5q0nq")
 
 [node name="Camera2D" type="Camera2D" parent="Camera_Root" unique_id=931303835]
 top_level = true
-position = Vector2(-1185, -3580)
-zoom = Vector2(0.100013465, 0.100013465)
+position = Vector2(-1466, 3480)
+zoom = Vector2(0.5, 0.5)
 editor_draw_limits = true
 
 [node name="PhantomCameraHost" type="Node" parent="Camera_Root/Camera2D" unique_id=297664963]

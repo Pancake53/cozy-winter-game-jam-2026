@@ -22,7 +22,7 @@ var styleboxes : Dictionary[DecorationItem.Category, StyleBox] = {
 }
 
 signal area_selected(area)
-signal update_coziness(category_id, area_coziness)
+signal update_coziness(area_coziness)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -60,14 +60,16 @@ func hide_ui() -> void:
 	item_container.process_mode = Node.PROCESS_MODE_DISABLED
 	
 	
+# Container handels _decorations set signal from decoration_item 
+#    -> calls area's handle_decoration_set
 
-func disconnect_decoration_signals(decorations : Array[DecorationItem]) -> void:
-	for decoration in decorations:
-		decoration.decoration_set.disconnect(_on_decoration_set)
-
-func connect_decoration_signals(decorations : Array[DecorationItem]) -> void:
-	for decoration in decorations:
-		decoration.decoration_set.connect(_on_decoration_set)
+#func disconnect_decoration_signals(decorations : Array[DecorationItem]) -> void:
+#	for decoration in decorations:
+#		decoration.decoration_set.disconnect(_on_decoration_set)
+#
+#func connect_decoration_signals(decorations : Array[DecorationItem]) -> void:
+#	for decoration in decorations:
+#		decoration.decoration_set.connect(_on_decoration_set)
 
 #endregion
 
@@ -126,17 +128,16 @@ func _debug() -> void:
 	print_debug('Area Position: ', position)
 	print_debug('Hitbox Position: ', collision_shape.position)
 
-func _on_decoration_set(decoration : DecorationItem, area : DecorationDropOffArea) -> void:
-	print("decoration set: ", decoration, " for area: ", area.category_id)
-	if area != self:
-		return
-	print("decoration set for self")
+func handle_decoration_set(decoration : DecorationItem) -> void:
+	print("decoration set: ", decoration.name, " for area: ", name)
+
 	area_coziness = decoration.coziness
 	
 	if occupied:
-		connect_decoration_signals([item_container.load_decoration(placed_decoration_item.decoration_item_data)])
+		item_container.load_decoration(placed_decoration_item.decoration_item_data)
 		placed_decoration_item.queue_free()
-	update_coziness.emit(category_id, area_coziness)
+		#placed_decoration_item.handle_return()
+	update_coziness.emit(area_coziness)
 	placed_decoration_item = decoration
 	occupied = true
 	#print(decoration.global_position - camera.global_position)

@@ -4,7 +4,6 @@ class_name ItemContainer extends CenterContainer
 @export var inventory_position_marker : Marker2D;
 
 var modulate_tween : Tween
-var hiding : bool = false
 var loaded = false
 var items_data : Array[DecorationItemData] = []
 var coziness_values : Dictionary[DecorationItemData, int]
@@ -16,7 +15,7 @@ const DECORATION_ITEM = preload("uid://d2h7fa3itbfaj")
 
 @onready var h_box_container: HBoxContainer = %HBoxContainer
 
-signal decorations_loaded(category_id, decorations: Array[DecorationItem]);
+#signal decorations_loaded(category_id, decorations: Array[DecorationItem]);
 
 func add_item(decoration: DecorationItem) -> void:
 	var panel_container = PanelContainer.new()
@@ -37,46 +36,11 @@ func remove_item(decoration: DecorationItem) -> void:
 			break
 	
 func hide_ui() -> void:
-	hiding = true
-	#print_debug('Hiding UI, name: ', name)
 	
-	#if modulate_tween:
-	#	modulate_tween.kill()
-		
-	modulate_tween = create_tween()
-	
-	
-	modulate_tween.tween_property(
-		self, 'modulate:a',
-		0.0, 0.3
-	)
-	#print_debug(name, ' Hide_UI got this far')
-	await modulate_tween.finished
-	
-	self.visible = false
-	hiding = false
-	#print_debug(name, ' Hide Finished')
+	await toggle_ui_visibility(false)
 
 func show_ui() -> void:
-	#print_debug('Showing UI, hiding: ', hiding, ', name: ', name)
-	#if visible:
-	#	return
-		
-	#add_child(item_container)
-	if hiding:
-		modulate_tween.finished.emit()
-		modulate_tween.kill()
-		#await get_tree().create_timer(0.1).timeout
-		
-	visible = true
-	#print_debug(name, ' is Visible')
-	
-	modulate.a = 0.0
-	modulate_tween = create_tween()
-	modulate_tween.tween_property(
-		self, 'modulate:a',
-		1.0, 0.3
-	)
+	toggle_ui_visibility(true)
 	
 	if loaded:
 		return
@@ -85,6 +49,25 @@ func show_ui() -> void:
 		global_position = inventory_position_marker.global_position
 	load_decorations_data()
 
+func toggle_ui_visibility(toggle : bool) -> void:
+	if modulate_tween:
+		if modulate_tween.is_running():
+			modulate_tween.kill()
+			
+	if toggle:
+		visible = true
+		
+	modulate_tween = create_tween()
+	modulate_tween.tween_property(
+		self, 'modulate:a',
+		1.0 if toggle else 0.0,
+		0.3
+	)
+	
+	if not toggle:
+		await modulate_tween.finished
+		visible = false
+
 func load_decorations_data() -> void:
 	print(Inventory.itemsByCategory)
 	items_data.assign(Inventory.itemsByCategory[category_id])
@@ -92,7 +75,7 @@ func load_decorations_data() -> void:
 	for item in items_data:
 		all_decorations.append(load_decoration(item))
 	
-	decorations_loaded.emit(category_id, all_decorations)
+	#decorations_loaded.emit(category_id, all_decorations)
 	
 	loaded = true
 	
@@ -109,6 +92,7 @@ func load_decoration(item : DecorationItemData) -> DecorationItem:
 	new_decoration.decoration_set.connect(_on_decoration_set)
 	return new_decoration
 
-func _on_decoration_set(decoration: DecorationItem, _area : DecorationDropOffArea):
+func _on_decoration_set(decoration: DecorationItem, area : DecorationDropOffArea):
 	remove_item(decoration)
 	get_parent().add_child(decoration)
+	area.handle_decoration_set(decoration)

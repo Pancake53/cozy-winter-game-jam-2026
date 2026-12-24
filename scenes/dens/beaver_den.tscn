@@ -107,6 +107,7 @@ mouse_filter = 1
 visible = false
 layout_mode = 0
 scale = Vector2(1.2, 1.2)
+category_id = 4
 
 [node name="item_container_lighting" parent="UI" unique_id=2116358700 instance=ExtResource("11_x5e3s")]
 visible = false
@@ -120,6 +121,7 @@ theme_override_styles/panel = ExtResource("12_34ugk")
 visible = false
 layout_mode = 0
 scale = Vector2(1.2, 1.2)
+category_id = 1
 
 [node name="PanelContainer" parent="UI/item_container_furniture" index="0" unique_id=1445394954]
 theme_override_styles/panel = ExtResource("13_x6r0v")
@@ -128,6 +130,7 @@ theme_override_styles/panel = ExtResource("13_x6r0v")
 visible = false
 layout_mode = 0
 scale = Vector2(1.2, 1.2)
+category_id = 2
 
 [node name="PanelContainer" parent="UI/item_container_hangable" index="0" unique_id=1445394954]
 theme_override_styles/panel = ExtResource("14_p6nqd")
@@ -136,6 +139,7 @@ theme_override_styles/panel = ExtResource("14_p6nqd")
 visible = false
 layout_mode = 0
 scale = Vector2(1.2, 1.2)
+category_id = 3
 
 [node name="PanelContainer" parent="UI/item_container_bedding" index="0" unique_id=1445394954]
 theme_override_styles/panel = ExtResource("15_11a6r")

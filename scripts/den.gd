@@ -43,7 +43,6 @@ var coziness_dict : Dictionary[DecorationItem.Category, Array] = {}
 
 
 var coziness : int = 0
-
 signal on_level_complete(id: int)
 
 # Called when the node enters the scene tree for the first time.
@@ -66,13 +65,13 @@ func _ready() -> void:
 	if id == 1:
 		for area in areas:
 			print_debug('Area ID: ', area.area_id, ', Area Name: ', area.name)
-	
-	for category_id in item_containers:
+	#
+	for category_id in item_containers.keys():
 		var item_container = item_containers[category_id]
-		if !item_container.decorations_loaded.is_connected(_on_decorations_loaded):
-			item_container.decorations_loaded.connect(_on_decorations_loaded)
-			item_container.category_id = category_id
-			item_container.inventory_position_marker = inventory_position_marker
+		#if !item_container.decorations_loaded.is_connected(_on_decorations_loaded):
+		#	item_container.decorations_loaded.connect(_on_decorations_loaded)
+		item_container.category_id = category_id
+		item_container.inventory_position_marker = inventory_position_marker
 	
 
 func _input(event: InputEvent) -> void:
@@ -189,7 +188,6 @@ func level_complete() -> void:
 
 func on_area_selected(selected_area : DecorationDropOffArea) -> void:
 
-	
 	#print_debug("area selected: ", area.name)
 	for area in areas:
 		print_debug('Area ID: ', area.area_id, ', Area Name: ', area.name)
@@ -228,7 +226,7 @@ func _on_den_selecting_area_input_event(viewport: Node, event: InputEvent, shape
 		if event.is_action_pressed("mouse_left"):
 			enter_level()
 
-func _on_decorations_loaded(category: DecorationItem.Category, decorations: Array[DecorationItem]):
-	for area in areas:
-		if area.category_id == category:
-			area.connect_decoration_signals(decorations)
+#func _on_decorations_loaded(category: DecorationItem.Category, decorations: Array[DecorationItem]):
+#	for area in areas:
+#		if area.category_id == category:
+#			area.connect_decoration_signals(decorations)
