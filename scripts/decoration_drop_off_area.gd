@@ -134,8 +134,8 @@ func handle_decoration_set(decoration : DecorationItem) -> void:
 	area_coziness = decoration.coziness
 	
 	if occupied:
-		item_container.load_decoration(placed_decoration_item.decoration_item_data)
-		placed_decoration_item.queue_free()
+		item_container.add_item(placed_decoration_item)
+		placed_decoration_item.restore_inventory_state()
 		#placed_decoration_item.handle_return()
 	update_coziness.emit(area_coziness)
 	placed_decoration_item = decoration

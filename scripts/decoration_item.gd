@@ -147,12 +147,17 @@ func handle_return() -> void:
 	print_debug(
 		'handling return'
 	)
-	texture_rect.size = Vector2(64,64)
-	texture_rect.scale = inventory_scale
 	top_level = false
-	texture_rect.size = Vector2(64,64)
 	position = Vector2.ZERO
 	reparent(parent_container)
 	#print_debug("returned")
-	texture_rect.size = Vector2(64,64)
+	restore_inventory_state()
 	#texture_rect.scale = Vector2.ONE	
+
+func restore_inventory_state() -> void:
+	top_level = false
+	texture_rect.size = inventory_size
+	texture_rect.scale = inventory_scale
+	position = Vector2.ZERO
+	setted = false
+	
