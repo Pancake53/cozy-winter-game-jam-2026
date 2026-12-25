@@ -471,9 +471,11 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_5q0nq")
 [node name="CenterContainer" type="CenterContainer" parent="UI_Root/Credits" unique_id=533322290]
 layout_mode = 2
 size_flags_vertical = 0
+mouse_filter = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI_Root/Credits/CenterContainer" unique_id=2107399160]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="Team Leader" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=1149916268]
 layout_mode = 2
@@ -689,7 +691,7 @@ libraries/ = SubResource("AnimationLibrary_5q0nq")
 [node name="Camera2D" type="Camera2D" parent="Camera_Root" unique_id=931303835]
 top_level = true
 position = Vector2(-1466, 3480)
-zoom = Vector2(0.4, 0.4)
+zoom = Vector2(0.5, 0.5)
 editor_draw_limits = true
 
 [node name="PhantomCameraHost" type="Node" parent="Camera_Root/Camera2D" unique_id=297664963]
@@ -760,8 +762,6 @@ polygon = PackedVector2Array(812, 1645, 939, 1743, 1021, 1816, 1073, 1872, 1166,
 visible = false
 color = Color(0, 0, 0, 0.43529412)
 polygon = PackedVector2Array(-19, 2528, -862, 2297, -1932, 2190, -3011, 2330, -3059, 2270, -3167, 2222, -3486, 2187, -3926, 2231, -4241, 2311, -4404, 2580, -4455, 2902, -4461, 2973, -4445, 3041, -4388, 3110, -4090, 3207, -3738, 3236, -3341, 3228, -3114, 3163, -2948, 3071, -2912, 2956, -2919, 2752, -2928, 2598, -2932, 2582, -2588, 2507, -2186, 2463, -1771, 2449, -1120, 2480, -489, 2596, -206, 2692, -160, 2616, -118, 2558)
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=442091781]
 
 [connection signal="play_pressed" from="UI_Root/main_menu" to="." method="_on_main_menu_play_pressed"]
 

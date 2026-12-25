@@ -8,6 +8,7 @@ extends Area2D
 
 
 @export var marker : Marker2D
+@export var markers : Dictionary[DecorationItem.Subcategory, Marker2D] = {}
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 
 @export var item_container: ItemContainer 
@@ -41,6 +42,9 @@ func _ready() -> void:
 	
 	if items_data.size() == 0:
 		push_warning('No items data in drop off area')
+	
+	if not markers.has(DecorationItem.Subcategory.NONE):
+		markers[DecorationItem.Subcategory.NONE] = marker
 		
 	var full_opacity := glow_sprite.self_modulate.a
 	var tween = get_tree().create_tween().set_loops()
@@ -141,3 +145,7 @@ func handle_decoration_set(decoration : DecorationItem) -> void:
 	placed_decoration_item = decoration
 	occupied = true
 	#print(decoration.global_position - camera.global_position)
+
+func get_marker(decoration_data : DecorationItemData):
+	return markers.get(decoration_data.subcategory_id, marker)
+		

@@ -19,6 +19,7 @@ var inventory_scale : Vector2
 var sfx : AudioManager.SFX
 
 enum Category {LIGHTING, FURNITURE, WALL_HANGABLES, BEDDING, WEARABLES}
+enum Subcategory {NONE, COVER, HAT, WALL_LIGHT, FLOOR_LIGHT}
 
 enum DefaultComfiness {LIKED=60, NEUTRAL=10, DISLIKED=-40}
 
@@ -134,12 +135,20 @@ func handle_drop_off(area : DecorationDropOffArea) -> void:
 	AudioManager.play_sfx(sfx, .2)
 	top_level = false
 	# Put at the decorations intendet spot
-	var final_position := current_area.marker.global_position + decoration_item_data.offset
+	var marker : Marker2D = current_area.get_marker(decoration_item_data)
+	
+	var final_position := marker.global_position + decoration_item_data.offset
+	
+	var final_scale := texture_rect.scale * marker.scale
+	print_debug("curr scale, marker scale, final scale: ", texture_rect.scale, marker.scale, final_scale)
+	var final_rotation := marker.global_rotation
 	# Emit self to remove from the UI
 	#print_debug("dropped off")
 	setted = true
 	decoration_set.emit(self, area)
 	global_position = final_position
+	texture_rect.scale = final_scale
+	rotation = final_rotation
 	#get_tree().current_scene.get_node("/root/main/SoundPlayer").play(0)
 	
 
