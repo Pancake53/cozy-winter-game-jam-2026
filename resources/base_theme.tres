@@ -22,6 +22,16 @@ region_rect = Rect2(243.77927, 12.968277, 1535.4958, 656.21704)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1j1hj"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fc3xe"]
+content_margin_top = 20.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_bottom = 2
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p0531"]
+content_margin_top = 30.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_trhpt"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5bt3k"]
@@ -40,6 +50,12 @@ Button/styles/focus = SubResource("StyleBoxEmpty_f8kr5")
 Button/styles/hover = SubResource("StyleBoxEmpty_5jstl")
 Button/styles/normal = SubResource("StyleBoxEmpty_iou3v")
 Button/styles/pressed = SubResource("StyleBoxEmpty_1j1hj")
+HeaderMedium/font_sizes/font_size = 24
+HeaderSmall/font_sizes/font_size = 20
+HeaderSmall/styles/normal = SubResource("StyleBoxFlat_fc3xe")
+HeaderVerySmall/base_type = &"Label"
+HeaderVerySmall/font_sizes/font_size = 16
+HeaderVerySmall/styles/normal = SubResource("StyleBoxFlat_p0531")
 Label/constants/outline_size = 4
 Label/font_sizes/font_size = 24
 MarginContainer/constants/margin_bottom = 16
