@@ -34,11 +34,6 @@
 [ext_resource type="Script" uid="uid://cu55puqybexco" path="res://scripts/outro.gd" id="28_yq6so"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="29_fv21b"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5q0nq"]
-bg_color = Color(0, 0, 0, 0.1882353)
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kgst1"]
-
 [sub_resource type="Animation" id="Animation_tel4y"]
 length = 0.001
 tracks/0/type = "value"
@@ -51,7 +46,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1364, 3093)]
+"values": [Vector2(947, 2902)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -68,30 +63,30 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_qkpxi"]
 resource_name = "overview_camera_movement"
-length = 9.066667
+length = 9.766666
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:zoom")
+tracks/0/path = NodePath(".:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.1, 1.6500001, 2.783333, 4, 5.0666666, 6, 7.566665, 8.966666),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 2.5999994, 4.0033545, 5.4666667, 7.0666666, 9.616666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0.18, 0.18), Vector2(0.18, 0.18), Vector2(0.15, 0.15), Vector2(0.12, 0.12), Vector2(0.12, 0.12), Vector2(0.15, 0.15), Vector2(0.18, 0.18), Vector2(0.18, 0.18)]
+"values": [Vector2(947, 2902), Vector2(1200, 969), Vector2(1500, -309), Vector2(1500, -309), Vector2(1000, 969), Vector2(1364, 3093)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath(".:position")
+tracks/1/path = NodePath(".:zoom")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.1, 2.5999994, 4.0033545, 5.133333, 6.2000003, 8.916665),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 2.1666667, 3.1666667, 4, 5.1666665, 6.700001, 8.266666, 9.666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(1364, 3093), Vector2(1731, 969), Vector2(1774, -309), Vector2(1774, -309), Vector2(1731, 969), Vector2(1364, 3093)]
+"values": [Vector2(0.18, 0.18), Vector2(0.18, 0.18), Vector2(0.15, 0.15), Vector2(0.12, 0.12), Vector2(0.12, 0.12), Vector2(0.15, 0.15), Vector2(0.18, 0.18), Vector2(0.18, 0.18)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_5q0nq"]
@@ -129,34 +124,10 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(0.5, 0.5)]
 }
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("../UI_Root/Credits:modulate")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("../UI_Root/Credits:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
-}
 
 [sub_resource type="Animation" id="Animation_yq6so"]
 resource_name = "outro"
-length = 46.0
+length = 23.9
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -180,30 +151,6 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(0.4, 0.4), Vector2(0.18, 0.18), Vector2(0.15536791, 0.15536791), Vector2(0.15536791, 0.15536791), Vector2(0.15536791, 0.15536791), Vector2(0.15536791, 0.15536791), Vector2(0.15536791, 0.15536791), Vector2(0.15, 0.15), Vector2(0.13, 0.13), Vector2(0.14, 0.14), Vector2(0.14, 0.14), Vector2(0.14, 0.14), Vector2(0.11, 0.11), Vector2(0.11, 0.11), Vector2(0.1, 0.1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("../UI_Root/Credits:modulate")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(26.079998, 29, 43.033333, 45.63333),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("../UI_Root/Credits:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(29, 43),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(0, -1340)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fv21b"]
@@ -316,7 +263,6 @@ position = Vector2(-621.3334, 427.3333)
 rect = Rect2(-10, -10, 1300, 350)
 
 [node name="8Foreground" type="Sprite2D" parent="Background_Root" unique_id=203239535]
-visible = false
 texture = ExtResource("12_5q0nq")
 metadata/_edit_lock_ = true
 
@@ -367,7 +313,7 @@ texture = ExtResource("2_choun")
 
 [node name="Den_Root" type="Node2D" parent="." unique_id=1657376180]
 unique_name_in_owner = true
-position = Vector2(-1478, 1959)
+position = Vector2(-1846, 2059)
 
 [node name="den" parent="Den_Root" unique_id=1721823605 instance=ExtResource("3_tipki")]
 unique_name_in_owner = true
@@ -452,211 +398,7 @@ texture = ExtResource("19_vxglm")
 polygon = PackedVector2Array(742.8568, 721.6323, 1066.122, 718.367, 1248.9791, 1048.163, 1000.8158, 1054.6936, 674.2853, 809.7956)
 uv = PackedVector2Array(742.8568, 721.6323, 1066.122, 718.367, 1248.9791, 1048.163, 1000.8158, 1054.6936, 674.2853, 809.7956)
 
-[node name="Den_Root2" type="Node2D" parent="." unique_id=2081776487]
-unique_name_in_owner = true
-position = Vector2(26, 4693)
-
 [node name="UI_Root" type="CanvasLayer" parent="." unique_id=428984130]
-
-[node name="Credits" type="PanelContainer" parent="UI_Root" unique_id=2125442223]
-modulate = Color(1, 1, 1, 0)
-z_index = -1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 2000.0
-grow_horizontal = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_5q0nq")
-
-[node name="CenterContainer" type="CenterContainer" parent="UI_Root/Credits" unique_id=533322290]
-layout_mode = 2
-size_flags_vertical = 0
-mouse_filter = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="UI_Root/Credits/CenterContainer" unique_id=2107399160]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Team Leader" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=1149916268]
-layout_mode = 2
-theme_type_variation = &"HeaderSmall"
-text = "Team Leader"
-horizontal_alignment = 1
-
-[node name="Team Leader2" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=190937786]
-layout_mode = 2
-theme_type_variation = &"HeaderMedium"
-text = "Laura Bonacina"
-horizontal_alignment = 1
-
-[node name="Art" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=1389789864]
-layout_mode = 2
-theme_type_variation = &"HeaderSmall"
-text = "Art"
-horizontal_alignment = 1
-
-[node name="Background Design" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=1682712838]
-layout_mode = 2
-theme_type_variation = &"HeaderVerySmall"
-theme_override_styles/normal = SubResource("StyleBoxEmpty_kgst1")
-text = "Background Design"
-horizontal_alignment = 1
-
-[node name="Background Design2" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=1225304491]
-layout_mode = 2
-theme_type_variation = &"HeaderMedium"
-text = "Daythime"
-horizontal_alignment = 1
-
-[node name="Background Design3" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=322678623]
-layout_mode = 2
-theme_type_variation = &"HeaderMedium"
-text = "Victoria T"
-horizontal_alignment = 1
-
-[node name="Decoration Assets" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=1314592378]
-layout_mode = 2
-theme_type_variation = &"HeaderVerySmall"
-text = "Decoration Assets"
-horizontal_alignment = 1
-
-[node name="Decoration Assets2" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=1090568982]
-layout_mode = 2
-theme_type_variation = &"HeaderMedium"
-text = "Victoria T"
-horizontal_alignment = 1
-
-[node name="Decoration Assets3" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=2011117987]
-layout_mode = 2
-theme_type_variation = &"HeaderMedium"
-text = "LilyArtio"
-horizontal_alignment = 1
-
-[node name="Animal Design" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=1720028096]
-layout_mode = 2
-theme_type_variation = &"HeaderVerySmall"
-text = "Animal Design"
-horizontal_alignment = 1
-
-[node name="Animal Design2" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=1355747744]
-layout_mode = 2
-theme_type_variation = &"HeaderMedium"
-text = "LilyArtio"
-horizontal_alignment = 1
-
-[node name="Animal Design3" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=1144534671]
-layout_mode = 2
-theme_type_variation = &"HeaderMedium"
-text = "Daythime"
-horizontal_alignment = 1
-
-[node name="UI and Menu Graphics" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=2095525723]
-layout_mode = 2
-theme_type_variation = &"HeaderVerySmall"
-text = "UI and Menu Graphics"
-horizontal_alignment = 1
-
-[node name="UI and Menu Graphics2" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=1130113241]
-layout_mode = 2
-theme_type_variation = &"HeaderMedium"
-text = "Laura Bonacina"
-horizontal_alignment = 1
-
-[node name="Writing" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=2108925932]
-layout_mode = 2
-theme_type_variation = &"HeaderSmall"
-text = "Writing"
-horizontal_alignment = 1
-
-[node name="Writing2" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=1417402479]
-layout_mode = 2
-theme_type_variation = &"HeaderMedium"
-text = "Zach Donato"
-horizontal_alignment = 1
-
-[node name="Writing3" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=2129474883]
-layout_mode = 2
-theme_type_variation = &"HeaderMedium"
-text = "Laura Bonacina"
-horizontal_alignment = 1
-
-[node name="Music" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=487122796]
-layout_mode = 2
-theme_type_variation = &"HeaderSmall"
-text = "Music"
-horizontal_alignment = 1
-
-[node name="Music2" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=1011278971]
-layout_mode = 2
-theme_type_variation = &"HeaderMedium"
-text = "7withoutthe11 aka Saxlaude"
-horizontal_alignment = 1
-
-[node name="Music3" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=217956845]
-layout_mode = 2
-theme_type_variation = &"HeaderMedium"
-text = "Zach Donato"
-horizontal_alignment = 1
-
-[node name="SFX" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=1251910944]
-layout_mode = 2
-theme_type_variation = &"HeaderSmall"
-text = "SFX"
-horizontal_alignment = 1
-
-[node name="SFX2" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=387981941]
-layout_mode = 2
-theme_type_variation = &"HeaderMedium"
-text = "7withoutthe11 aka Saxlaude"
-horizontal_alignment = 1
-
-[node name="Programming" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=1005150140]
-layout_mode = 2
-theme_type_variation = &"HeaderSmall"
-text = "Programming"
-horizontal_alignment = 1
-
-[node name="Programming2" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=507546891]
-layout_mode = 2
-theme_type_variation = &"HeaderMedium"
-text = "Nikolai S"
-horizontal_alignment = 1
-
-[node name="Programming3" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=724115095]
-layout_mode = 2
-theme_type_variation = &"HeaderMedium"
-text = "Fabio Sungurlian"
-horizontal_alignment = 1
-
-[node name="Programming4" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=972249484]
-layout_mode = 2
-theme_type_variation = &"HeaderMedium"
-text = "DaCoderKid"
-horizontal_alignment = 1
-
-[node name="Playtesting" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=158606081]
-layout_mode = 2
-theme_type_variation = &"HeaderSmall"
-text = "Playtesting"
-horizontal_alignment = 1
-
-[node name="Playtesting2" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=1508838146]
-layout_mode = 2
-theme_type_variation = &"HeaderMedium"
-text = "Nicholas Moreira"
-horizontal_alignment = 1
-
-[node name="Fonts Used" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=1707166912]
-layout_mode = 2
-theme_type_variation = &"HeaderSmall"
-text = "Fonts Used"
-horizontal_alignment = 1
-
-[node name="Fonts Used2" type="Label" parent="UI_Root/Credits/CenterContainer/VBoxContainer" unique_id=629803328]
-layout_mode = 2
-theme_type_variation = &"HeaderMedium"
-text = "Sniglet by Haley Fiege Baltime by Khurasanstudio"
-horizontal_alignment = 1
 
 [node name="main_menu" parent="UI_Root" unique_id=13034614 instance=ExtResource("2_jyhfs")]
 unique_name_in_owner = true
@@ -677,7 +419,7 @@ metadata/_edit_lock_ = true
 
 [node name="overview_camera" type="Node2D" parent="Camera_Root" unique_id=1196527101]
 unique_name_in_owner = true
-position = Vector2(1364, 3093)
+position = Vector2(947, 2902)
 script = ExtResource("5_tefeu")
 zoom = Vector2(0.18, 0.18)
 tween_resource = ExtResource("8_tipki")

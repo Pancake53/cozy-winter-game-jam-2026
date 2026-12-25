@@ -151,7 +151,7 @@ category_id = 1
 marker = NodePath("Marker2D2")
 
 [node name="Marker2D2" type="Marker2D" parent="drop_off_area_root/Furniture" unique_id=2087268928]
-position = Vector2(-35.92411, -20.85842)
+position = Vector2(-35.92411, -31.287636)
 
 [node name="Furniture2" parent="drop_off_area_root" unique_id=1688979393 node_paths=PackedStringArray("marker") instance=ExtResource("17_0buuf")]
 position = Vector2(-75.99997, 175)
@@ -171,23 +171,42 @@ marker = NodePath("Marker2D2")
 [node name="Marker2D2" type="Marker2D" parent="drop_off_area_root/Hangable" unique_id=286923613]
 position = Vector2(-35.92411, -20.85842)
 
-[node name="Lighting" parent="drop_off_area_root" unique_id=262672455 node_paths=PackedStringArray("marker") instance=ExtResource("17_0buuf")]
+[node name="Lighting" parent="drop_off_area_root" unique_id=262672455 node_paths=PackedStringArray("marker", "markers") instance=ExtResource("17_0buuf")]
 position = Vector2(257.00003, -136)
 scale = Vector2(2.922828, 2.684767)
-marker = NodePath("Marker2D2")
+marker = NodePath("Wall")
+markers = {
+3: NodePath("Wall"),
+4: NodePath("Floor")
+}
 
-[node name="Marker2D2" type="Marker2D" parent="drop_off_area_root/Lighting" unique_id=448930461]
-position = Vector2(-35.92411, -20.85842)
+[node name="Wall" type="Marker2D" parent="drop_off_area_root/Lighting" unique_id=448930461]
+position = Vector2(-51.320168, -50.28369)
 
-[node name="Wearable" parent="drop_off_area_root" unique_id=299109438 node_paths=PackedStringArray("marker") instance=ExtResource("17_0buuf")]
+[node name="Floor" type="Marker2D" parent="drop_off_area_root/Lighting" unique_id=312287604]
+position = Vector2(-59.873528, 131.85501)
+scale = Vector2(0.8, 0.8)
+
+[node name="Wearable" parent="drop_off_area_root" unique_id=299109438 node_paths=PackedStringArray("marker", "markers") instance=ExtResource("17_0buuf")]
 z_index = 0
 position = Vector2(-412, 215)
 scale = Vector2(3.6695657, 1.6246353)
 category_id = 4
-marker = NodePath("Marker2D2")
+marker = NodePath("Hat")
+markers = {
+1: NodePath("Cover"),
+2: NodePath("Hat")
+}
 
-[node name="Marker2D2" type="Marker2D" parent="drop_off_area_root/Wearable" unique_id=221507543]
-position = Vector2(21.52843, -35.700317)
+[node name="Hat" type="Marker2D" parent="drop_off_area_root/Wearable" unique_id=221507543]
+position = Vector2(24.526062, -68.938545)
+rotation = 0.8883726
+scale = Vector2(1.8, 1.8)
+
+[node name="Cover" type="Marker2D" parent="drop_off_area_root/Wearable" unique_id=316463858]
+position = Vector2(-81.20852, -78.78691)
+rotation = -0.3944444
+scale = Vector2(2, 2)
 
 [node name="Bedding" parent="drop_off_area_root" unique_id=1241604086 node_paths=PackedStringArray("marker") instance=ExtResource("17_0buuf")]
 z_index = 0
@@ -197,7 +216,7 @@ category_id = 3
 marker = NodePath("Marker2D2")
 
 [node name="Marker2D2" type="Marker2D" parent="drop_off_area_root/Bedding" unique_id=312002270]
-position = Vector2(-36.847633, 4.410898)
+position = Vector2(-36.535366, 11.1569805)
 
 [node name="InventoryPosition" type="Marker2D" parent="." unique_id=1745850769]
 position = Vector2(0, 500)

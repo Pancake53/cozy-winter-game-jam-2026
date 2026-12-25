@@ -172,23 +172,42 @@ marker = NodePath("Marker2D2")
 [node name="Marker2D2" type="Marker2D" parent="drop_off_area_root/Hangable" unique_id=286923613]
 position = Vector2(-35.92411, -20.85842)
 
-[node name="Lighting" parent="drop_off_area_root" unique_id=262672455 node_paths=PackedStringArray("marker") instance=ExtResource("17_goop2")]
+[node name="Lighting" parent="drop_off_area_root" unique_id=262672455 node_paths=PackedStringArray("marker", "markers") instance=ExtResource("17_goop2")]
 position = Vector2(257.00003, -136)
 scale = Vector2(2.922828, 2.684767)
-marker = NodePath("Marker2D2")
+marker = NodePath("Wall")
+markers = {
+3: NodePath("Wall"),
+4: NodePath("Floor")
+}
 
-[node name="Marker2D2" type="Marker2D" parent="drop_off_area_root/Lighting" unique_id=448930461]
-position = Vector2(-35.92411, -20.85842)
+[node name="Wall" type="Marker2D" parent="drop_off_area_root/Lighting" unique_id=448930461]
+position = Vector2(-64.32128, -55.870766)
 
-[node name="Wearable" parent="drop_off_area_root" unique_id=299109438 node_paths=PackedStringArray("marker") instance=ExtResource("17_goop2")]
+[node name="Floor" type="Marker2D" parent="drop_off_area_root/Lighting" unique_id=2091413576]
+position = Vector2(-63.637, 135.57973)
+scale = Vector2(0.8, 0.8)
+
+[node name="Wearable" parent="drop_off_area_root" unique_id=299109438 node_paths=PackedStringArray("marker", "markers") instance=ExtResource("17_goop2")]
 z_index = 0
 position = Vector2(-380, 104)
 scale = Vector2(6.777, 3)
 category_id = 4
-marker = NodePath("Marker2D2")
+marker = NodePath("Hat")
+markers = {
+1: NodePath("Cover"),
+2: NodePath("Hat")
+}
 
-[node name="Marker2D2" type="Marker2D" parent="drop_off_area_root/Wearable" unique_id=221507543]
-position = Vector2(14.460675, 3.3333335)
+[node name="Hat" type="Marker2D" parent="drop_off_area_root/Wearable" unique_id=221507543]
+position = Vector2(14.018002, -7.333334)
+rotation = -0.1972222
+scale = Vector2(2, 2)
+
+[node name="Cover" type="Marker2D" parent="drop_off_area_root/Wearable" unique_id=418705555]
+position = Vector2(-53.71108, -18)
+rotation = -0.2268928
+scale = Vector2(2.8, 2.8)
 
 [node name="Bedding" parent="drop_off_area_root" unique_id=1241604086 node_paths=PackedStringArray("marker") instance=ExtResource("17_goop2")]
 z_index = 0

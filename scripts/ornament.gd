@@ -9,6 +9,10 @@ func _ready() -> void:
 			notifier.screen_entered.connect(_on_visible)
 
 func _on_visible() -> void:
-	if  self_modulate.a == 0:
+	if self_modulate.a == 0:
+		self_modulate.r = 0.85
+		self_modulate.g = 0.85
+		
+		
 		var tween := get_tree().create_tween()
 		tween.tween_property(self, "self_modulate:a", 1.0, transition_duration).set_delay(1.5)

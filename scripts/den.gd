@@ -179,7 +179,17 @@ func exit_level() -> void:
 
 func level_complete() -> void:
 	for area in areas:
-		area.hide_ui()
+		area.unselect()
+	
+	# Hide slowly bar
+	var tween := create_tween()
+	tween.tween_property(
+		progress_container, 'modulate:a',
+		0.0, 15.0
+	).set_ease(Tween.EASE_IN)
+	
+	AudioManager.play_sfx(AudioManager.SFX.SNOWCLICK, 0.15)
+	
 	await animal.react(Animal.Reaction.OUTRO)
 	on_level_complete.emit(id)
 
@@ -206,6 +216,7 @@ func on_update_coziness(area_coziness : int) -> void:
 	coziness = sum
 	progress_container.update_progress(maxi(0, mini(coziness, 100)))
 	if area_coziness == 60:
+		AudioManager.play_sfx(AudioManager.SFX.SNOWCLICK, 0.1)
 		animal.react(Animal.Reaction.POSITIVE)
 	elif area_coziness == -60:
 		animal.react(Animal.Reaction.NEGATIVE)

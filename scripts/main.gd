@@ -93,7 +93,9 @@ func _on_main_menu_play_pressed() -> void:
 ## moves to overview and after that to the next level
 func _on_level_complete(id : int) -> void:
 	current_state = id + 1 as STATE
+	
 	handle_state_change()
+	
 
 #endregion
 
