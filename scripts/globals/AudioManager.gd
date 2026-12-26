@@ -37,7 +37,7 @@ var sfx_base_volume : float
 func play_music(track : AudioStream, play_value : float = 0.0) -> void:
 	
 	if music_player.playing:
-		var tween = create_tween()
+		var tween = get_tree().create_tween()
 		tween.tween_property(
 			music_player, "volume_db", 
 			-80.0, 2.0
