@@ -47,7 +47,7 @@ func _on_play_pressed() -> void:
 
 
 func _on_play_mouse_entered() -> void:
-	print("play mouse entered")
+	print_debug("play mouse entered")
 	if play_tween != null:
 		play_tween.stop()
 	play_tween = get_tree().create_tween()

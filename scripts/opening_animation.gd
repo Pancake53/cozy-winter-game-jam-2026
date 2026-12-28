@@ -69,7 +69,7 @@ func camera_down() -> void:
 	await AP.animation_finished
 	animation_has_finished = true
 	
-	print("finished opening animation")
+	print_debug("finished opening animation")
 	
 	opening_animation_finished.emit()
 	visible = false
@@ -84,5 +84,5 @@ func skip_animation() -> void:
 
 
 func _on_visibility_changed() -> void:
-	print("opening animation visibility changed to: ", visible)
+	print_debug("opening animation visibility changed to: ", visible)
 	

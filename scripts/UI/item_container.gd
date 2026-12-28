@@ -27,7 +27,6 @@ func add_item(decoration: DecorationItem) -> void:
 func remove_item(decoration: DecorationItem) -> void:
 	for panel_container in h_box_container.get_children():
 		if panel_container.get_child(0) == decoration:
-			#print_debug("decoration removed")
 			panel_container.remove_child(decoration)
 			panel_container.queue_free()
 			break
@@ -69,7 +68,6 @@ func toggle_ui_visibility(toggle : bool) -> void:
 		visible = false
 
 func load_decorations_data() -> void:
-	print(Inventory.itemsByCategory)
 	items_data.assign(Inventory.itemsByCategory[category_id])
 	var all_decorations : Array[DecorationItem]
 	for item in items_data:
@@ -80,7 +78,6 @@ func load_decorations_data() -> void:
 	loaded = true
 	
 func load_decoration(item : DecorationItemData) -> DecorationItem:
-	#print("loading item")
 	var new_decoration : DecorationItem = DECORATION_ITEM.instantiate()
 	new_decoration.decoration_item_data = item
 	if coziness_values.has(item):

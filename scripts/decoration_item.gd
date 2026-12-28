@@ -28,15 +28,18 @@ func _ready() -> void:
 
 func load_data() -> void:
 	if decoration_item_data:
-		#print("new item")
+		#print_debug("new item")
 		category_id = decoration_item_data.category_id
 		texture_rect.texture = decoration_item_data.texture
 		sfx = decoration_item_data.sfx
 		match category_id:
 			DecorationItem.Category.WEARABLES:
 				z_index = 300
-		#print(decoration_item_data.size_multiplier)
-		#print(scale)
+			DecorationItem.Category.BEDDING:	
+				custom_minimum_size.x *= 2
+				texture_rect.custom_minimum_size.x *= 2
+		#print_debug(decoration_item_data.size_multiplier)
+		#print_debug(scale)
 
 		
 func _gui_input(event: InputEvent) -> void:
@@ -51,7 +54,7 @@ func _gui_input(event: InputEvent) -> void:
 			inventory_size = texture_rect.size
 			inventory_scale = texture_rect.scale
 			selected = true
-			#print(global_position)
+			#print_debug(global_position)
 			parent_container = get_parent()
 			var global_position_temp = global_position
 			top_level = true
@@ -82,12 +85,12 @@ func _input(event) -> void:
 ## Reach to mouse events / when mouse on area2d
 #func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 #	pass
-#	# print('area 2d event: ', event)
+#	# print_debug('area 2d event: ', event)
 #	# if event.is_action_pressed("mouse_left"):
 #	# 	selected = true
 #	# if event.is_action_released("mouse_left"):
 #	# 	selected = false
-#	# 	print(current_area)
+#	# 	print_debug(current_area)
 #	# 	if current_area:
 #	# 		handle_drop_off()
 #		

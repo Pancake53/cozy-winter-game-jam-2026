@@ -101,7 +101,7 @@ func _on_level_complete(id : int) -> void:
 
 func _input(event: InputEvent) -> void:
 	if !opening_animation.animation_has_finished and event.is_action_pressed("start_game_shortcut"):
-		print("starting game directly")
+		print_debug("starting game directly")
 		DialogueManager.skip_all()
 		SubtitleManager.skip_all()
 		#await get_tree().create_timer(1.0).timeout

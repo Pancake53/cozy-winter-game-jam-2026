@@ -2084,12 +2084,12 @@ func _check_draw_gizmo() -> void:
 #
 	#unprojected_position = unprojected_position - visible_rect_size / 2
 	#if camera_aspect == Camera3D.KeepAspect.KEEP_HEIGHT:
-##	print("Landscape View")
+##	print_debug("Landscape View")
 		#var aspect_ratio_scale: float = viewport_width / viewport_height
 		#unprojected_position.x = (unprojected_position.x / aspect_ratio_scale + 1) / 2
 		#unprojected_position.y = (unprojected_position.y + 1) / 2
 	#else:
-##	print("Portrait View")
+##	print_debug("Portrait View")
 		#var aspect_ratio_scale: float = viewport_height / viewport_width
 		#unprojected_position.x = (unprojected_position.x + 1) / 2
 		#unprojected_position.y = (unprojected_position.y / aspect_ratio_scale + 1) / 2

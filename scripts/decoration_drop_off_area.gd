@@ -92,7 +92,7 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 		handle_selection()
 
 func handle_selection() -> void:
-	#print('--- ---- --- ---- --- --- ---')
+	#print_debug('--- ---- --- ---- --- --- ---')
 	#print_debug('Handling Selection in ', name, ', previous selected: ', selected)
 	if !selected:
 		area_selected.emit(self)
@@ -133,7 +133,7 @@ func _debug() -> void:
 	print_debug('Hitbox Position: ', collision_shape.position)
 
 func handle_decoration_set(decoration : DecorationItem) -> void:
-	print("decoration set: ", decoration.name, " for area: ", name)
+	print_debug("decoration set: ", decoration.name, " for area: ", name)
 
 	area_coziness = decoration.coziness
 	
@@ -144,7 +144,7 @@ func handle_decoration_set(decoration : DecorationItem) -> void:
 	update_coziness.emit(area_coziness)
 	placed_decoration_item = decoration
 	occupied = true
-	#print(decoration.global_position - camera.global_position)
+	#print_debug(decoration.global_position - camera.global_position)
 
 func get_marker(decoration_data : DecorationItemData):
 	return markers.get(decoration_data.subcategory_id, marker)

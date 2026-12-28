@@ -16,11 +16,11 @@ noise = SubResource("FastNoiseLite_5bt3k")
 process_priority = -1
 z_index = 200
 z_as_relative = false
-custom_minimum_size = Vector2(64, 64)
+custom_minimum_size = Vector2(72, 72)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 64.0
-offset_bottom = 64.0
+offset_right = 80.0
+offset_bottom = 80.0
 mouse_filter = 1
 script = ExtResource("1_5bt3k")
 texture_rect = NodePath("Decoration Item")
@@ -33,7 +33,7 @@ position = Vector2(-47, -46)
 shape = SubResource("RectangleShape2D_5mqdd")
 
 [node name="Decoration Item" type="TextureRect" parent="." unique_id=1658540841]
-custom_minimum_size = Vector2(64, 64)
+custom_minimum_size = Vector2(72, 72)
 propagate_maximum_size = true
 layout_mode = 1
 offset_right = 64.0

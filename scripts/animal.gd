@@ -75,7 +75,7 @@ func play_speak_animation(text_string : String) -> void:
 			#print_debug('Breaking, not current dialogue')
 			break
 		#if reaction == last_reaction:
-		#	print('Reaction: ', reaction, '  Last reaction: ', last_reaction)
+		#	print_debug('Reaction: ', reaction, '  Last reaction: ', last_reaction)
 		#	print_debug('Breaking, not current reaction')
 		#	break
 		if len(word) >= word_len_for_animation:

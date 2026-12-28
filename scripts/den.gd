@@ -189,7 +189,7 @@ func level_complete() -> void:
 	).set_ease(Tween.EASE_IN)
 	
 	AudioManager.play_sfx(AudioManager.SFX.SNOWCLICK, 0.15)
-	
+		
 	await animal.react(Animal.Reaction.OUTRO)
 	on_level_complete.emit(id)
 
