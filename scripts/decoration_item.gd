@@ -135,7 +135,7 @@ func _on_area_2d_area_exited(area: Area2D) -> void:
 #endregion
 
 func handle_drop_off(area : DecorationDropOffArea) -> void:
-	AudioManager.play_sfx(sfx, .2)
+	AudioManager.play_sfx(sfx, 1.0)
 	top_level = false
 	# Put at the decorations intendet spot
 	var marker : Marker2D = current_area.get_marker(decoration_item_data)

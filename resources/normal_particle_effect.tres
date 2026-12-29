@@ -1,0 +1,28 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://dgpaawspb27h1"]
+
+[sub_resource type="Curve" id="Curve_g8ely"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.92718446, 0), -2.5705678, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_656ug"]
+curve = SubResource("Curve_g8ely")
+
+[resource]
+lifetime_randomness = 0.1
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 130.0
+initial_velocity_min = 50.0
+initial_velocity_max = 70.0
+gravity = Vector3(0, 25, 0)
+linear_accel_min = -9.140002
+linear_accel_max = -9.140002
+radial_accel_min = -9.140002
+radial_accel_max = -9.140002
+damping_min = 12.000001
+damping_max = 15.000001
+scale_min = 0.9
+scale_max = 1.1
+alpha_curve = SubResource("CurveTexture_656ug")
+hue_variation_min = -0.010000022
+hue_variation_max = 0.009999977

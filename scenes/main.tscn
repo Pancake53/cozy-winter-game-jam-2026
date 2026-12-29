@@ -335,7 +335,7 @@ metadata/_edit_lock_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Background_Root" unique_id=988033902]
 z_index = -100
-position = Vector2(13.999999, 4680)
+position = Vector2(182.33334, 4187.5)
 scale = Vector2(3.2, 3.2)
 texture = ExtResource("2_choun")
 

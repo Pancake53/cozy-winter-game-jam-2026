@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://p38iip0dnryb"]
 
 [ext_resource type="Script" uid="uid://t4n75ep54cej" path="res://scripts/decoration_drop_off_area.gd" id="1_g8ely"]
+[ext_resource type="Material" uid="uid://dgpaawspb27h1" path="res://resources/normal_particle_effect.tres" id="2_656ug"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_656ug"]
 size = Vector2(72, 72)
@@ -15,9 +16,50 @@ fill = 1
 fill_from = Vector2(0.5, 0.508547)
 fill_to = Vector2(1, 0.4957265)
 
+[sub_resource type="Gradient" id="Gradient_656ug"]
+offsets = PackedFloat32Array(0, 0.2744186, 0.38139534, 0.910299)
+colors = PackedColorArray(0.9529412, 1, 1, 1, 0.9529412, 1, 1, 1, 1, 1, 0.79607844, 0, 1, 1, 0.79607844, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g8ely"]
+gradient = SubResource("Gradient_656ug")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_wnl5p"]
+offsets = PackedFloat32Array(0, 0.20465116, 0.9953488)
+colors = PackedColorArray(0.9529412, 0.60784316, 0.43137255, 1, 0.9529412, 0.7607843, 0.43137255, 1, 0.9529412, 1, 0.81960785, 0.63529414)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_656ug"]
+gradient = SubResource("Gradient_wnl5p")
+width = 1
+height = 32
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_656ug"]
+lifetime_randomness = 0.73
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 130.263
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 50, 0)
+damping_min = 25.000002
+damping_max = 75.0
+hue_variation_min = -0.010000022
+hue_variation_max = 0.009999977
+
 [node name="DecorationDropOffArea" type="Area2D" unique_id=2109618703]
 z_index = 100
 script = ExtResource("1_g8ely")
+effect_colours = Dictionary[int, Color]({
+0: Color(0.19157901, 0.19205463, 0.17909944, 1),
+1: Color(1.034751, 0.956428, 0.791306, 1),
+2: Color(0.78039217, 0.49803922, 0, 1)
+})
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1600917461]
 shape = SubResource("RectangleShape2D_656ug")
@@ -27,5 +69,32 @@ self_modulate = Color(1, 1, 1, 0.5019608)
 position = Vector2(1.9073486e-06, 1.9073486e-06)
 scale = Vector2(1.125, 1.125)
 texture = SubResource("GradientTexture2D_3ml5n")
+
+[node name="normal" type="GPUParticles2D" parent="." unique_id=861112622]
+unique_name_in_owner = true
+emitting = false
+texture = SubResource("GradientTexture2D_g8ely")
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+randomness = 0.06
+use_fixed_seed = true
+seed = 2617215590
+process_material = ExtResource("2_656ug")
+
+[node name="perfect" type="GPUParticles2D" parent="." unique_id=1489759016]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.84705883)
+emitting = false
+amount = 32
+texture = SubResource("GradientTexture2D_656ug")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+randomness = 0.06
+use_fixed_seed = true
+seed = 2617215590
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_656ug")
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]

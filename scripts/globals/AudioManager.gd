@@ -8,7 +8,7 @@ const GROUND_SFX = preload("uid://btlb0q4hxuo2f")
 const SNOWCLICK_SFX = preload("uid://uoyrqm7sv5jm")
 const WIND_SFX = preload("uid://irft4ndfm67h")
 
-enum SFX {CLICK, CLOTH, CONFUSED, GLASS, GROUND, SNOWCLICK, WIND}
+enum SFX {CLICK, CLOTH, CONFUSED, GLASS, GROUND, SNOWCLICK, WIND, FAIL}
 
 @onready var sfx_dict : Dictionary[SFX, AudioStream] = {
 	SFX.CLICK : CLICK_SFX,
@@ -18,7 +18,6 @@ enum SFX {CLICK, CLOTH, CONFUSED, GLASS, GROUND, SNOWCLICK, WIND}
 	SFX.GROUND : GROUND_SFX, 
 	SFX.SNOWCLICK : SNOWCLICK_SFX, 
 	SFX.WIND : WIND_SFX, 
-	#SFX. : , 
 	#SFX. : , 
 }
 

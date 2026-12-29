@@ -14,6 +14,13 @@ extends Area2D
 @export var item_container: ItemContainer 
 @onready var glow_sprite: Sprite2D = $Sprite2D
 
+@onready var default_vfx: GPUParticles2D = %normal
+@onready var like_vfx: GPUParticles2D = %perfect
+
+enum effect {confused, normal, like}
+
+@export var effect_colours : Dictionary[effect, Color]
+
 var selected : bool = false
 var occupied : bool = false
 var area_coziness : int = 0
@@ -21,6 +28,7 @@ var placed_decoration_item : DecorationItem
 var styleboxes : Dictionary[DecorationItem.Category, StyleBox] = {
 	
 }
+var process_material : ParticleProcessMaterial
 
 signal area_selected(area)
 signal update_coziness(area_coziness)
@@ -51,7 +59,7 @@ func _ready() -> void:
 	var flashing_duration := 5.0
 	tween.tween_property(glow_sprite, "self_modulate:a", 0.0, flashing_duration/2)
 	tween.tween_property(glow_sprite, "self_modulate:a", full_opacity, flashing_duration/2)
-		
+	process_material = default_vfx.process_material
 # Removing Keeps in memory but stops bad touchy touchy (i think)
 #region Show Hide Load
 		
@@ -145,7 +153,35 @@ func handle_decoration_set(decoration : DecorationItem) -> void:
 	placed_decoration_item = decoration
 	occupied = true
 	#print_debug(decoration.global_position - camera.global_position)
+	
+	vfx_on_set()
+	sfx_on_set()
 
 func get_marker(decoration_data : DecorationItemData):
 	return markers.get(decoration_data.subcategory_id, marker)
+		
+func vfx_on_set() -> void:
+	
+	
+	
+	if area_coziness < 0:
+		default_vfx.modulate = effect_colours[effect.confused]
+	elif area_coziness > 20:
+		default_vfx.modulate = effect_colours[effect.like]
+		like_vfx.restart()
+	else:
+		default_vfx.modulate = effect_colours[effect.normal]
+		
+	default_vfx.restart()
+	
+func sfx_on_set() -> void:
+	if area_coziness > 20:
+		AudioManager.play_sfx(AudioManager.SFX.SNOWCLICK, 1.5)
+	if area_coziness < 0:
+		AudioManager.play_sfx(AudioManager.SFX.CONFUSED, 1.0)
+		
+		
+		
+		
+		
 		
