@@ -29,9 +29,9 @@ var items_locations : Array[String] = [
 	load("res://resources/decoration_items_data/lighting/lit_christmas_lights.res"),
 	load("res://resources/decoration_items_data/lighting/lit_flower_lights.res"),
 	load("res://resources/decoration_items_data/lighting/lit_snow_lights.res"),
-	load("res://resources/decoration_items_data/lighting/unlit_christmas_lights.res"),
-	load("res://resources/decoration_items_data/lighting/unlit_flower_lights.res"),
-	load("res://resources/decoration_items_data/lighting/unlit_snow_lights.res"),
+	#load("res://resources/decoration_items_data/lighting/unlit_christmas_lights.res"),
+	#load("res://resources/decoration_items_data/lighting/unlit_flower_lights.res"),
+	#load("res://resources/decoration_items_data/lighting/unlit_snow_lights.res"),
 	
 	load("res://resources/decoration_items_data/wall_hangables/bird_frame.res"),
 	load("res://resources/decoration_items_data/wall_hangables/butterfly_frame.res"),
