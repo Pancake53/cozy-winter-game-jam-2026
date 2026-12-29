@@ -42,11 +42,13 @@ func change_state(value : int) -> void:
 			if value >= 50.0:
 				curr_state = State.HAPPY
 				progress_bar.texture_under = PROGRESS_BG_HAPPY
+				juice_animation()
 		
 		State.HAPPY:
 			if value < 50.0:
 				curr_state = State.SAD
 				progress_bar.texture_under = PROGRESS_BG_SAD
+				
 				
 			elif value >= 100.0:
 				curr_state = State.COMPLETE
