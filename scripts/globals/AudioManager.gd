@@ -35,18 +35,25 @@ var music_base_volume : float
 var sfx_base_volume : float
 
 func play_music(track : AudioStream, play_value : float = 0.0) -> void:
-	
+	print_debug(' --- TRACK CHANGED --- ')
+	print_debug('Playing Track: ', track)
 	if music_player.playing:
 		var tween = get_tree().create_tween()
 		tween.tween_property(
-			music_player, "volume_db", 
-			-80.0, 2.0
+			music_player, "volume_linear", 
+			0.0, 1.0
 		)
 		await tween.finished
-	
-	music_player.volume_linear = music_base_volume
+	music_player.stop()
 	music_player.stream = track
 	music_player.play(play_value)
+	
+	
+	var fade_in_tween = get_tree().create_tween()
+	fade_in_tween.tween_property(
+		music_player, "volume_linear", 
+		music_base_volume, 1.0
+	)
 	
 func play_sfx(sound : SFX, volume_linear : float) -> void:
 	

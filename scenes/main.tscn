@@ -181,7 +181,6 @@ tracks/3/keys = {
 "values": [Vector2(0, 0), Vector2(0, -1340)]
 }
 
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fv21b"]
 _data = {
 &"RESET": SubResource("Animation_fv21b"),
@@ -684,6 +683,7 @@ metadata/_edit_lock_ = true
 [node name="SoundPlayer" type="AudioStreamPlayer" parent="." unique_id=1350710555]
 unique_name_in_owner = true
 volume_db = -20.0
+max_polyphony = 5
 metadata/_edit_lock_ = true
 
 [node name="Outro" type="Node2D" parent="." unique_id=1532663690]

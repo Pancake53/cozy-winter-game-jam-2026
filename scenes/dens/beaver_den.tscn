@@ -94,13 +94,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -580.0
-offset_top = 15.0
-offset_right = -348.0
-offset_bottom = 128.0
+offset_left = -581.0
+offset_top = -66.0
+offset_right = -49.0
+offset_bottom = 166.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1.5, 1.4880835)
+scale = Vector2(0.75, 0.75)
 mouse_filter = 1
 
 [node name="item_container_wearables" parent="UI" unique_id=2011933875 instance=ExtResource("11_x5e3s")]
