@@ -40,7 +40,7 @@ const OUTRO = preload("uid://fbh52x7ig2td")
 	%OrnamentFox,
 	%Star
 ]
-var dens_dict : Dictionary = {}
+var dens_dict : Dictionary[int, Den] = {}
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#region Globals
@@ -100,12 +100,18 @@ func _on_level_complete(id : int) -> void:
 #endregion
 
 func _input(event: InputEvent) -> void:
-	if !opening_animation.animation_has_finished and event.is_action_pressed("start_game_shortcut"):
-		print_debug("starting game directly")
+	var opening_playing = opening_animation.animation_has_started and not opening_animation.animation_has_finished
+	if opening_playing and event.is_action_pressed("start_game_shortcut"):
+		await skip_intro()
 		DialogueManager.skip_all()
 		SubtitleManager.skip_all()
-		#await get_tree().create_timer(1.0).timeout
-		opening_animation.skip_animation()
+		await get_tree().create_timer(0.5).timeout
+		DialogueManager.stop_skipping()
+		SubtitleManager.stop_skipping()
+		
+	if opening_playing and event.is_action_pressed("skip_sequence"):
+		skip_intro()
+	
 		
 	if event.is_action_pressed("outro_shortcut"):
 		play_outro()
@@ -113,6 +119,20 @@ func _input(event: InputEvent) -> void:
 		_on_level_complete(current_state as int)
 	if event.is_action_pressed("mouse_left"):
 		AudioManager.play_sfx(AudioManager.SFX.CLICK, .1)
+
+func skip_intro():
+	print_debug("starting game directly")
+	DialogueManager.skip_all()
+	SubtitleManager.skip_all()
+	#await get_tree().create_timer(1.0).timeout
+	opening_animation.skip_animation()
+	#await get_tree().create_timer(1.5).timeout
+	#DialogueManager.skip_all()
+	#SubtitleManager.skip_all()
+	opening_animation.skip_animation()
+	await opening_animation.opening_animation_finished
+	DialogueManager.stop_skipping()
+	SubtitleManager.stop_skipping()
 		
 
 func get_current_ornament():

@@ -39,3 +39,13 @@ func fade_in() -> void:
 		self, 'modulate:a',
 		1.0, 3.0
 	).set_trans(Tween.TRANS_SINE)
+
+func fade_out() -> void:
+	var tween = create_tween()
+	
+	tween.tween_property(
+		self, 'modulate:a',
+		0.0, 1.0
+	).set_trans(Tween.TRANS_SINE)
+	await tween.finished
+	visible = true

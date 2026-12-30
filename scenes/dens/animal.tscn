@@ -46,6 +46,7 @@ unique_name_in_owner = true
 [node name="Ornament" type="TextureRect" parent="." unique_id=271055599]
 visible = false
 modulate = Color(1, 1, 1, 0)
+z_index = 300
 offset_left = 73.99997
 offset_top = -111.000015
 offset_right = 1994.0

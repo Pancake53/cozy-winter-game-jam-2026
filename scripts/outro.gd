@@ -6,6 +6,8 @@ extends Node2D
 @export var subtitles_array : Array[String] 
 @onready var label: Label = %Label
 
+signal outro_has_finished
+
 func _ready() -> void:
 	label.visible = false
 	label.modulate.a = 0.0

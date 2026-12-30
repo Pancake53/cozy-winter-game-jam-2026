@@ -7,6 +7,8 @@ var playing : bool = false
 var skippable : bool = true
 var mouse
 var subtitle_queue : Array[Dictionary] = []
+var tween_fade_in : Tween
+var tween_fade_out : Tween
 
 signal on_subtitle_finished(text)
 
@@ -41,7 +43,7 @@ func play_queue() -> void:
 		var text : String = dict['text']
 		var duration : float = dict['duration']
 		
-		var tween_fade_in = create_tween()
+		tween_fade_in = create_tween()
 		tween_fade_in.tween_property(
 			self, 'modulate:a',
 			1.0, .3
@@ -52,7 +54,7 @@ func play_queue() -> void:
 		timer.start(duration)
 		await timer.timeout
 		
-		var tween_fade_out = create_tween()
+		tween_fade_out = create_tween()
 		tween_fade_out.tween_property(
 			self, 'modulate:a',
 			0.0, .3
@@ -98,6 +100,10 @@ func handle_skip() -> void:
 	if timer.time_left:
 		timer.stop()
 		timer.timeout.emit()
+	elif tween_fade_in and tween_fade_in.is_running():
+		tween_fade_in.custom_step(1)
+	elif tween_fade_out and tween_fade_out.is_running():
+		tween_fade_out.custom_step(1)
 
 func toggle_mouse_input(toggle : bool) -> void:
 	if toggle:

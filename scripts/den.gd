@@ -137,7 +137,9 @@ func enter_level(_character_items : Array[DecorationItem] = []) -> void:
 	print_debug('animal reaction finished')
 	if id == 1:
 		for dialogue in tutorial_text:
-			SubtitleManager.play_subtitle(dialogue)
+			await SubtitleManager.play_subtitle(dialogue)
+		
+		
 	print_debug('tutorial text finished')
 	
 	restart_important_dialogue.fade_in()
@@ -195,7 +197,7 @@ func exit_level() -> void:
 		ui, 'modulate:a',
 		0.0, 1.0
 	).set_trans(Tween.TRANS_SINE)
-
+	
 	await CameraManager.to_overview_camera()
 		
 #endregion
@@ -212,7 +214,7 @@ func level_complete() -> void:
 	).set_ease(Tween.EASE_IN)
 	
 	AudioManager.play_sfx(AudioManager.SFX.SNOWCLICK, 0.15)
-		
+	restart_important_dialogue.fade_out()	
 	await animal.react(Animal.Reaction.OUTRO)
 	on_level_complete.emit(id)
 

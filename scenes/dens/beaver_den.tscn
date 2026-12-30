@@ -196,10 +196,10 @@ theme_override_styles/panel = ExtResource("15_11a6r")
 [node name="restart_important_dialogue" parent="UI" unique_id=349435349 instance=ExtResource("16_82y1m")]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = -1136.0
-offset_top = 428.0
-offset_right = -836.0
-offset_bottom = 628.0
+offset_left = -941.0
+offset_top = 329.0
+offset_right = -641.0
+offset_bottom = 529.0
 
 [node name="Decorations_Spots_Root" type="Node2D" parent="." unique_id=886690085]
 

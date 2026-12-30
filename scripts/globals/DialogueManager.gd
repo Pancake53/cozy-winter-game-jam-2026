@@ -35,3 +35,6 @@ func skip_all() -> void:
 		
 		dialogue.skip_all()
 	skip_all_toggle = true
+
+func stop_skipping() -> void:
+	skip_all_toggle = false

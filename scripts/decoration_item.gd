@@ -35,7 +35,8 @@ func load_data() -> void:
 		match category_id:
 			DecorationItem.Category.WEARABLES:
 				z_index = 300
-			DecorationItem.Category.BEDDING:	
+			DecorationItem.Category.BEDDING:
+				z_index = 200	
 				custom_minimum_size.x *= 2
 				texture_rect.custom_minimum_size.x *= 2
 		#print_debug(decoration_item_data.size_multiplier)
