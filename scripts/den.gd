@@ -52,8 +52,8 @@ var coziness : int = 0
 enum effect {confused, normal, like}
 @export var effect_colours : Dictionary[effect, Color] = {
 	effect.confused : Color(0.067, 0.078, 0.082),
-	effect.normal : Color(0.676, 0.6, 0.484),
-	effect.like : Color(0.584, 0.431, 0.0),
+	effect.normal : Color(0.646, 0.608, 0.529, 1.0),
+	effect.like : Color(0.671, 0.431, 0.0, 1.0),
 }
 var def_vfx_material : ParticleProcessMaterial
 #
@@ -277,6 +277,8 @@ func vfx_on_set(area_coziness : int, pos_for_vfx : Vector2, total_item_size) -> 
 		default_vfx.modulate = effect_colours[effect.confused]
 		default_vfx.process_material.set('direction', Vector3(0.0, 1.0, 0.0)) # Down
 		default_vfx.process_material.set('spread', 90.0) # Down 180 degrees
+		
+		
 		
 	elif area_coziness > 20:
 		default_vfx.modulate = effect_colours[effect.like]
