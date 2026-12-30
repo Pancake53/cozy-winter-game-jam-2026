@@ -14,7 +14,7 @@ noise = SubResource("FastNoiseLite_5bt3k")
 
 [node name="Control" type="Control" unique_id=926140665 node_paths=PackedStringArray("texture_rect")]
 process_priority = -1
-z_index = 200
+z_index = 300
 z_as_relative = false
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 3

@@ -264,6 +264,10 @@ func vfx_on_set(area_coziness : int, pos_for_vfx : Vector2, total_item_size) -> 
 	# The vfx scale is calculated total size / number
 	
 	var vfx_scale : Vector2 = total_item_size / 75.0
+	vfx_scale = vfx_scale.clamp(
+		Vector2(1.0, 1.0),
+		Vector2(2.5, 2.5),
+	)
 	
 	vfx_root.global_position = pos_for_vfx
 	vfx_root.scale = vfx_scale

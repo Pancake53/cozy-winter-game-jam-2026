@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://c6wyycqvlm0bv" path="res://assets/images/Animals/Awake staring at player ver/Beaver_open.png" id="21_a6lkh"]
 [ext_resource type="Texture2D" uid="uid://b7hov2lmid2su" path="res://assets/images/Topside scene assets/Ornament_4.png" id="22_4jx1p"]
 [ext_resource type="Texture2D" uid="uid://biafc1dd18w0n" path="res://assets/images/Animals/Closed eyes asleep ver/Beaver_close.png" id="22_t4c0y"]
+[ext_resource type="Material" uid="uid://dgpaawspb27h1" path="res://resources/normal_particle_effect.tres" id="23_3n4eq"]
 
 [sub_resource type="Resource" id="Resource_7rhv3"]
 script = ExtResource("2_3n4eq")
@@ -48,6 +49,53 @@ metadata/_custom_type_script = "uid://23qvcjexoyip"
 
 [sub_resource type="Resource" id="Resource_rar8w"]
 script = ExtResource("17_lwolm")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_82y1m"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_pl6s5"]
+offsets = PackedFloat32Array(0, 0.2744186, 0.38139534, 0.910299)
+colors = PackedColorArray(0.9529412, 1, 1, 1, 0.9529412, 1, 1, 1, 1, 1, 0.79607844, 0, 1, 1, 0.79607844, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jjxu7"]
+gradient = SubResource("Gradient_pl6s5")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_d0684"]
+offsets = PackedFloat32Array(0, 0.20465116, 0.9953488)
+colors = PackedColorArray(0.9529412, 0.60784316, 0.43137255, 1, 0.9529412, 0.7607843, 0.43137255, 1, 0.9529412, 1, 0.81960785, 0.63529414)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_f4lxc"]
+gradient = SubResource("Gradient_d0684")
+width = 1
+height = 32
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="Curve" id="Curve_tmcs8"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.74757284, 0.9939759), 0.0, 0.0, 0, 0, Vector2(1, 0), -11.168692, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_xfh2r"]
+curve = SubResource("Curve_tmcs8")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rasw1"]
+lifetime_randomness = 0.73
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 130.263
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 50, 0)
+damping_min = 25.000002
+damping_max = 75.0
+alpha_curve = SubResource("CurveTexture_xfh2r")
+hue_variation_min = -0.010000022
+hue_variation_max = 0.009999977
 
 [node name="den" type="Node2D" unique_id=1721823605 node_paths=PackedStringArray("inventory_position_marker")]
 script = ExtResource("1_4jx1p")
@@ -264,6 +312,41 @@ offset_top = -309.99982
 offset_right = 276.0
 offset_bottom = 106.00018
 texture = ExtResource("22_4jx1p")
+
+[node name="VFX_root" type="Node2D" parent="." unique_id=223362926]
+unique_name_in_owner = true
+position = Vector2(201, 65)
+
+[node name="default_vfx" type="GPUParticles2D" parent="VFX_root" unique_id=720566936]
+unique_name_in_owner = true
+z_index = 250
+material = SubResource("CanvasItemMaterial_82y1m")
+emitting = false
+texture = SubResource("GradientTexture2D_jjxu7")
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+randomness = 0.06
+use_fixed_seed = true
+seed = 2617215590
+process_material = ExtResource("23_3n4eq")
+
+[node name="like_vfx" type="GPUParticles2D" parent="VFX_root" unique_id=1818763104]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.84705883)
+z_index = 250
+material = SubResource("CanvasItemMaterial_82y1m")
+emitting = false
+amount = 32
+texture = SubResource("GradientTexture2D_f4lxc")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+randomness = 0.06
+use_fixed_seed = true
+seed = 2617215590
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_rasw1")
 
 [connection signal="input_event" from="DenSelectingArea" to="." method="_on_den_selecting_area_input_event"]
 

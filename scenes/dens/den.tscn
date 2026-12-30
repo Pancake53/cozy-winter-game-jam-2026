@@ -293,6 +293,7 @@ position = Vector2(201, 65)
 
 [node name="default_vfx" type="GPUParticles2D" parent="VFX_root" unique_id=567297096]
 unique_name_in_owner = true
+z_index = 250
 material = SubResource("CanvasItemMaterial_656ug")
 emitting = false
 texture = SubResource("GradientTexture2D_yl7tj")
@@ -307,6 +308,7 @@ process_material = ExtResource("21_cxxe0")
 [node name="like_vfx" type="GPUParticles2D" parent="VFX_root" unique_id=1668453929]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.84705883)
+z_index = 250
 material = SubResource("CanvasItemMaterial_656ug")
 emitting = false
 amount = 32
