@@ -89,7 +89,8 @@ func load_decoration(item : DecorationItemData) -> DecorationItem:
 	new_decoration.decoration_set.connect(_on_decoration_set)
 	return new_decoration
 
-func _on_decoration_set(decoration: DecorationItem, area : DecorationDropOffArea):
+func _on_decoration_set(decoration: DecorationItem, area : DecorationDropOffArea, global_pos : Vector2):
 	remove_item(decoration)
 	get_parent().add_child(decoration)
+	decoration.global_position = global_pos
 	area.handle_decoration_set(decoration)

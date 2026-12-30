@@ -20,6 +20,7 @@
 [ext_resource type="Resource" uid="uid://hj1u006lp0w0" path="res://resources/decoration_items_data/lighting/unlit_snow_lights.res" id="9_55gkc"]
 [ext_resource type="Texture2D" uid="uid://b4ufl2wdujofp" path="res://assets/images/Den ground area/IMG_0535.png" id="10_j3jq6"]
 [ext_resource type="PackedScene" uid="uid://cr0s447lobhvx" path="res://scenes/dens/animal.tscn" id="15_pey47"]
+[ext_resource type="Material" uid="uid://dgpaawspb27h1" path="res://resources/normal_particle_effect.tres" id="21_cxxe0"]
 
 [sub_resource type="Resource" id="Resource_b0e0v"]
 script = ExtResource("2_cxxe0")
@@ -44,12 +45,64 @@ script = ExtResource("8_m5ql1")
 duration = 4.0
 transition = 7
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_656ug"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_656ug"]
+offsets = PackedFloat32Array(0, 0.2744186, 0.38139534, 0.910299)
+colors = PackedColorArray(0.9529412, 1, 1, 1, 0.9529412, 1, 1, 1, 1, 1, 0.79607844, 0, 1, 1, 0.79607844, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yl7tj"]
+gradient = SubResource("Gradient_656ug")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_wnl5p"]
+offsets = PackedFloat32Array(0, 0.20465116, 0.9953488)
+colors = PackedColorArray(0.9529412, 0.60784316, 0.43137255, 1, 0.9529412, 0.7607843, 0.43137255, 1, 0.9529412, 1, 0.81960785, 0.63529414)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7rhv3"]
+gradient = SubResource("Gradient_wnl5p")
+width = 1
+height = 32
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="Curve" id="Curve_cxxe0"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.74757284, 0.9939759), 0.0, 0.0, 0, 0, Vector2(1, 0), -11.168692, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_yl7tj"]
+curve = SubResource("Curve_cxxe0")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dbcc2"]
+lifetime_randomness = 0.73
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 130.263
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 50, 0)
+damping_min = 25.000002
+damping_max = 75.0
+alpha_curve = SubResource("CurveTexture_yl7tj")
+hue_variation_min = -0.010000022
+hue_variation_max = 0.009999977
+
 [node name="den2" type="Node2D" unique_id=1721823605 node_paths=PackedStringArray("inventory_position_marker")]
 script = ExtResource("1_0p1a0")
 inventory_position_marker = NodePath("InventoryPosition")
 coziness_values = Dictionary[int, ExtResource("2_cxxe0")]({
 0: SubResource("Resource_b0e0v"),
 4: SubResource("Resource_jbj1t")
+})
+effect_colours = Dictionary[int, Color]({
+0: Color(0.067, 0.078, 0.082, 1),
+1: Color(0.67582715, 0.59993297, 0.48367912, 1),
+2: Color(0.58431375, 0.43137255, 0, 1)
 })
 
 [node name="DenSelectingArea" type="Area2D" parent="." unique_id=2038938061]
@@ -233,6 +286,39 @@ dialogues = Dictionary[int, PackedStringArray]({
 2: PackedStringArray("Uhm…I\'m not sure it is the ideal choice for me…can you think of something else? Anything will do!"),
 3: PackedStringArray("Wow, I\'m…- I\'m speechless! ", "Genuinely, I couldn’t thank you enough for all you did for me!", "I will definitely be able to rest easy like this.", "I can’t wait until spring comes, but I’ll be okay!", "Thanks again!", "Please, have this![ornament]")
 })
+
+[node name="VFX_root" type="Node2D" parent="." unique_id=720751929]
+unique_name_in_owner = true
+position = Vector2(201, 65)
+
+[node name="default_vfx" type="GPUParticles2D" parent="VFX_root" unique_id=567297096]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_656ug")
+emitting = false
+texture = SubResource("GradientTexture2D_yl7tj")
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+randomness = 0.06
+use_fixed_seed = true
+seed = 2617215590
+process_material = ExtResource("21_cxxe0")
+
+[node name="like_vfx" type="GPUParticles2D" parent="VFX_root" unique_id=1668453929]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.84705883)
+material = SubResource("CanvasItemMaterial_656ug")
+emitting = false
+amount = 32
+texture = SubResource("GradientTexture2D_7rhv3")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+randomness = 0.06
+use_fixed_seed = true
+seed = 2617215590
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_dbcc2")
 
 [connection signal="input_event" from="DenSelectingArea" to="." method="_on_den_selecting_area_input_event"]
 

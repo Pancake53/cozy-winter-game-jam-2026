@@ -1,11 +1,14 @@
 [gd_resource type="ParticleProcessMaterial" format=3 uid="uid://dgpaawspb27h1"]
 
-[sub_resource type="Curve" id="Curve_g8ely"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.92718446, 0), -2.5705678, 0.0, 0, 0]
-point_count = 2
+[ext_resource type="Curve" uid="uid://deyotkcohoafu" path="res://resources/default_effect_curve.tres" id="1_enw3u"]
 
 [sub_resource type="CurveTexture" id="CurveTexture_656ug"]
-curve = SubResource("Curve_g8ely")
+curve = ExtResource("1_enw3u")
+
+[sub_resource type="CurveTexture" id="CurveTexture_yl7tj"]
+curve = ExtResource("1_enw3u")
+
+[sub_resource type="CurveTexture" id="CurveTexture_312tn"]
 
 [resource]
 lifetime_randomness = 0.1
@@ -17,12 +20,14 @@ initial_velocity_max = 70.0
 gravity = Vector3(0, 25, 0)
 linear_accel_min = -9.140002
 linear_accel_max = -9.140002
-radial_accel_min = -9.140002
+radial_accel_min = -15.000002
 radial_accel_max = -9.140002
-damping_min = 12.000001
-damping_max = 15.000001
+damping_min = 15.000001
+damping_max = 18.0
 scale_min = 0.9
 scale_max = 1.1
+scale_curve = SubResource("CurveTexture_yl7tj")
+scale_over_velocity_curve = SubResource("CurveTexture_312tn")
 alpha_curve = SubResource("CurveTexture_656ug")
 hue_variation_min = -0.010000022
 hue_variation_max = 0.009999977

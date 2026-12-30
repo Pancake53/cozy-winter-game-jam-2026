@@ -1,0 +1,5 @@
+[gd_resource type="Curve" format=3 uid="uid://deyotkcohoafu"]
+
+[resource]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.22087379, 0.8012048), 2.8955817, 2.8955817, 0, 0, Vector2(0.5169903, 0.85542166), 0.0, 0.0, 0, 0, Vector2(1, 0), -10.755034, 0.0, 0, 0]
+point_count = 4

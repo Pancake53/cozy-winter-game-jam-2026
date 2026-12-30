@@ -148,10 +148,13 @@ func handle_drop_off(area : DecorationDropOffArea) -> void:
 	# Emit self to remove from the UI
 	#print_debug("dropped off")
 	setted = true
-	decoration_set.emit(self, area)
+	
 	global_position = final_position
 	texture_rect.scale = final_scale
 	rotation = final_rotation
+	decoration_set.emit(self, area, global_position)
+	
+	
 	#get_tree().current_scene.get_node("/root/main/SoundPlayer").play(0)
 	
 

@@ -43,6 +43,21 @@ var coziness_dict : Dictionary[DecorationItem.Category, Array] = {}
 
 
 var coziness : int = 0
+
+# VFX
+@onready var vfx_root: Node2D = %VFX_root
+@onready var default_vfx: GPUParticles2D = %default_vfx
+@onready var like_vfx: GPUParticles2D = %like_vfx
+
+enum effect {confused, normal, like}
+@export var effect_colours : Dictionary[effect, Color] = {
+	effect.confused : Color(0.067, 0.078, 0.082),
+	effect.normal : Color(0.676, 0.6, 0.484),
+	effect.like : Color(0.584, 0.431, 0.0),
+}
+var def_vfx_material : ParticleProcessMaterial
+#
+
 signal on_level_complete(id: int)
 
 # Called when the node enters the scene tree for the first time.
@@ -55,8 +70,6 @@ func _ready() -> void:
 		item_container.visible = false
 		item_container.process_mode = Node.PROCESS_MODE_DISABLED
 	
-	
-		
 	
 	ui.modulate.a = 0.0
 	
@@ -207,9 +220,9 @@ func on_area_selected(selected_area : DecorationDropOffArea) -> void:
 		
 	selected_area.select()
 
-func on_update_coziness(area_coziness : int) -> void:
+func on_update_coziness(area_coziness : int, pos_for_vfx : Vector2, total_item_size : Vector2) -> void:
 	print_debug("updating coziness")
-	
+	vfx_on_set(area_coziness, pos_for_vfx, total_item_size)
 	var sum : int = 0
 	for area : DecorationDropOffArea in areas:
 		sum += area.area_coziness
@@ -241,3 +254,41 @@ func _on_den_selecting_area_input_event(viewport: Node, event: InputEvent, shape
 #	for area in areas:
 #		if area.category_id == category:
 #			area.connect_decoration_signals(decorations)
+
+
+#region vfx
+
+func vfx_on_set(area_coziness : int, pos_for_vfx : Vector2, total_item_size) -> void:
+	
+	# Pos is center of the item, scale is determined by items textures total size = size * scale 
+	# The vfx scale is calculated total size / number
+	
+	var vfx_scale : Vector2 = total_item_size / 75.0
+	
+	vfx_root.global_position = pos_for_vfx
+	vfx_root.scale = vfx_scale
+	print_debug('VFX scale: ', vfx_scale)
+	
+	if area_coziness < 0:
+		default_vfx.modulate = effect_colours[effect.confused]
+		default_vfx.process_material.set('direction', Vector3(0.0, 1.0, 0.0)) # Down
+		default_vfx.process_material.set('spread', 90.0) # Down 180 degrees
+		
+	elif area_coziness > 20:
+		default_vfx.modulate = effect_colours[effect.like]
+		default_vfx.process_material.set('direction', Vector3(0.0, -1.0, 0.0)) # Up
+		default_vfx.process_material.set('spread', 90.0) # Up 180 degrees
+		
+		like_vfx.restart()
+		
+	else:
+		default_vfx.modulate = effect_colours[effect.normal]
+		default_vfx.process_material.set('direction', Vector3(0.0, -1.0, 0.0)) # Up
+		default_vfx.process_material.set('spread', 130.0) # Up 260 degrees
+		
+		
+		
+	default_vfx.restart()
+
+
+#endregion
