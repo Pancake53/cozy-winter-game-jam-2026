@@ -17,6 +17,7 @@
 [ext_resource type="StyleBox" uid="uid://ciyqs47ln00no" path="res://resources/inventory_styleboxes/hangable_inventory_stylebox.tres" id="15_tlofw"]
 [ext_resource type="StyleBox" uid="uid://cof754tjkk0f5" path="res://resources/inventory_styleboxes/bedding_inventory_stylebox.tres" id="16_mct1j"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="17_3i5v6"]
+[ext_resource type="PackedScene" uid="uid://ctg2ah2wlgc4a" path="res://scenes/UI/restart_dialogue_btn.tscn" id="17_ri2sa"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="18_sw4hp"]
 [ext_resource type="PackedScene" uid="uid://p38iip0dnryb" path="res://scenes/decoration_drop_off_area.tscn" id="19_khbwo"]
 [ext_resource type="PackedScene" uid="uid://cr0s447lobhvx" path="res://scenes/dens/animal.tscn" id="21_lvp26"]
@@ -196,6 +197,14 @@ category_id = 3
 [node name="PanelContainer" parent="UI/item_container_bedding" index="0" unique_id=1445394954]
 theme_override_styles/panel = ExtResource("16_mct1j")
 
+[node name="restart_important_dialogue" parent="UI" unique_id=349435349 instance=ExtResource("17_ri2sa")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = -926.0
+offset_top = 489.0
+offset_right = -726.0
+offset_bottom = 589.0
+
 [node name="Decorations_Spots_Root" type="Node2D" parent="." unique_id=886690085]
 
 [node name="PhantomCamera2D" type="Node2D" parent="." unique_id=623826185]
@@ -293,7 +302,8 @@ dialogues = Dictionary[int, PackedStringArray]({
 0: PackedStringArray("Who are you? Why are you in my house?", "My walls specifically? Uhhh well…", "I guess you can hang here for a bit.", "Just a bit, though.", "I want to feel safe in here.", "Almost like a part of spring has come already.", "Can you help me?"),
 1: PackedStringArray("Hmm… Not bad.", "I never realized someone who barged into my home could help so much!", "I’m kinda glad you showed up."),
 2: PackedStringArray("I don’t know about this.", "Maybe this wasn’t a good idea.", "Maybe you should go.", "Unless you’d want to try again, of course-", "I wouldn’t mind."),
-3: PackedStringArray("You may have startled me when you showed up, but you helped a lot!", "Thank you.", "I’d like to be alone now.", "Please knock next time, and I’ll gladly invite you in!", "Ah, before you go, have this-", "I found it among my loose quills. [ornament]")
+3: PackedStringArray("You may have startled me when you showed up, but you helped a lot!", "Thank you.", "I’d like to be alone now.", "Please knock next time, and I’ll gladly invite you in!", "Ah, before you go, have this-", "I found it among my loose quills. [ornament]"),
+4: PackedStringArray("I want to feel safe in here.", "Almost like a part of spring has come already.", "Can you help me?")
 })
 
 [node name="Sprite2D" parent="Animal2" index="0" unique_id=1461510544]

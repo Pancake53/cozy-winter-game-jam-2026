@@ -58,6 +58,12 @@ enum effect {confused, normal, like}
 var def_vfx_material : ParticleProcessMaterial
 #
 
+
+@onready var restart_important_dialogue: TextureButton = %restart_important_dialogue
+var playing_dialogue : bool = false
+
+
+
 signal on_level_complete(id: int)
 
 # Called when the node enters the scene tree for the first time.
@@ -85,6 +91,8 @@ func _ready() -> void:
 		#	item_container.decorations_loaded.connect(_on_decorations_loaded)
 		item_container.category_id = category_id
 		item_container.inventory_position_marker = inventory_position_marker
+	
+	restart_important_dialogue.pressed.connect(_on_restart_important_dialogue_pressed)
 	
 
 func _input(event: InputEvent) -> void:
@@ -131,6 +139,8 @@ func enter_level(_character_items : Array[DecorationItem] = []) -> void:
 		for dialogue in tutorial_text:
 			SubtitleManager.play_subtitle(dialogue)
 	print_debug('tutorial text finished')
+	
+	restart_important_dialogue.fade_in()
 
 func connect_item_containers() -> void:
 	for item_container in item_containers.values():
@@ -237,7 +247,19 @@ func on_update_coziness(area_coziness : int, pos_for_vfx : Vector2, total_item_s
 		level_complete()
 
 
+func _on_restart_important_dialogue_pressed() -> void:
+	if playing_dialogue:
+		return
+		
+	playing_dialogue = true
+	restart_important_dialogue.disabled = true
+	restart_important_dialogue.update_modulate_based_on_state()
 	
+	await animal.react(Animal.Reaction.HINTS)
+	
+	playing_dialogue = false
+	restart_important_dialogue.disabled = false
+	restart_important_dialogue.update_modulate_based_on_state()
 	
 
 #endregion

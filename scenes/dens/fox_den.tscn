@@ -14,6 +14,7 @@
 [ext_resource type="StyleBox" uid="uid://c8wa1n0iullj1" path="res://resources/inventory_styleboxes/furniture_inventory_stylebox.tres" id="12_wmq5u"]
 [ext_resource type="StyleBox" uid="uid://ciyqs47ln00no" path="res://resources/inventory_styleboxes/hangable_inventory_stylebox.tres" id="13_1as4b"]
 [ext_resource type="StyleBox" uid="uid://cof754tjkk0f5" path="res://resources/inventory_styleboxes/bedding_inventory_stylebox.tres" id="14_2r52r"]
+[ext_resource type="PackedScene" uid="uid://ctg2ah2wlgc4a" path="res://scenes/UI/restart_dialogue_btn.tscn" id="15_2pipq"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="15_7rqdf"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="16_g3lso"]
 [ext_resource type="PackedScene" uid="uid://p38iip0dnryb" path="res://scenes/decoration_drop_off_area.tscn" id="17_0buuf"]
@@ -179,6 +180,14 @@ scale = Vector2(1.2, 1.2)
 [node name="PanelContainer" parent="UI/item_container_bedding" index="0" unique_id=1445394954]
 theme_override_styles/panel = ExtResource("14_2r52r")
 
+[node name="restart_important_dialogue" parent="UI" unique_id=349435349 instance=ExtResource("15_2pipq")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = -1124.0
+offset_top = 455.0
+offset_right = -824.0
+offset_bottom = 655.0
+
 [node name="Decorations_Spots_Root" type="Node2D" parent="." unique_id=886690085]
 
 [node name="PhantomCamera2D" type="Node2D" parent="." unique_id=623826185]
@@ -278,7 +287,8 @@ dialogues = Dictionary[int, PackedStringArray]({
 0: PackedStringArray("Heyaaaa thereeee!", "I can see you’ve been getting that work done eh? ", "Good, goood- But what about me?!", "What will you be doing for my cute little haven?", "Not looking so cozy right now, but I’m counting on you~!!", "I have an UNDYING passion for quaint spots where I can have a long, undisturbed beauty sleep!", "This fur ain’t sleek and shiny on its own you know-", "Think you can manage?", "Oh, sure you will, you won’t let me down now!"),
 1: PackedStringArray("AHHHHH!!! That’s outstanding-", "Please give me more of that stuff! "),
 2: PackedStringArray("Uhm, like, seriously? ", "Oh, that’s right, I get it.", "You’re messing with me.", "Haha! You sly fox-"),
-3: PackedStringArray("I cannot believe my eyes!", "All of this beauty and coziness in one place?", "You’re gonna have to drag me outta here when spring comes-", "Have this as a little token of my gratitude.[ornament]", "YAAAAWNNN, time for my well…deserved…beauty…sleeep…", "As if I need it-", "Zzzzzz….")
+3: PackedStringArray("I cannot believe my eyes!", "All of this beauty and coziness in one place?", "You’re gonna have to drag me outta here when spring comes-", "Have this as a little token of my gratitude.[ornament]", "YAAAAWNNN, time for my well…deserved…beauty…sleeep…", "As if I need it-", "Zzzzzz…."),
+4: PackedStringArray("This fur ain’t sleek and shiny on its own you know- Need something between me and this rough ground", "Hmm... Mayhaps something green to accompany my beautiful orange fur")
 })
 
 [node name="Sprite2D" parent="Animal2" index="0" unique_id=1461510544]

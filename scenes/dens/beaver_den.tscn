@@ -15,6 +15,7 @@
 [ext_resource type="StyleBox" uid="uid://c8wa1n0iullj1" path="res://resources/inventory_styleboxes/furniture_inventory_stylebox.tres" id="13_x6r0v"]
 [ext_resource type="StyleBox" uid="uid://ciyqs47ln00no" path="res://resources/inventory_styleboxes/hangable_inventory_stylebox.tres" id="14_p6nqd"]
 [ext_resource type="StyleBox" uid="uid://cof754tjkk0f5" path="res://resources/inventory_styleboxes/bedding_inventory_stylebox.tres" id="15_11a6r"]
+[ext_resource type="PackedScene" uid="uid://ctg2ah2wlgc4a" path="res://scenes/UI/restart_dialogue_btn.tscn" id="16_82y1m"]
 [ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="16_n4cbf"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="17_lwolm"]
 [ext_resource type="PackedScene" uid="uid://p38iip0dnryb" path="res://scenes/decoration_drop_off_area.tscn" id="18_i6txh"]
@@ -192,6 +193,14 @@ category_id = 3
 [node name="PanelContainer" parent="UI/item_container_bedding" index="0" unique_id=1445394954]
 theme_override_styles/panel = ExtResource("15_11a6r")
 
+[node name="restart_important_dialogue" parent="UI" unique_id=349435349 instance=ExtResource("16_82y1m")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = -1136.0
+offset_top = 428.0
+offset_right = -836.0
+offset_bottom = 628.0
+
 [node name="Decorations_Spots_Root" type="Node2D" parent="." unique_id=886690085]
 
 [node name="PhantomCamera2D" type="Node2D" parent="." unique_id=623826185]
@@ -289,7 +298,8 @@ dialogues = Dictionary[int, PackedStringArray]({
 0: PackedStringArray("Yooooooo! ", "You’re the one that’s been helping people chill out, right?", "I’ve been doing so much all day! ", "You should have been there!", "It was awesome!", "Dude, help me out!", "I can’t relax until this place is perfect.", "The vibe in here is totally off.", "I need to feel COOL.", "I want to flow like a river into some crazy dreams!"),
 1: PackedStringArray("Nice!", "That’s sick!"),
 2: PackedStringArray("Woah.", "Not gonna lie, I’m not really feeling it.", "You could totally do better.", "Don’t hold back!"),
-3: PackedStringArray("Dam!", "You really did it.", "You got some sick moves!", "Like me, but in a calm way.", "This is exactly what I need when I get home from an adventure like today.", "I can chill out now thanks to you.", "I have something for you.", "Take it. It’s not doing any good in my closet.[ornament]", "See ya later.")
+3: PackedStringArray("Dam!", "You really did it.", "You got some sick moves!", "Like me, but in a calm way.", "This is exactly what I need when I get home from an adventure like today.", "I can chill out now thanks to you.", "I have something for you.", "Take it. It’s not doing any good in my closet.[ornament]", "See ya later."),
+4: PackedStringArray("The vibe in here is totally off. I need to feel COOL.", "I want to flow like a river into some crazy dreams!")
 })
 
 [node name="Sprite2D" parent="Animal2" index="0" unique_id=1461510544]

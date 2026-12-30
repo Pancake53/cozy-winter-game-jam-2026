@@ -7,7 +7,7 @@ class_name Animal extends Node2D
 var is_awake := false
 var speaking := false
 
-enum Reaction {INTRODUCTION, POSITIVE, NEGATIVE, OUTRO}
+enum Reaction {INTRODUCTION, POSITIVE, NEGATIVE, OUTRO, HINTS}
 @export var dialogues : Dictionary[Reaction, PackedStringArray] = {}
 
 @onready var speech_bubble = $SpeechBubble
@@ -45,6 +45,7 @@ func awake() -> void:
 	sprite.texture = awake_sprite
 
 func react(reaction : Reaction) -> void:
+	
 	current_reaction = reaction
 	if reaction == Reaction.INTRODUCTION:
 		DialogueManager.dialogue = speech_bubble

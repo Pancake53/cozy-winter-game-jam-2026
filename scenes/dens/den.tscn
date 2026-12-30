@@ -19,6 +19,7 @@
 [ext_resource type="StyleBox" uid="uid://cof754tjkk0f5" path="res://resources/inventory_styleboxes/bedding_inventory_stylebox.tres" id="8_yw2pc"]
 [ext_resource type="Resource" uid="uid://hj1u006lp0w0" path="res://resources/decoration_items_data/lighting/unlit_snow_lights.res" id="9_55gkc"]
 [ext_resource type="Texture2D" uid="uid://b4ufl2wdujofp" path="res://assets/images/Den ground area/IMG_0535.png" id="10_j3jq6"]
+[ext_resource type="PackedScene" uid="uid://ctg2ah2wlgc4a" path="res://scenes/UI/restart_dialogue_btn.tscn" id="11_yl7tj"]
 [ext_resource type="PackedScene" uid="uid://cr0s447lobhvx" path="res://scenes/dens/animal.tscn" id="15_pey47"]
 [ext_resource type="Material" uid="uid://dgpaawspb27h1" path="res://resources/normal_particle_effect.tres" id="21_cxxe0"]
 
@@ -133,6 +134,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
+
+[node name="restart_important_dialogue" parent="UI" unique_id=972320711 instance=ExtResource("11_yl7tj")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = -845.0
+offset_top = 363.0
+offset_right = -545.0
+offset_bottom = 563.0
 
 [node name="Progress Container" parent="UI" unique_id=263857206 instance=ExtResource("3_tajly")]
 unique_name_in_owner = true
@@ -281,10 +290,11 @@ position = Vector2(0, 466)
 z_index = 200
 position = Vector2(-348, 171)
 dialogues = Dictionary[int, PackedStringArray]({
-0: PackedStringArray("Uhm…hi! Who are you…?", "Oh-! You\'re here to help me settle down for the winter?", "Really…you do that?", "…You really do that, okay-", "Uhm- well!", "I’d really appreciate if you could make this place as relaxing and comfortable as possible-", "Oh…uh…if it’s not too much to ask, could I have a blanket?", "It would really help, being so close to the surface and all…thanks!"),
+0: PackedStringArray("Uhm…hi! Who are you…?", "Oh-! You\'re here to help me settle down for the winter?", "Really…you do that?", "…You really do that, okay-", "Uhm- well!", "I’d really appreciate if you could make this place as relaxing and warm as possible-", "Oh…uh…if it’s not too much to ask, could I have a blanket?", "It would really help, being so close to the surface and all…thanks!"),
 1: PackedStringArray("Oh…that…that’s sweet of you, I love that!", "Thank you!"),
 2: PackedStringArray("Uhm…I\'m not sure it is the ideal choice for me…can you think of something else? Anything will do!"),
-3: PackedStringArray("Wow, I\'m…- I\'m speechless! ", "Genuinely, I couldn’t thank you enough for all you did for me!", "I will definitely be able to rest easy like this.", "I can’t wait until spring comes, but I’ll be okay!", "Thanks again!", "Please, have this![ornament]")
+3: PackedStringArray("Wow, I\'m…- I\'m speechless! ", "Genuinely, I couldn’t thank you enough for all you did for me!", "I will definitely be able to rest easy like this.", "I can’t wait until spring comes, but I’ll be okay!", "Thanks again!", "Please, have this![ornament]"),
+4: PackedStringArray("I’d really appreciate if you could make this place as relaxing and warm as possible-", "Oh…uh…if it’s not too much to ask, could I have a blanket?", "It would really help, being so close to the surface and all…thanks!")
 })
 
 [node name="VFX_root" type="Node2D" parent="." unique_id=720751929]

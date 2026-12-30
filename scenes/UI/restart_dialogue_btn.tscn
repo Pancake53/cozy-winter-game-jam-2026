@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ctg2ah2wlgc4a"]
+
+[ext_resource type="Texture2D" uid="uid://fv8oc1y4gbro" path="res://assets/Ui/Dialogue Box/Dialogue Restart Normal.png" id="1_1xx5n"]
+[ext_resource type="Script" uid="uid://cmups6m3jixi0" path="res://scripts/UI/restart_dialogue_btn.gd" id="2_4r0kh"]
+
+[node name="restart_important_dialogue" type="TextureButton" unique_id=349435349]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -108.0
+offset_right = 208.0
+offset_bottom = -8.0
+grow_vertical = 0
+texture_normal = ExtResource("1_1xx5n")
+script = ExtResource("2_4r0kh")
