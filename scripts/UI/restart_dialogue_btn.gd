@@ -30,7 +30,7 @@ func update_modulate_based_on_state() -> void:
 
 func fade_in() -> void:
 	await get_tree().create_timer(5.0).timeout
-	
+	modulate.a = 0.0
 	visible = true
 	
 	var tween = create_tween()

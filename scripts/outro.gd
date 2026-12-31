@@ -15,7 +15,7 @@ func _ready() -> void:
 func play_outro() -> void:
 	for subtitle in subtitles_array:
 		SubtitleManager.play_subtitle(subtitle, 5.0)
-	await CameraManager.to_camera(outro_cam)
+	CameraManager.to_camera(outro_cam)
 	AP.play('outro')
 	
 	await AP.animation_finished

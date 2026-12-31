@@ -138,10 +138,10 @@ mouse_filter = 1
 [node name="restart_important_dialogue" parent="UI" unique_id=972320711 instance=ExtResource("11_yl7tj")]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = -845.0
-offset_top = 363.0
-offset_right = -545.0
-offset_bottom = 563.0
+offset_left = -863.0
+offset_top = 385.0
+offset_right = -563.0
+offset_bottom = 585.0
 
 [node name="Progress Container" parent="UI" unique_id=263857206 instance=ExtResource("3_tajly")]
 unique_name_in_owner = true
