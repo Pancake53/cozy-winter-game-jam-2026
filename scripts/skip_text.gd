@@ -13,7 +13,7 @@ func _ready() -> void:
 	
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton or event is InputEventKey:
+	if opening_animation.animation_has_started and event is InputEventMouseButton or event is InputEventKey:
 		if fade_in_tween and fade_in_tween.is_running():
 			return
 		if fade_out_tween and fade_out_tween.is_running():

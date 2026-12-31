@@ -98,9 +98,10 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if not in_level:
 		return
-	if event.is_action_pressed('exit'):
-		in_level = false
-		CameraManager.to_overview_camera()
+	# also half broken and uneeded
+	#if event.is_action_pressed('exit'):
+	#	in_level = false
+	#	CameraManager.to_overview_camera()
 		
 
 #region Entering Level
@@ -270,9 +271,10 @@ func _on_restart_important_dialogue_pressed() -> void:
 func _on_den_selecting_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if in_level:
 		return
-	if event is InputEvent:
-		if event.is_action_pressed("mouse_left"):
-			enter_level()
+	# half broken and uneeded
+	#if event is InputEvent:
+	#	if event.is_action_pressed("mouse_left"):
+	#		enter_level()
 
 #func _on_decorations_loaded(category: DecorationItem.Category, decorations: Array[DecorationItem]):
 #	for area in areas:

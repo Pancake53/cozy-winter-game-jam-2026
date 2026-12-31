@@ -49,17 +49,17 @@ func play_queue() -> void:
 			1.0, .3
 		)
 		label.text = text
-		
-		await tween_fade_in.finished
+		if not SubtitleManager.skip_all_toggle:
+			await tween_fade_in.finished
 		timer.start(duration)
-		await timer.timeout
+		if not SubtitleManager.skip_all_toggle:
+			await timer.timeout
 		
 		tween_fade_out = create_tween()
 		tween_fade_out.tween_property(
 			self, 'modulate:a',
 			0.0, .3
 		)
-		
 		await tween_fade_out.finished
 		
 		on_subtitle_finished.emit(text)
@@ -97,12 +97,14 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func handle_skip() -> void:
+	if tween_fade_in and tween_fade_in.is_running():
+		tween_fade_in.custom_step(1)
+		
 	if timer.time_left:
 		timer.stop()
 		timer.timeout.emit()
-	elif tween_fade_in and tween_fade_in.is_running():
-		tween_fade_in.custom_step(1)
-	elif tween_fade_out and tween_fade_out.is_running():
+	
+	if tween_fade_out and tween_fade_out.is_running():
 		tween_fade_out.custom_step(1)
 
 func toggle_mouse_input(toggle : bool) -> void:

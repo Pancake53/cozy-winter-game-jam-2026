@@ -122,7 +122,6 @@ func _input(event: InputEvent) -> void:
 
 func skip_intro():
 	print_debug("starting game directly")
-	DialogueManager.skip_all()
 	SubtitleManager.skip_all()
 	#await get_tree().create_timer(1.0).timeout
 	opening_animation.skip_animation()
@@ -130,8 +129,7 @@ func skip_intro():
 	#DialogueManager.skip_all()
 	#SubtitleManager.skip_all()
 	opening_animation.skip_animation()
-	await opening_animation.opening_animation_finished
-	DialogueManager.stop_skipping()
+	await get_tree().create_timer(1.0).timeout
 	SubtitleManager.stop_skipping()
 		
 
